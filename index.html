@@ -523,6 +523,59 @@
       color: var(--accent);
     }
 
+    .subject-chip-group {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--ink);
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .subject-chip-group[data-active="true"] {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .subject-chip-select {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .subject-chip-del {
+      min-width: 44px;
+      min-height: 44px;
+      border: none;
+      border-left: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .subject-chip-del:hover {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
     /* Session checklist */
     .checklist-items {
       display: flex;
@@ -2352,6 +2405,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
         return {
           sessions: [],
           subjects: [],
+          subjectAddedAt: {},
+          deletedSubjectMap: {},
           deletedSessionIds: [],
           flashcards: [],
           deletedFlashcardIds: [],
@@ -2570,6 +2625,21 @@ match /data/syncCodes/{codeHash}/{document=**} {
         return merged;
       }
 
+      function mergeTimestampMaps(localMap, remoteMap) {
+        const res = {};
+        const keys = new Set([
+          ...Object.keys(localMap && typeof localMap === "object" ? localMap : {}),
+          ...Object.keys(remoteMap && typeof remoteMap === "object" ? remoteMap : {})
+        ]);
+        for (const k of keys) {
+          const l = Number(localMap && localMap[k]) || 0;
+          const r = Number(remoteMap && remoteMap[k]) || 0;
+          const m = Math.max(l, r);
+          if (m > 0) res[k] = m;
+        }
+        return res;
+      }
+
       function mergeAppState(localState, remoteState) {
         const local = localState || createDefaultState();
         const remote = remoteState || createDefaultState();
@@ -2593,7 +2663,17 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const flashcards = mergeEntityList(local.flashcards, remote.flashcards, delFc, sanitizeFlashcard, (a, b) => a.dueAt - b.dueAt);
         const questions = mergeEntityList(local.questions, remote.questions, delQ, sanitizeQuestion, (a, b) => b.updatedAt - a.updatedAt);
         const quizResults = mergeEntityList(local.quizResults, remote.quizResults, new Set(), sanitizeQuizResult, (a, b) => b.finishedAt - a.finishedAt);
-        const subjects = mergeSubjectsUnion(local.subjects, remote.subjects);
+
+        const subjectAddedAt = mergeTimestampMaps(local.subjectAddedAt, remote.subjectAddedAt);
+        const deletedSubjectMap = mergeTimestampMaps(local.deletedSubjectMap, remote.deletedSubjectMap);
+        const rawSubjects = mergeSubjectsUnion(local.subjects, remote.subjects);
+        const subjects = rawSubjects.filter((subj) => {
+          const key = subj.toLocaleLowerCase("id-ID");
+          const addedTs = subjectAddedAt[key] || 1;
+          const deletedTs = deletedSubjectMap[key] || 0;
+          return deletedTs <= addedTs;
+        });
+
         const subjectTargets = mergeSubjectTargets(local.subjectTargets, remote.subjectTargets);
 
         const localSetTs = Number(local.settingsUpdatedAt) || 0;
@@ -2603,6 +2683,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
         return {
           sessions,
           subjects,
+          subjectAddedAt,
+          deletedSubjectMap,
           deletedSessionIds: Array.from(delSes),
           flashcards,
           deletedFlashcardIds: Array.from(delFc),
@@ -3608,6 +3690,35 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const key = clean.toLocaleLowerCase("id-ID");
         const filtered = appState.subjects.filter((s) => s.toLocaleLowerCase("id-ID") !== key);
         appState.subjects = [clean, ...filtered];
+        if (!appState.subjectAddedAt || typeof appState.subjectAddedAt !== "object") {
+          appState.subjectAddedAt = {};
+        }
+        if (!appState.deletedSubjectMap || typeof appState.deletedSubjectMap !== "object") {
+          appState.deletedSubjectMap = {};
+        }
+        appState.subjectAddedAt[key] = Date.now();
+        delete appState.deletedSubjectMap[key];
+      }
+
+      function deleteQuickSubject(subject) {
+        const clean = normalizeSubject(subject);
+        if (!clean) return;
+        const key = clean.toLocaleLowerCase("id-ID");
+        appState.subjects = appState.subjects.filter((s) => s.toLocaleLowerCase("id-ID") !== key);
+        if (!appState.deletedSubjectMap || typeof appState.deletedSubjectMap !== "object") {
+          appState.deletedSubjectMap = {};
+        }
+        appState.deletedSubjectMap[key] = Date.now();
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+        renderSubjects();
+
+        showToast("Mapel \"" + clean + "\" dihapus dari pilihan cepat.", "Urungkan", () => {
+          addSubjectToList(clean);
+          appState.updatedAt = Date.now();
+          pushStateToRemote();
+          renderSubjects();
+        });
       }
 
       function recordFocusSession(durationSec, startedAt, endedAt) {
@@ -3908,11 +4019,16 @@ match /data/syncCodes/{codeHash}/{document=**} {
 
         const currentKey = normalizeSubject(input.value).toLocaleLowerCase("id-ID");
         for (const subj of quickList) {
+          const isSelected = currentKey !== "" && subj.toLocaleLowerCase("id-ID") === currentKey;
+
+          const group = document.createElement("div");
+          group.className = "subject-chip-group";
+          group.dataset.active = String(isSelected);
+
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "chip-btn";
+          btn.className = "subject-chip-select";
           btn.textContent = subj;
-          const isSelected = currentKey !== "" && subj.toLocaleLowerCase("id-ID") === currentKey;
           btn.setAttribute("aria-pressed", String(isSelected));
           btn.addEventListener("click", () => {
             timerState.activeSubject = subj;
@@ -3920,7 +4036,18 @@ match /data/syncCodes/{codeHash}/{document=**} {
             saveTimerState();
             renderSubjects();
           });
-          listEl.appendChild(btn);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "subject-chip-del";
+          delBtn.setAttribute("aria-label", "Hapus mapel " + subj);
+          delBtn.title = "Hapus mapel";
+          delBtn.textContent = "x";
+          delBtn.addEventListener("click", () => deleteQuickSubject(subj));
+
+          group.appendChild(btn);
+          group.appendChild(delBtn);
+          listEl.appendChild(group);
         }
       }
 
@@ -5161,9 +5288,12 @@ match /data/syncCodes/{codeHash}/{document=**} {
         saveTimerState();
         document.getElementById("subject-char-count").textContent = subjectInput.value.length + "/" + MAX_SUBJECT_LEN + " karakter";
         const currentKey = normalizeSubject(subjectInput.value).toLocaleLowerCase("id-ID");
-        document.querySelectorAll("#quick-subjects-list .chip-btn").forEach((chip) => {
-          const isSelected = currentKey !== "" && chip.textContent.toLocaleLowerCase("id-ID") === currentKey;
-          chip.setAttribute("aria-pressed", String(isSelected));
+        document.querySelectorAll("#quick-subjects-list .subject-chip-group").forEach((group) => {
+          const btn = group.querySelector(".subject-chip-select");
+          if (!btn) return;
+          const isSelected = currentKey !== "" && btn.textContent.toLocaleLowerCase("id-ID") === currentKey;
+          group.dataset.active = String(isSelected);
+          btn.setAttribute("aria-pressed", String(isSelected));
         });
       });
 
@@ -5560,7 +5690,19 @@ match /data/syncCodes/{codeHash}/{document=**} {
           return;
         }
         appState.subjects = result.merged;
-        appState.updatedAt = Date.now();
+        if (!appState.subjectAddedAt || typeof appState.subjectAddedAt !== "object") {
+          appState.subjectAddedAt = {};
+        }
+        if (!appState.deletedSubjectMap || typeof appState.deletedSubjectMap !== "object") {
+          appState.deletedSubjectMap = {};
+        }
+        const nowTs = Date.now();
+        for (const subj of result.merged) {
+          const key = subj.toLocaleLowerCase("id-ID");
+          appState.subjectAddedAt[key] = nowTs;
+          delete appState.deletedSubjectMap[key];
+        }
+        appState.updatedAt = nowTs;
         pushStateToRemote();
         renderAll();
 
