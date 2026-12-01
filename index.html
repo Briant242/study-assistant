@@ -8,11 +8,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Timer Belajar">
-  <meta name="description" content="Aplikasi Pomodoro dan catatan sesi belajar mobile-first dengan analisis dan sinkronisasi lintas perangkat.">
+  <meta name="description" content="Aplikasi Pomodoro, stopwatch belajar, flashcard, mock test, dan analisis belajar lintas perangkat.">
   <title>Timer Belajar</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B6B4A'/%3E%3Ccircle cx='32' cy='34' r='18' fill='none' stroke='%23FAF8F4' stroke-width='4.5'/%3E%3Cpath d='M32 23v11l7 5' fill='none' stroke='%23FAF8F4' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 11h14' fill='none' stroke='%23FAF8F4' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%231B6B4A'/%3E%3Ccircle cx='90' cy='96' r='50' fill='none' stroke='%23FAF8F4' stroke-width='12'/%3E%3Cpath d='M90 66v30l20 14' fill='none' stroke='%23FAF8F4' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M70 32h40' fill='none' stroke='%23FAF8F4' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Timer%20Belajar%20-%20Study%20Assistant%22%2C%22short_name%22%3A%22Timer%20Belajar%22%2C%22description%22%3A%22Timer%20Pomodoro%2C%20catatan%20sesi%20belajar%2C%20dan%20analisis%20harian.%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF8F4%22%2C%22theme_color%22%3A%22%231B6B4A%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%200%20512%20512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'104'%2520fill%3D'%25231B6B4A'%2F%253E%253Ccircle%2520cx%3D'256'%2520cy%3D'274'%2520r%3D'140'%2520fill%3D'none'%2520stroke%3D'%2523FAF8F4'%2520stroke-width%3D'32'%2F%253E%253Cpath%2520d%3D'M256%20190v84l56%2038'%2520fill%3D'none'%2520stroke%3D'%2523FAF8F4'%2520stroke-width%3D'32'%2520stroke-linecap%3D'round'%2520stroke-linejoin%3D'round'%2F%253E%253Cpath%2520d%3D'M200%2092h112'%2520fill%3D'none'%2520stroke%3D'%2523FAF8F4'%2520stroke-width%3D'32'%2520stroke-linecap%3D'round'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Timer%20Belajar%20-%20Study%20Assistant%22%2C%22short_name%22%3A%22Timer%20Belajar%22%2C%22description%22%3A%22Timer%20Pomodoro%2C%20flashcard%2C%20mock%20test%2C%20dan%20analisis%20belajar.%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF8F4%22%2C%22theme_color%22%3A%22%231B6B4A%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%200%20512%20512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'104'%2520fill%3D'%25231B6B4A'%2F%253E%253Ccircle%2520cx%3D'256'%2520cy%3D'274'%2520r%3D'140'%2520fill%3D'none'%2520stroke%3D'%2523FAF8F4'%2520stroke-width%3D'32'%2F%253E%253Cpath%2520d%3D'M256%20190v84l56%2038'%2520fill%3D'none'%2520stroke%3D'%2523FAF8F4'%2520stroke-width%3D'32'%2520stroke-linecap%3D'round'%2520stroke-linejoin%3D'round'%2F%253E%253Cpath%2520d%3D'M200%2092h112'%2520fill%3D'none'%2520stroke%3D'%2523FAF8F4'%2520stroke-width%3D'32'%2520stroke-linecap%3D'round'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
   <style>
     :root {
       color-scheme: light;
@@ -34,10 +34,14 @@
       --danger: #B91C1C;
       --danger-soft: #FEE2E2;
       --focus-ring: #1B6B4A;
+      --heat-0: #F1EDE4;
+      --heat-1: #BCE3CE;
+      --heat-2: #6EC199;
+      --heat-3: #2F9469;
+      --heat-4: #1B6B4A;
       --shadow-sm: 0 1px 2px rgba(24, 26, 24, 0.06);
       --radius-sm: 8px;
       --radius-md: 14px;
-      --radius-lg: 20px;
       --nav-h: 68px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
@@ -62,6 +66,11 @@
       --danger: #F87171;
       --danger-soft: #3A1A1A;
       --focus-ring: #49B684;
+      --heat-0: #272B28;
+      --heat-1: #1B3B2B;
+      --heat-2: #265D43;
+      --heat-3: #348962;
+      --heat-4: #49B684;
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
@@ -100,7 +109,7 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       width: 100%;
     }
@@ -227,7 +236,6 @@
       display: flex;
     }
 
-    /* Cards & sections */
     .card {
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -252,12 +260,16 @@
     /* Segmented mode control */
     .mode-switch {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       padding: 4px;
       background-color: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
+    }
+
+    .mode-switch.three-col {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .mode-btn {
@@ -266,11 +278,14 @@
       border-radius: 10px;
       background: transparent;
       color: var(--ink-muted);
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
       font-weight: 600;
-      padding: 6px 8px;
+      padding: 6px 6px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .mode-btn[aria-selected="true"] {
@@ -292,7 +307,7 @@
 
     .timer-ring-wrap {
       position: relative;
-      width: min(240px, 68vw);
+      width: min(236px, 66vw);
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
@@ -346,7 +361,7 @@
     }
 
     .timer-digits {
-      font-size: clamp(2.6rem, 11vw, 3.5rem);
+      font-size: clamp(2.5rem, 11vw, 3.4rem);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
@@ -434,7 +449,7 @@
       grid-column: 1 / -1;
     }
 
-    /* Subject input & chips */
+    /* Inputs & Chips */
     .field-label {
       display: block;
       font-size: 0.875rem;
@@ -450,7 +465,8 @@
     }
 
     .text-input,
-    .textarea-input {
+    .textarea-input,
+    .select-input {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
@@ -462,7 +478,7 @@
     }
 
     .textarea-input {
-      min-height: 112px;
+      min-height: 108px;
       resize: vertical;
       line-height: 1.45;
     }
@@ -478,7 +494,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .chip-btn {
@@ -501,6 +517,169 @@
       background-color: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    /* Session checklist */
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      min-height: 44px;
+    }
+
+    .checklist-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .checklist-text {
+      overflow-wrap: anywhere;
+      font-size: 0.9rem;
+    }
+
+    .checklist-text.done {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Ambient strip */
+    .ambient-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .range-input {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 24px;
+      cursor: pointer;
+    }
+
+    /* Flashcards & Mock Test */
+    .subtab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .subtab-panel.active {
+      display: flex;
+    }
+
+    .flashcard-box {
+      width: 100%;
+      min-height: 190px;
+      padding: 20px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      gap: 12px;
+    }
+
+    .flashcard-box[data-flipped="true"] {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .flashcard-side-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .flashcard-body {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg);
+      color: var(--ink);
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .quiz-option-btn[aria-checked="true"] {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .quiz-review-item {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quiz-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .quiz-badge.correct {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .quiz-badge.wrong {
+      background-color: var(--danger-soft);
+      color: var(--danger);
     }
 
     /* Log list */
@@ -657,6 +836,61 @@
       color: var(--ink);
     }
 
+    /* Heatmap 12 weeks */
+    .heatmap-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 16px);
+      grid-auto-flow: column;
+      grid-auto-columns: 16px;
+      gap: 4px;
+      width: max-content;
+    }
+
+    .heat-cell {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      padding: 0;
+      cursor: pointer;
+      background-color: var(--heat-0);
+    }
+
+    .heat-cell[data-level="1"] { background-color: var(--heat-1); }
+    .heat-cell[data-level="2"] { background-color: var(--heat-2); }
+    .heat-cell[data-level="3"] { background-color: var(--heat-3); }
+    .heat-cell[data-level="4"] { background-color: var(--heat-4); }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .legend-scale {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+
     .subject-breakdown-list {
       display: flex;
       flex-direction: column;
@@ -678,7 +912,7 @@
       white-space: nowrap;
     }
 
-    /* Settings forms */
+    /* Settings */
     .settings-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -769,20 +1003,20 @@
       align-items: center;
     }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation (5 tabs) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       min-height: calc(var(--nav-h) + env(safe-area-inset-bottom));
       padding-bottom: env(safe-area-inset-bottom);
       background-color: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       z-index: 30;
     }
 
@@ -796,11 +1030,12 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 6px 4px;
+      padding: 6px 2px;
       position: relative;
+      min-width: 0;
     }
 
     .nav-tab[aria-selected="true"] {
@@ -811,8 +1046,8 @@
       content: "";
       position: absolute;
       top: 0;
-      left: 20%;
-      right: 20%;
+      left: 16%;
+      right: 16%;
       height: 3px;
       background-color: var(--accent);
       border-radius: 0 0 3px 3px;
@@ -825,7 +1060,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 32px);
-      max-width: 528px;
+      max-width: 548px;
       z-index: 40;
       display: flex;
       flex-direction: column;
@@ -943,6 +1178,7 @@
           <button type="button" class="mode-btn" id="mode-btn-focus" role="tab" aria-selected="true" data-mode="focus">Fokus</button>
           <button type="button" class="mode-btn" id="mode-btn-short" role="tab" aria-selected="false" data-mode="short">Istirahat</button>
           <button type="button" class="mode-btn" id="mode-btn-long" role="tab" aria-selected="false" data-mode="long">Panjang</button>
+          <button type="button" class="mode-btn" id="mode-btn-stopwatch" role="tab" aria-selected="false" data-mode="stopwatch">Stopwatch</button>
         </div>
 
         <section class="card timer-card" id="timer-card" data-mode="focus" aria-label="Pengatur waktu belajar">
@@ -961,9 +1197,10 @@
           <div class="timer-controls">
             <button type="button" class="btn btn-primary" id="btn-start-pause">Mulai</button>
             <button type="button" class="btn btn-secondary" id="btn-finish-save">Selesai &amp; simpan</button>
-            <button type="button" class="btn btn-full" id="btn-reset">Reset timer</button>
+            <button type="button" class="btn" id="btn-extend-5">+5 mnt</button>
+            <button type="button" class="btn" id="btn-reset">Reset</button>
           </div>
-          <div class="feedback-box" id="timer-feedback" role="status" aria-live="polite"></div>
+          <div class="feedback-box" id="timer-feedback" role="status" aria-live="polite" style="width: 100%;"></div>
         </section>
 
         <section class="card" aria-label="Mata pelajaran atau topik sesi">
@@ -985,9 +1222,262 @@
             <p class="muted-text" id="quick-subjects-empty" hidden>Belum ada mapel tersimpan. Ketik di atas atau impor daftar mapel di tab Atur.</p>
           </div>
         </section>
+
+        <!-- Target kecil (Checklist) per sesi -->
+        <section class="card" aria-label="Target kecil sesi belajar">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <h2 class="section-heading" style="margin: 0;">Target Kecil Sesi Ini</h2>
+            <span class="muted-text" id="checklist-progress-label">0/0 selesai</span>
+          </div>
+          <form id="checklist-form" class="input-row">
+            <label class="sr-only" for="checklist-input">Tambah target kecil</label>
+            <input type="text" id="checklist-input" class="text-input" maxlength="80" placeholder="Contoh: Bab 3 soal 1 sampai 10">
+            <button type="submit" class="btn btn-secondary">Tambah</button>
+          </form>
+          <div class="checklist-items" id="checklist-items"></div>
+          <p class="muted-text" id="checklist-empty" style="margin-top: 8px;">Belum ada target. Tambahkan 1 sampai 3 target agar fokus terarah.</p>
+        </section>
+
+        <!-- Suara Fokus (Ambient Web Audio) -->
+        <section class="card" aria-label="Suara latar fokus offline">
+          <h2 class="section-heading">Suara Fokus (Offline)</h2>
+          <div class="ambient-controls">
+            <div class="chips-wrap" id="ambient-mode-chips" style="margin-top: 0;">
+              <button type="button" class="chip-btn" data-ambient="off" aria-pressed="true">Hening</button>
+              <button type="button" class="chip-btn" data-ambient="white" aria-pressed="false">White Noise</button>
+              <button type="button" class="chip-btn" data-ambient="brown" aria-pressed="false">Brown Noise</button>
+              <button type="button" class="chip-btn" data-ambient="rain" aria-pressed="false">Hujan Lembut</button>
+            </div>
+            <div class="range-row">
+              <label class="muted-text" for="ambient-volume" style="min-width: 58px;">Volume</label>
+              <input type="range" id="ambient-volume" class="range-input" min="5" max="100" value="35">
+              <span class="muted-text" id="ambient-volume-val" style="min-width: 38px; text-align: right;">35%</span>
+            </div>
+          </div>
+        </section>
       </section>
 
-      <!-- TAB 2: LOG -->
+      <!-- TAB 2: LATIHAN (Flashcard + Mock Test + Generator) -->
+      <section id="panel-latihan" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-latihan" hidden>
+        <div class="mode-switch three-col" role="tablist" aria-label="Mode latihan">
+          <button type="button" class="mode-btn" id="subtab-btn-fc" role="tab" aria-selected="true" data-subtab="fc">Flashcard</button>
+          <button type="button" class="mode-btn" id="subtab-btn-quiz" role="tab" aria-selected="false" data-subtab="quiz">Mock Test</button>
+          <button type="button" class="mode-btn" id="subtab-btn-gen" role="tab" aria-selected="false" data-subtab="gen">Buat / Impor</button>
+        </div>
+
+        <!-- Subtab A: Flashcard -->
+        <div id="subpanel-fc" class="subtab-panel active">
+          <section class="card stack-sm">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 class="section-heading" style="margin: 0;">Deck Flashcard</h2>
+              <span class="muted-text" id="fc-due-summary">0 jatuh tempo</span>
+            </div>
+            <div class="input-row">
+              <label class="sr-only" for="fc-filter-subject">Pilih mapel flashcard</label>
+              <select id="fc-filter-subject" class="select-input"></select>
+              <button type="button" class="btn btn-secondary" id="btn-fc-practice-all" style="white-space: nowrap;">Latih Semua</button>
+            </div>
+          </section>
+
+          <section class="card stack-sm" id="fc-stage-card">
+            <div id="fc-active-area" class="stack-sm">
+              <button type="button" class="flashcard-box" id="fc-card-flip" data-flipped="false" aria-label="Kartu flashcard. Tekan untuk membalik jawaban">
+                <span class="flashcard-side-tag" id="fc-side-tag">PERTANYAAN (Ketuk untuk lihat jawaban)</span>
+                <div class="flashcard-body" id="fc-card-text"></div>
+                <span class="muted-text" id="fc-card-subject-tag"></span>
+              </button>
+
+              <div class="rating-grid" id="fc-rating-buttons">
+                <button type="button" class="btn btn-danger" id="btn-fc-again">Ulangi</button>
+                <button type="button" class="btn btn-secondary" id="btn-fc-hard">Ragu</button>
+                <button type="button" class="btn btn-primary" id="btn-fc-good">Hafal</button>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <span class="muted-text" id="fc-card-interval-info"></span>
+                <button type="button" class="btn btn-danger" id="btn-fc-delete" style="min-height: 44px;">Hapus kartu</button>
+              </div>
+            </div>
+
+            <div class="empty-state" id="fc-empty-state" hidden>
+              <p class="muted-text" id="fc-empty-msg">Belum ada flashcard untuk mapel ini. Buat kartu manual atau tempel catatan di tab Buat / Impor.</p>
+              <button type="button" class="btn btn-primary" id="btn-fc-goto-create">Buat Flashcard</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Subtab B: Mock Test -->
+        <div id="subpanel-quiz" class="subtab-panel" hidden>
+          <section class="card stack-sm" id="quiz-setup-card">
+            <h2 class="section-heading" style="margin: 0;">Simulasi Mock Test</h2>
+            <p class="muted-text" id="quiz-pool-info">0 soal tersedia.</p>
+            <div class="settings-grid">
+              <div>
+                <label class="field-label" for="quiz-subject-select">Mapel</label>
+                <select id="quiz-subject-select" class="select-input"></select>
+              </div>
+              <div>
+                <label class="field-label" for="quiz-timer-select">Batas waktu</label>
+                <select id="quiz-timer-select" class="select-input">
+                  <option value="0">Tanpa batas waktu</option>
+                  <option value="5">5 menit</option>
+                  <option value="10" selected>10 menit</option>
+                  <option value="15">15 menit</option>
+                  <option value="30">30 menit</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-primary" id="btn-quiz-start" style="flex: 1;">Mulai Mock Test</button>
+              <button type="button" class="btn" id="btn-quiz-goto-create">Tambah Soal</button>
+            </div>
+            <div class="feedback-box" id="quiz-setup-feedback" role="status" aria-live="polite"></div>
+          </section>
+
+          <section class="card stack-sm" id="quiz-runner-card" hidden>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <strong id="quiz-progress-text">Soal 1 dari 5</strong>
+              <span class="log-duration" id="quiz-timer-text">10:00</span>
+            </div>
+            <div id="quiz-question-subject" class="muted-text"></div>
+            <div id="quiz-question-stem" style="font-weight: 700; font-size: 1.02rem; overflow-wrap: anywhere;"></div>
+            <div id="quiz-options-list" class="stack-sm"></div>
+            <div class="row-wrap">
+              <button type="button" class="btn" id="btn-quiz-prev">Sebelumnya</button>
+              <button type="button" class="btn btn-primary" id="btn-quiz-next" style="flex: 1;">Berikutnya</button>
+              <button type="button" class="btn btn-secondary" id="btn-quiz-submit">Selesai &amp; Nilai</button>
+            </div>
+          </section>
+
+          <section class="card stack-sm" id="quiz-result-card" hidden>
+            <h2 class="section-heading" style="margin: 0;">Hasil Mock Test</h2>
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <strong id="quiz-score-big" style="font-size: 1.75rem; color: var(--accent);">0%</strong>
+              <span class="muted-text" id="quiz-score-detail">0/0 benar</span>
+            </div>
+            <div id="quiz-review-list" class="stack-sm"></div>
+            <button type="button" class="btn btn-primary" id="btn-quiz-back">Kembali ke Pengaturan Kuis</button>
+          </section>
+        </div>
+
+        <!-- Subtab C: Buat / Impor & Gemini Generator -->
+        <div id="subpanel-gen" class="subtab-panel" hidden>
+          <section class="card stack-sm">
+            <h2 class="section-heading" style="margin: 0;">Generator Materi via Gemini API</h2>
+            <p class="muted-text">Tempel ringkasan dari NotebookLM, catatan kuliah, atau teks materi untuk membuat Flashcard dan soal Mock Test otomatis.</p>
+            <div class="settings-grid">
+              <div>
+                <label class="field-label" for="gen-subject">Mapel</label>
+                <input type="text" id="gen-subject" class="text-input" maxlength="40" placeholder="Contoh: Biologi">
+              </div>
+              <div>
+                <label class="field-label" for="gen-kind">Jenis output</label>
+                <select id="gen-kind" class="select-input">
+                  <option value="both">Flashcard + Mock Test</option>
+                  <option value="flashcards">Flashcard saja</option>
+                  <option value="questions">Mock Test saja</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="gen-count">Jumlah per jenis</label>
+              <select id="gen-count" class="select-input">
+                <option value="3">3 item</option>
+                <option value="5" selected>5 item</option>
+                <option value="8">8 item</option>
+                <option value="10">10 item</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="gen-source-text">Teks materi / ringkasan NotebookLM</label>
+              <textarea id="gen-source-text" class="textarea-input" placeholder="Tempel ringkasan, poin penting, atau catatan belajar di sini..."></textarea>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-primary" id="btn-gemini-generate" style="flex: 1;">Buat Otomatis dengan Gemini</button>
+              <button type="button" class="btn" id="btn-goto-ai-settings">Atur API Key</button>
+            </div>
+            <div class="feedback-box" id="gen-feedback" role="status" aria-live="polite"></div>
+          </section>
+
+          <!-- Tambah Manual Flashcard -->
+          <section class="card stack-sm">
+            <h2 class="section-heading" style="margin: 0;">Tambah Flashcard Manual</h2>
+            <form id="manual-fc-form" class="stack-sm">
+              <div>
+                <label class="field-label" for="mfc-subject">Mapel</label>
+                <input type="text" id="mfc-subject" class="text-input" maxlength="40" placeholder="Contoh: Sejarah" required>
+              </div>
+              <div>
+                <label class="field-label" for="mfc-front">Pertanyaan (Depan)</label>
+                <input type="text" id="mfc-front" class="text-input" maxlength="200" placeholder="Pertanyaan atau konsep..." required>
+              </div>
+              <div>
+                <label class="field-label" for="mfc-back">Jawaban (Belakang)</label>
+                <textarea id="mfc-back" class="textarea-input" style="min-height: 72px;" maxlength="400" placeholder="Jawaban ringkas..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-secondary">Simpan Flashcard</button>
+            </form>
+            <details class="details-guide">
+              <summary>Impor cepat banyak flashcard (format Pertanyaan | Jawaban)</summary>
+              <div class="stack-sm" style="margin-top: 10px;">
+                <input type="text" id="bulk-fc-subject" class="text-input" maxlength="40" placeholder="Mapel untuk semua kartu">
+                <textarea id="bulk-fc-text" class="textarea-input" placeholder="Apa rumus hukum Newton II? | F = m x a&#10;Ibukota Jepang | Tokyo"></textarea>
+                <button type="button" class="btn btn-primary" id="btn-bulk-fc-import">Impor Flashcard</button>
+              </div>
+            </details>
+            <div class="feedback-box" id="manual-fc-feedback" role="status" aria-live="polite"></div>
+          </section>
+
+          <!-- Tambah Manual Soal Pilihan Ganda -->
+          <section class="card stack-sm">
+            <h2 class="section-heading" style="margin: 0;">Tambah Soal Mock Test Manual</h2>
+            <form id="manual-q-form" class="stack-sm">
+              <div>
+                <label class="field-label" for="mq-subject">Mapel</label>
+                <input type="text" id="mq-subject" class="text-input" maxlength="40" placeholder="Contoh: Matematika" required>
+              </div>
+              <div>
+                <label class="field-label" for="mq-stem">Pertanyaan</label>
+                <textarea id="mq-stem" class="textarea-input" style="min-height: 72px;" maxlength="400" required></textarea>
+              </div>
+              <div class="settings-grid">
+                <div>
+                  <label class="field-label" for="mq-opt-0">Opsi A</label>
+                  <input type="text" id="mq-opt-0" class="text-input" required>
+                </div>
+                <div>
+                  <label class="field-label" for="mq-opt-1">Opsi B</label>
+                  <input type="text" id="mq-opt-1" class="text-input" required>
+                </div>
+                <div>
+                  <label class="field-label" for="mq-opt-2">Opsi C</label>
+                  <input type="text" id="mq-opt-2" class="text-input" required>
+                </div>
+                <div>
+                  <label class="field-label" for="mq-opt-3">Opsi D</label>
+                  <input type="text" id="mq-opt-3" class="text-input" required>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="mq-correct">Jawaban benar</label>
+                <select id="mq-correct" class="select-input">
+                  <option value="0">Opsi A</option>
+                  <option value="1">Opsi B</option>
+                  <option value="2">Opsi C</option>
+                  <option value="3">Opsi D</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="mq-exp">Pembahasan (opsional)</label>
+                <input type="text" id="mq-exp" class="text-input" maxlength="300" placeholder="Penjelasan singkat jawaban...">
+              </div>
+              <button type="submit" class="btn btn-secondary">Simpan Soal</button>
+              <div class="feedback-box" id="manual-q-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- TAB 3: LOG -->
       <section id="panel-log" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-log" hidden>
         <section class="card">
           <div class="stack-sm">
@@ -1009,7 +1499,7 @@
         </section>
       </section>
 
-      <!-- TAB 3: ANALISIS -->
+      <!-- TAB 4: ANALISIS -->
       <section id="panel-analisis" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-analisis" hidden>
         <section class="card">
           <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
@@ -1045,16 +1535,44 @@
           <div class="bar-chart" id="chart-7-days" role="img" aria-label="Grafik batang menit belajar selama 7 hari terakhir"></div>
         </section>
 
+        <!-- Kalender Heatmap 12 Minggu -->
         <section class="card">
-          <h2 class="section-heading">Pembagian Waktu per Mapel</h2>
+          <h2 class="section-heading">Kalender Aktivitas (12 Minggu Terakhir)</h2>
+          <div class="heatmap-scroll">
+            <div class="heatmap-grid" id="heatmap-grid" role="grid" aria-label="Kalender intensitas belajar 12 minggu terakhir"></div>
+          </div>
+          <div class="heatmap-legend">
+            <span class="muted-text" id="heatmap-detail-text">Ketuk kotak tanggal untuk melihat total menit.</span>
+            <div class="legend-scale" aria-hidden="true">
+              <span>Sedikit</span>
+              <span class="legend-swatch" style="background-color: var(--heat-0);"></span>
+              <span class="legend-swatch" style="background-color: var(--heat-1);"></span>
+              <span class="legend-swatch" style="background-color: var(--heat-2);"></span>
+              <span class="legend-swatch" style="background-color: var(--heat-3);"></span>
+              <span class="legend-swatch" style="background-color: var(--heat-4);"></span>
+              <span>Banyak</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-heading">Pembagian Waktu &amp; Target Mingguan per Mapel</h2>
           <div class="subject-breakdown-list" id="subject-breakdown-list"></div>
           <div class="empty-state" id="analysis-empty-state" hidden>
             <p class="muted-text">Belum ada data mapel yang tercatat. Selesaikan satu sesi fokus untuk melihat pembagian waktumu.</p>
           </div>
         </section>
+
+        <section class="card">
+          <h2 class="section-heading">Riwayat Skor Mock Test</h2>
+          <div class="subject-breakdown-list" id="quiz-analytics-list"></div>
+          <div class="empty-state" id="quiz-analytics-empty" hidden>
+            <p class="muted-text">Belum ada hasil Mock Test. Selesaikan satu kuis di tab Latihan untuk melihat perkembangan skormu.</p>
+          </div>
+        </section>
       </section>
 
-      <!-- TAB 4: ATUR -->
+      <!-- TAB 5: ATUR -->
       <section id="panel-atur" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-atur" hidden>
         <!-- Pengaturan Timer -->
         <section class="card">
@@ -1104,6 +1622,45 @@
             </div>
             <div class="feedback-box" id="settings-feedback" role="status" aria-live="polite"></div>
           </form>
+        </section>
+
+        <!-- Target Mingguan per Mapel -->
+        <section class="card stack-sm">
+          <h2 class="section-heading" style="margin: 0;">Target Mingguan per Mapel</h2>
+          <form id="subject-target-form" class="stack-sm">
+            <div class="settings-grid">
+              <div>
+                <label class="field-label" for="target-subject-name">Nama mapel</label>
+                <input type="text" id="target-subject-name" class="text-input" maxlength="40" placeholder="Contoh: Matematika" required>
+              </div>
+              <div>
+                <label class="field-label" for="target-weekly-min">Target / minggu (menit)</label>
+                <input type="number" id="target-weekly-min" class="text-input" min="10" max="4200" value="180" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-secondary">Simpan Target Mapel</button>
+          </form>
+          <div id="subject-targets-list" class="stack-sm"></div>
+          <div class="feedback-box" id="subject-target-feedback" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Konfigurasi Gemini API (BYOK Aman) -->
+        <section class="card stack-sm" id="ai-config-card">
+          <h2 class="section-heading" style="margin: 0;">Konfigurasi Gemini API (Flashcard &amp; Mock Test)</h2>
+          <p class="muted-text">API key disimpan hanya di browser perangkatmu (localStorage) dan tidak pernah dikirim ke server lain atau disimpan di repository publik. Untuk produksi multi-user tanpa input key per user, kamu juga bisa mengisi URL Backend Proxy (misal Cloudflare Worker).</p>
+          <div>
+            <label class="field-label" for="gemini-api-key">Gemini API Key pribadi (opsional)</label>
+            <input type="password" id="gemini-api-key" class="text-input" placeholder="AIza..." autocomplete="off">
+          </div>
+          <div>
+            <label class="field-label" for="gemini-proxy-url">URL Backend Proxy kustom (opsional)</label>
+            <input type="url" id="gemini-proxy-url" class="text-input" placeholder="https://worker-kamu.workers.dev/generate">
+          </div>
+          <div class="row-wrap">
+            <button type="button" class="btn btn-primary" id="btn-save-ai-config" style="flex: 1;">Simpan Konfigurasi AI</button>
+            <button type="button" class="btn btn-danger" id="btn-clear-ai-config">Hapus</button>
+          </div>
+          <div class="feedback-box" id="ai-config-feedback" role="status" aria-live="polite"></div>
         </section>
 
         <!-- Impor Mapel -->
@@ -1178,6 +1735,13 @@
         </svg>
         <span>Timer</span>
       </button>
+      <button type="button" class="nav-tab" id="tab-btn-latihan" role="tab" aria-selected="false" aria-controls="panel-latihan" data-tab="latihan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="14" height="16" rx="2"></rect>
+          <path d="M7 8h6M7 12h6M17 7h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8"></path>
+        </svg>
+        <span>Latihan</span>
+      </button>
       <button type="button" class="nav-tab" id="tab-btn-log" role="tab" aria-selected="false" aria-controls="panel-log" data-tab="log">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
@@ -1209,15 +1773,17 @@
     (() => {
       "use strict";
 
-      /* Opsional: tempel konfigurasi Firebase di sini jika ingin langsung aktif tanpa input di tab Atur */
+      /* Opsional: tempel konfigurasi Firebase publik projectmu di sini jika ingin langsung aktif */
       const EMBEDDED_FIREBASE_CONFIG = null;
 
       const STORAGE_KEY_STATE = "studyAssistant_state_v1";
       const STORAGE_KEY_TIMER = "studyAssistant_timer_v1";
       const STORAGE_KEY_FB_CFG = "studyAssistant_firebaseConfig_v1";
+      const STORAGE_KEY_AI_CFG = "studyAssistant_aiConfig_v1";
       const MAX_SUBJECT_LEN = 40;
       const MAX_QUICK_SUBJECTS = 40;
       const RING_CIRCUMFERENCE = 2 * Math.PI * 96;
+      const DAY_MS = 24 * 60 * 60 * 1000;
 
       const DEFAULT_SETTINGS = {
         focusMin: 25,
@@ -1234,7 +1800,8 @@
       const MODE_LABELS = {
         focus: "Fokus",
         short: "Istirahat Pendek",
-        long: "Istirahat Panjang"
+        long: "Istirahat Panjang",
+        stopwatch: "Stopwatch"
       };
 
       function createDefaultState() {
@@ -1242,6 +1809,12 @@
           sessions: [],
           subjects: [],
           deletedSessionIds: [],
+          flashcards: [],
+          deletedFlashcardIds: [],
+          questions: [],
+          deletedQuestionIds: [],
+          quizResults: [],
+          subjectTargets: {},
           settings: { ...DEFAULT_SETTINGS },
           settingsUpdatedAt: 0,
           updatedAt: 0
@@ -1250,11 +1823,12 @@
 
       /* ---------------- Pure Helpers & Sanitizers ---------------- */
 
-      function generateId() {
+      function generateId(prefix) {
+        const p = prefix || "id";
         if (window.crypto && typeof window.crypto.randomUUID === "function") {
           return window.crypto.randomUUID();
         }
-        return "ses-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+        return p + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
       }
 
       function normalizeSubject(raw) {
@@ -1332,13 +1906,66 @@
         const endedAt = Number(item.endedAt) || Date.now();
         const startedAt = Number(item.startedAt) || Math.max(0, endedAt - durationSec * 1000);
         const subject = normalizeSubject(item.subject) || "Umum";
+        const tasksDone = typeof item.tasksDone === "string" ? item.tasksDone.slice(0, 120) : "";
         return {
           id: item.id,
           subject,
           durationSec,
           startedAt,
           endedAt,
+          tasksDone,
           updatedAt: Number(item.updatedAt) || endedAt
+        };
+      }
+
+      function sanitizeFlashcard(item) {
+        if (!item || typeof item !== "object" || typeof item.id !== "string" || !item.id) return null;
+        const front = String(item.front || "").trim().slice(0, 300);
+        const back = String(item.back || "").trim().slice(0, 600);
+        if (!front || !back) return null;
+        const subject = normalizeSubject(item.subject) || "Umum";
+        return {
+          id: item.id,
+          subject,
+          front,
+          back,
+          intervalDays: Math.max(0, Number(item.intervalDays) || 0),
+          ease: Math.min(3.5, Math.max(1.3, Number(item.ease) || 2.5)),
+          reps: Math.max(0, Math.round(Number(item.reps) || 0)),
+          dueAt: Number(item.dueAt) || Date.now(),
+          updatedAt: Number(item.updatedAt) || Date.now()
+        };
+      }
+
+      function sanitizeQuestion(item) {
+        if (!item || typeof item !== "object" || typeof item.id !== "string" || !item.id) return null;
+        const stem = String(item.stem || "").trim().slice(0, 500);
+        const opts = Array.isArray(item.options) ? item.options.map((o) => String(o || "").trim().slice(0, 200)) : [];
+        if (!stem || opts.length < 2 || opts.some((o) => !o)) return null;
+        const correctIdx = Math.min(opts.length - 1, Math.max(0, Math.round(Number(item.correctIndex) || 0)));
+        return {
+          id: item.id,
+          subject: normalizeSubject(item.subject) || "Umum",
+          stem,
+          options: opts.slice(0, 4),
+          correctIndex: correctIdx,
+          explanation: String(item.explanation || "").trim().slice(0, 400),
+          updatedAt: Number(item.updatedAt) || Date.now()
+        };
+      }
+
+      function sanitizeQuizResult(item) {
+        if (!item || typeof item !== "object" || typeof item.id !== "string" || !item.id) return null;
+        const total = Math.max(1, Math.round(Number(item.total) || 1));
+        const correct = Math.min(total, Math.max(0, Math.round(Number(item.correct) || 0)));
+        return {
+          id: item.id,
+          subject: normalizeSubject(item.subject) || "Semua Mapel",
+          correct,
+          total,
+          scorePct: Math.round((correct / total) * 100),
+          durationSec: Math.max(1, Math.round(Number(item.durationSec) || 1)),
+          finishedAt: Number(item.finishedAt) || Date.now()
         };
       }
 
@@ -1363,27 +1990,67 @@
         };
       }
 
+      function mergeEntityList(localArr, remoteArr, deletedSet, sanitizer, sortFn) {
+        const map = new Map();
+        for (const raw of [...(remoteArr || []), ...(localArr || [])]) {
+          const clean = sanitizer(raw);
+          if (!clean || deletedSet.has(clean.id)) continue;
+          const prev = map.get(clean.id);
+          if (!prev || (clean.updatedAt || 0) >= (prev.updatedAt || 0)) {
+            map.set(clean.id, clean);
+          }
+        }
+        const list = Array.from(map.values());
+        if (sortFn) list.sort(sortFn);
+        return list;
+      }
+
+      function mergeSubjectTargets(localMap, remoteMap) {
+        const merged = {};
+        const allKeys = new Set([
+          ...Object.keys(remoteMap && typeof remoteMap === "object" ? remoteMap : {}),
+          ...Object.keys(localMap && typeof localMap === "object" ? localMap : {})
+        ]);
+        for (const key of allKeys) {
+          const l = localMap && localMap[key];
+          const r = remoteMap && remoteMap[key];
+          const chosen = (!l || (r && (r.updatedAt || 0) > (l.updatedAt || 0))) ? r : l;
+          if (chosen && chosen.weeklyMin > 0) {
+            merged[key] = {
+              name: normalizeSubject(chosen.name || key),
+              weeklyMin: Math.min(4200, Math.max(10, Math.round(Number(chosen.weeklyMin) || 10))),
+              updatedAt: Number(chosen.updatedAt) || 0
+            };
+          }
+        }
+        return merged;
+      }
+
       function mergeAppState(localState, remoteState) {
         const local = localState || createDefaultState();
         const remote = remoteState || createDefaultState();
 
-        const deletedSet = new Set([
+        const delSes = new Set([
           ...(Array.isArray(local.deletedSessionIds) ? local.deletedSessionIds : []),
           ...(Array.isArray(remote.deletedSessionIds) ? remote.deletedSessionIds : [])
         ].filter((id) => typeof id === "string" && id));
 
-        const sessionMap = new Map();
-        for (const raw of [...(remote.sessions || []), ...(local.sessions || [])]) {
-          const ses = sanitizeSession(raw);
-          if (!ses || deletedSet.has(ses.id)) continue;
-          const prev = sessionMap.get(ses.id);
-          if (!prev || ses.updatedAt >= prev.updatedAt) {
-            sessionMap.set(ses.id, ses);
-          }
-        }
+        const delFc = new Set([
+          ...(Array.isArray(local.deletedFlashcardIds) ? local.deletedFlashcardIds : []),
+          ...(Array.isArray(remote.deletedFlashcardIds) ? remote.deletedFlashcardIds : [])
+        ].filter((id) => typeof id === "string" && id));
 
-        const sessions = Array.from(sessionMap.values()).sort((a, b) => b.endedAt - a.endedAt);
+        const delQ = new Set([
+          ...(Array.isArray(local.deletedQuestionIds) ? local.deletedQuestionIds : []),
+          ...(Array.isArray(remote.deletedQuestionIds) ? remote.deletedQuestionIds : [])
+        ].filter((id) => typeof id === "string" && id));
+
+        const sessions = mergeEntityList(local.sessions, remote.sessions, delSes, sanitizeSession, (a, b) => b.endedAt - a.endedAt);
+        const flashcards = mergeEntityList(local.flashcards, remote.flashcards, delFc, sanitizeFlashcard, (a, b) => a.dueAt - b.dueAt);
+        const questions = mergeEntityList(local.questions, remote.questions, delQ, sanitizeQuestion, (a, b) => b.updatedAt - a.updatedAt);
+        const quizResults = mergeEntityList(local.quizResults, remote.quizResults, new Set(), sanitizeQuizResult, (a, b) => b.finishedAt - a.finishedAt);
         const subjects = mergeSubjectsUnion(local.subjects, remote.subjects);
+        const subjectTargets = mergeSubjectTargets(local.subjectTargets, remote.subjectTargets);
 
         const localSetTs = Number(local.settingsUpdatedAt) || 0;
         const remoteSetTs = Number(remote.settingsUpdatedAt) || 0;
@@ -1392,11 +2059,86 @@
         return {
           sessions,
           subjects,
-          deletedSessionIds: Array.from(deletedSet),
+          deletedSessionIds: Array.from(delSes),
+          flashcards,
+          deletedFlashcardIds: Array.from(delFc),
+          questions,
+          deletedQuestionIds: Array.from(delQ),
+          quizResults,
+          subjectTargets,
           settings: sanitizeSettings(useRemoteSettings ? remote.settings : local.settings),
           settingsUpdatedAt: Math.max(localSetTs, remoteSetTs),
           updatedAt: Math.max(Number(local.updatedAt) || 0, Number(remote.updatedAt) || 0)
         };
+      }
+
+      function computeNextFlashcardSchedule(card, quality) {
+        /* quality: "again" | "hard" | "good" */
+        let ease = card.ease || 2.5;
+        let reps = card.reps || 0;
+        let intervalDays = card.intervalDays || 0;
+
+        if (quality === "again") {
+          reps = 0;
+          intervalDays = 0;
+          ease = Math.max(1.3, ease - 0.2);
+          return {
+            ...card,
+            reps,
+            intervalDays,
+            ease,
+            dueAt: Date.now() + 5 * 60 * 1000,
+            updatedAt: Date.now()
+          };
+        }
+
+        if (quality === "hard") {
+          reps = Math.max(1, reps);
+          intervalDays = intervalDays < 1 ? 1 : Math.max(1, Math.round(intervalDays * 1.2));
+          ease = Math.max(1.3, ease - 0.1);
+        } else {
+          reps += 1;
+          if (reps === 1) intervalDays = 1;
+          else if (reps === 2) intervalDays = 3;
+          else intervalDays = Math.round(intervalDays * ease);
+          ease = Math.min(3.5, ease + 0.05);
+        }
+
+        return {
+          ...card,
+          reps,
+          intervalDays,
+          ease,
+          dueAt: Date.now() + intervalDays * DAY_MS,
+          updatedAt: Date.now()
+        };
+      }
+
+      function parseBulkFlashcards(rawText, subjectName) {
+        const lines = String(rawText || "").split(/\r?\n/);
+        const subj = normalizeSubject(subjectName) || "Umum";
+        const cards = [];
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed) continue;
+          const sepIdx = trimmed.indexOf("|");
+          if (sepIdx === -1) continue;
+          const front = trimmed.slice(0, sepIdx).trim().slice(0, 300);
+          const back = trimmed.slice(sepIdx + 1).trim().slice(0, 600);
+          if (!front || !back) continue;
+          cards.push({
+            id: generateId("fc"),
+            subject: subj,
+            front,
+            back,
+            intervalDays: 0,
+            ease: 2.5,
+            reps: 0,
+            dueAt: Date.now(),
+            updatedAt: Date.now()
+          });
+        }
+        return cards;
       }
 
       function pad2(n) {
@@ -1407,6 +2149,15 @@
         const totalSec = Math.max(0, Math.ceil(ms / 1000));
         const mins = Math.floor(totalSec / 60);
         const secs = totalSec % 60;
+        return pad2(mins) + ":" + pad2(secs);
+      }
+
+      function formatElapsedClock(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const hours = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        if (hours > 0) return hours + ":" + pad2(mins) + ":" + pad2(secs);
         return pad2(mins) + ":" + pad2(secs);
       }
 
@@ -1463,8 +2214,7 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY_STATE);
           if (!raw) return createDefaultState();
-          const parsed = JSON.parse(raw);
-          return mergeAppState(parsed, createDefaultState());
+          return mergeAppState(JSON.parse(raw), createDefaultState());
         } catch (err) {
           return createDefaultState();
         }
@@ -1482,6 +2232,7 @@
         const s = appState.settings;
         if (mode === "short") return s.shortMin * 60 * 1000;
         if (mode === "long") return s.longMin * 60 * 1000;
+        if (mode === "stopwatch") return 0;
         return s.focusMin * 60 * 1000;
       }
 
@@ -1491,31 +2242,45 @@
           running: false,
           endTime: null,
           remainingMs: getModeDurationMs("focus"),
+          plannedMs: getModeDurationMs("focus"),
+          swStartTime: null,
+          swAccumulatedMs: 0,
           sessionStartTime: null,
           completedFocusCount: 0,
-          activeSubject: ""
+          activeSubject: "",
+          tasks: []
         };
         try {
           const raw = localStorage.getItem(STORAGE_KEY_TIMER);
           if (!raw) return fallback;
           const parsed = JSON.parse(raw);
-          const mode = ["focus", "short", "long"].includes(parsed.mode) ? parsed.mode : "focus";
-          const totalMs = getModeDurationMs(mode);
+          const mode = ["focus", "short", "long", "stopwatch"].includes(parsed.mode) ? parsed.mode : "focus";
+          const defaultMs = getModeDurationMs(mode);
           let remainingMs = Number(parsed.remainingMs);
-          if (!Number.isFinite(remainingMs) || remainingMs < 0) remainingMs = totalMs;
-          const running = Boolean(parsed.running && parsed.endTime);
-          const endTime = running ? Number(parsed.endTime) : null;
-          if (running && endTime) {
+          if (!Number.isFinite(remainingMs) || remainingMs < 0) remainingMs = defaultMs;
+          const plannedMs = Number(parsed.plannedMs) > 0 ? Number(parsed.plannedMs) : defaultMs;
+          const running = Boolean(parsed.running);
+          const endTime = running && parsed.endTime ? Number(parsed.endTime) : null;
+          if (mode !== "stopwatch" && running && endTime) {
             remainingMs = Math.max(0, endTime - Date.now());
           }
+          const tasks = Array.isArray(parsed.tasks)
+            ? parsed.tasks
+                .filter((t) => t && typeof t.text === "string" && t.text.trim())
+                .map((t) => ({ id: String(t.id || generateId("tsk")), text: t.text.trim().slice(0, 80), done: Boolean(t.done) }))
+            : [];
           return {
             mode,
             running,
             endTime,
             remainingMs,
+            plannedMs,
+            swStartTime: parsed.swStartTime ? Number(parsed.swStartTime) : null,
+            swAccumulatedMs: Math.max(0, Number(parsed.swAccumulatedMs) || 0),
             sessionStartTime: parsed.sessionStartTime ? Number(parsed.sessionStartTime) : null,
             completedFocusCount: Math.max(0, Math.round(Number(parsed.completedFocusCount) || 0)),
-            activeSubject: normalizeSubject(parsed.activeSubject || "")
+            activeSubject: normalizeSubject(parsed.activeSubject || ""),
+            tasks
           };
         } catch (err) {
           return fallback;
@@ -1527,6 +2292,22 @@
           localStorage.setItem(STORAGE_KEY_TIMER, JSON.stringify(timerState));
         } catch (err) {
           /* Abaikan jika kuota penuh */
+        }
+      }
+
+      /* ---------------- AI Config (Lokal Per Perangkat) ---------------- */
+
+      function loadAiConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_AI_CFG);
+          if (!raw) return { apiKey: "", proxyUrl: "" };
+          const p = JSON.parse(raw);
+          return {
+            apiKey: typeof p.apiKey === "string" ? p.apiKey.trim() : "",
+            proxyUrl: typeof p.proxyUrl === "string" ? p.proxyUrl.trim() : ""
+          };
+        } catch (err) {
+          return { apiKey: "", proxyUrl: "" };
         }
       }
 
@@ -1591,7 +2372,6 @@
         try {
           return JSON.parse(jsonCandidate);
         } catch (err) {
-          /* Izinkan objek JS sederhana dari Firebase Console seperti { apiKey: "..." } */
           const normalized = jsonCandidate
             .replace(/,\s*}/g, "}")
             .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
@@ -1606,7 +2386,6 @@
         const userCap = (capRoot && capRoot.user) || window.user || null;
 
         if (!dbCap || !userCap) return null;
-
         const userId = userCap.id || userCap.uid || userCap.userId || null;
         if (!userId) return null;
 
@@ -1623,13 +2402,9 @@
             if (typeof dbCap.onSnapshot === "function") {
               unsubscribe = dbCap.onSnapshot(userPath, (snap) => {
                 const payload = snap && typeof snap.data === "function" ? snap.data() : snap;
-                if (payload && typeof payload === "object") {
-                  onRemoteData(payload);
-                }
-              }, () => {
-                setSyncStatus("offline");
-              });
-            } else if (typeof dbCap.doc === "function" && typeof dbCap.onSnapshot === "undefined" && typeof window.onSnapshot === "function") {
+                if (payload && typeof payload === "object") onRemoteData(payload);
+              }, () => setSyncStatus("offline"));
+            } else if (typeof dbCap.doc === "function" && typeof window.onSnapshot === "function") {
               const ref = dbCap.doc(userPath);
               unsubscribe = window.onSnapshot(ref, (snap) => {
                 const payload = snap && typeof snap.data === "function" ? snap.data() : snap;
@@ -1642,8 +2417,6 @@
               await dbCap.set(userPath, stateData);
             } else if (typeof dbCap.setDoc === "function" && typeof dbCap.doc === "function") {
               await dbCap.setDoc(dbCap.doc(userPath), stateData, { merge: true });
-            } else {
-              throw new Error("Metode tulis capability db tidak ditemukan.");
             }
           },
           stop() {
@@ -1669,7 +2442,6 @@
         let unsubscribeAuth = null;
 
         function getUserDocRef(uid) {
-          /* 4 segmen valid Firestore dengan prefix data/users/<id> */
           return fbFsMod.doc(db, "data", "users", uid, "state");
         }
 
@@ -1720,9 +2492,7 @@
                       pushStateToRemote();
                     }
                   },
-                  () => {
-                    setSyncStatus("offline");
-                  }
+                  () => setSyncStatus("offline")
                 );
               } else {
                 setSyncStatus("offline");
@@ -1798,7 +2568,6 @@
           syncAdapter = null;
         }
 
-        /* 1. Cek runtime capabilities artifact (db dan user) terlebih dahulu */
         const artifactAdapter = createArtifactCapabilityAdapter();
         if (artifactAdapter) {
           syncAdapter = artifactAdapter;
@@ -1811,7 +2580,6 @@
           return;
         }
 
-        /* 2. Jika bukan runtime artifact, cek konfigurasi Firebase */
         const fbConfig = getStoredFirebaseConfig();
         if (fbConfig) {
           document.getElementById("firebase-config-input").value = JSON.stringify(fbConfig, null, 2);
@@ -1841,14 +2609,13 @@
           return;
         }
 
-        /* 3. Cadangan lokal offline jika belum ada server/Firebase */
-        descEl.textContent = "Capability server (db/user) tidak terdeteksi di browser lokal. Data tersimpan aman di perangkat (localStorage). Hubungkan Firebase di bawah atau pakai Ekspor/Impor JSON untuk pindah perangkat.";
+        descEl.textContent = "Mode penyimpanan lokal aktif (localStorage). Kamu tetap bisa pasang Firebase kapan saja di bawah, atau gunakan Ekspor/Impor JSON untuk pindah perangkat.";
         authControls.hidden = true;
         fbDetails.hidden = false;
         setSyncStatus("offline");
       }
 
-      /* ---------------- Theme Management ---------------- */
+      /* ---------------- Theme ---------------- */
 
       function resolveEffectiveTheme() {
         const pref = appState.settings.theme;
@@ -1871,7 +2638,7 @@
         }
       }
 
-      /* ---------------- Sound, Vibration, Notification ---------------- */
+      /* ---------------- Sound, Vibration, Notification & Ambient Noise ---------------- */
 
       function playCompletionChime() {
         if (!appState.settings.soundEnabled) return;
@@ -1904,9 +2671,7 @@
 
       function triggerVibration() {
         if (!appState.settings.vibrateEnabled) return;
-        if (navigator.vibrate) {
-          navigator.vibrate([220, 100, 220]);
-        }
+        if (navigator.vibrate) navigator.vibrate([220, 100, 220]);
       }
 
       async function requestNotificationPermissionIfNeeded() {
@@ -1926,8 +2691,85 @@
           try {
             new Notification(title, { body });
           } catch (err) {
-            /* Beberapa mobile browser mewajibkan Service Worker untuk Notification */
+            /* Abaikan jika butuh SW notification */
           }
+        }
+      }
+
+      /* Web Audio Ambient Synthesizer */
+      let ambientCtx = null;
+      let ambientGain = null;
+      let ambientSource = null;
+      let ambientMode = "off";
+
+      function stopAmbientSound() {
+        if (ambientSource) {
+          try { ambientSource.stop(); } catch (err) {}
+          ambientSource = null;
+        }
+        if (ambientCtx) {
+          try { ambientCtx.close(); } catch (err) {}
+          ambientCtx = null;
+          ambientGain = null;
+        }
+      }
+
+      function setAmbientSound(mode) {
+        ambientMode = mode;
+        document.querySelectorAll("#ambient-mode-chips .chip-btn").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.ambient === mode));
+        });
+        stopAmbientSound();
+        if (mode === "off") return;
+
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          ambientCtx = new AudioCtx();
+          const bufferSize = ambientCtx.sampleRate * 3;
+          const buffer = ambientCtx.createBuffer(1, bufferSize, ambientCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+
+          if (mode === "white") {
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+          } else {
+            let lastOut = 0;
+            for (let i = 0; i < bufferSize; i++) {
+              const white = Math.random() * 2 - 1;
+              lastOut = (lastOut + 0.02 * white) / 1.02;
+              data[i] = lastOut * 3.2;
+            }
+          }
+
+          ambientSource = ambientCtx.createBufferSource();
+          ambientSource.buffer = buffer;
+          ambientSource.loop = true;
+
+          ambientGain = ambientCtx.createGain();
+          const vol = Number(document.getElementById("ambient-volume").value) / 100;
+          ambientGain.gain.value = vol * (mode === "white" ? 0.14 : 0.32);
+
+          if (mode === "rain") {
+            const filter = ambientCtx.createBiquadFilter();
+            filter.type = "bandpass";
+            filter.frequency.value = 750;
+            filter.Q.value = 0.65;
+            ambientSource.connect(filter);
+            filter.connect(ambientGain);
+          } else if (mode === "brown") {
+            const filter = ambientCtx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.value = 320;
+            ambientSource.connect(filter);
+            filter.connect(ambientGain);
+          } else {
+            ambientSource.connect(ambientGain);
+          }
+
+          ambientGain.connect(ambientCtx.destination);
+          ambientSource.start(0);
+        } catch (err) {
+          stopAmbientSound();
         }
       }
 
@@ -1977,17 +2819,33 @@
         timeoutId = setTimeout(removeToast, 5000);
       }
 
-      /* ---------------- Timer Logic (Timestamp-Based) ---------------- */
+      /* ---------------- Timer Logic ---------------- */
+
+      function getStopwatchElapsedMs() {
+        if (timerState.running && timerState.swStartTime) {
+          return timerState.swAccumulatedMs + Math.max(0, Date.now() - timerState.swStartTime);
+        }
+        return timerState.swAccumulatedMs;
+      }
 
       function syncTimerIfIdle() {
-        if (!timerState.running && timerState.sessionStartTime === null) {
-          timerState.remainingMs = getModeDurationMs(timerState.mode);
+        if (!timerState.running && timerState.sessionStartTime === null && timerState.mode !== "stopwatch") {
+          const dur = getModeDurationMs(timerState.mode);
+          timerState.remainingMs = dur;
+          timerState.plannedMs = dur;
           saveTimerState();
         }
       }
 
       function updateDocumentTitle() {
-        const totalMs = getModeDurationMs(timerState.mode);
+        if (timerState.mode === "stopwatch") {
+          const swMs = getStopwatchElapsedMs();
+          document.title = (timerState.running || swMs > 0)
+            ? formatElapsedClock(swMs) + " - Stopwatch | Timer Belajar"
+            : "Timer Belajar";
+          return;
+        }
+        const totalMs = timerState.plannedMs || getModeDurationMs(timerState.mode);
         const clock = formatClock(timerState.remainingMs);
         if (timerState.running || timerState.remainingMs < totalMs) {
           document.title = clock + " - " + MODE_LABELS[timerState.mode] + " | Timer Belajar";
@@ -2008,16 +2866,19 @@
         const subjectInput = document.getElementById("subject-input");
         const rawSubject = subjectInput ? subjectInput.value : timerState.activeSubject;
         const cleanSubject = normalizeSubject(rawSubject) || "Umum";
-        if (cleanSubject !== "Umum") {
-          addSubjectToList(cleanSubject);
-        }
+        if (cleanSubject !== "Umum") addSubjectToList(cleanSubject);
+
+        const doneTasks = timerState.tasks.filter((t) => t.done).length;
+        const totalTasks = timerState.tasks.length;
+        const tasksDone = totalTasks > 0 ? doneTasks + "/" + totalTasks + " target" : "";
 
         const session = {
-          id: generateId(),
+          id: generateId("ses"),
           subject: cleanSubject,
           durationSec: Math.max(1, Math.round(durationSec)),
           startedAt,
           endedAt,
+          tasksDone,
           updatedAt: Date.now()
         };
 
@@ -2030,13 +2891,28 @@
       function completeCurrentTimer(isManualSave) {
         stopTickLoop();
         const mode = timerState.mode;
-        const totalMs = getModeDurationMs(mode);
         const now = Date.now();
 
-        let elapsedMs = totalMs - timerState.remainingMs;
-        if (!isManualSave) {
-          elapsedMs = totalMs;
+        if (mode === "stopwatch") {
+          const elapsedSec = Math.round(getStopwatchElapsedMs() / 1000);
+          if (elapsedSec < 1) {
+            showInlineFeedback("timer-feedback", "Stopwatch belum berjalan. Tekan Mulai terlebih dahulu.", "warn");
+            return;
+          }
+          const startedAt = timerState.sessionStartTime || (now - elapsedSec * 1000);
+          const saved = recordFocusSession(elapsedSec, startedAt, now);
+          timerState.running = false;
+          timerState.swStartTime = null;
+          timerState.swAccumulatedMs = 0;
+          timerState.sessionStartTime = null;
+          saveTimerState();
+          showInlineFeedback("timer-feedback", "Sesi stopwatch tersimpan: " + saved.subject + " (" + formatDuration(saved.durationSec) + ").", "success");
+          renderAll();
+          return;
         }
+
+        const totalMs = timerState.plannedMs || getModeDurationMs(mode);
+        let elapsedMs = isManualSave ? (totalMs - timerState.remainingMs) : totalMs;
         const elapsedSec = Math.round(elapsedMs / 1000);
 
         if (isManualSave && mode === "focus" && elapsedSec < 1) {
@@ -2050,11 +2926,13 @@
           timerState.completedFocusCount += 1;
 
           const nextMode = (timerState.completedFocusCount % appState.settings.longBreakEvery === 0) ? "long" : "short";
+          const nextDur = getModeDurationMs(nextMode);
           timerState.mode = nextMode;
           timerState.running = false;
           timerState.endTime = null;
           timerState.sessionStartTime = null;
-          timerState.remainingMs = getModeDurationMs(nextMode);
+          timerState.remainingMs = nextDur;
+          timerState.plannedMs = nextDur;
           saveTimerState();
 
           const msg = "Sesi tersimpan: " + saved.subject + " (" + formatDuration(saved.durationSec) + ").";
@@ -2074,11 +2952,13 @@
             sendBrowserNotification("Istirahat Selesai", "Saatnya kembali ke sesi fokus.");
             showInlineFeedback("timer-feedback", "Istirahat selesai. Siap lanjut fokus.", "success");
           }
+          const focusDur = getModeDurationMs("focus");
           timerState.mode = "focus";
           timerState.running = false;
           timerState.endTime = null;
           timerState.sessionStartTime = null;
-          timerState.remainingMs = getModeDurationMs("focus");
+          timerState.remainingMs = focusDur;
+          timerState.plannedMs = focusDur;
           saveTimerState();
         }
 
@@ -2086,7 +2966,12 @@
       }
 
       function tickTimer() {
-        if (!timerState.running || !timerState.endTime) return;
+        if (!timerState.running) return;
+        if (timerState.mode === "stopwatch") {
+          renderTimerView();
+          return;
+        }
+        if (!timerState.endTime) return;
         const rem = Math.max(0, timerState.endTime - Date.now());
         timerState.remainingMs = rem;
         renderTimerView();
@@ -2109,6 +2994,25 @@
 
       function toggleStartPause() {
         showInlineFeedback("timer-feedback", "");
+        if (timerState.mode === "stopwatch") {
+          if (timerState.running) {
+            timerState.swAccumulatedMs = getStopwatchElapsedMs();
+            timerState.swStartTime = null;
+            timerState.running = false;
+            stopTickLoop();
+            saveTimerState();
+            renderTimerView();
+          } else {
+            if (!timerState.sessionStartTime) timerState.sessionStartTime = Date.now();
+            timerState.swStartTime = Date.now();
+            timerState.running = true;
+            saveTimerState();
+            startTickLoop();
+            renderTimerView();
+          }
+          return;
+        }
+
         if (timerState.running) {
           timerState.remainingMs = Math.max(0, timerState.endTime - Date.now());
           timerState.running = false;
@@ -2119,11 +3023,11 @@
         } else {
           requestNotificationPermissionIfNeeded();
           if (timerState.remainingMs <= 0) {
-            timerState.remainingMs = getModeDurationMs(timerState.mode);
+            const dur = getModeDurationMs(timerState.mode);
+            timerState.remainingMs = dur;
+            timerState.plannedMs = dur;
           }
-          if (!timerState.sessionStartTime) {
-            timerState.sessionStartTime = Date.now();
-          }
+          if (!timerState.sessionStartTime) timerState.sessionStartTime = Date.now();
           timerState.endTime = Date.now() + timerState.remainingMs;
           timerState.running = true;
           saveTimerState();
@@ -2132,31 +3036,52 @@
         }
       }
 
+      function extendFiveMinutes() {
+        if (timerState.mode === "stopwatch") return;
+        const extra = 5 * 60 * 1000;
+        timerState.remainingMs += extra;
+        timerState.plannedMs = (timerState.plannedMs || getModeDurationMs(timerState.mode)) + extra;
+        if (timerState.running && timerState.endTime) {
+          timerState.endTime += extra;
+        }
+        saveTimerState();
+        showInlineFeedback("timer-feedback", "Ditambah +5 menit.", "info");
+        renderTimerView();
+      }
+
       function resetTimer() {
         stopTickLoop();
         timerState.running = false;
         timerState.endTime = null;
+        timerState.swStartTime = null;
+        timerState.swAccumulatedMs = 0;
         timerState.sessionStartTime = null;
-        timerState.remainingMs = getModeDurationMs(timerState.mode);
+        const dur = getModeDurationMs(timerState.mode);
+        timerState.remainingMs = dur;
+        timerState.plannedMs = dur;
         saveTimerState();
         showInlineFeedback("timer-feedback", "");
         renderTimerView();
       }
 
       function switchMode(nextMode) {
-        if (!["focus", "short", "long"].includes(nextMode)) return;
+        if (!["focus", "short", "long", "stopwatch"].includes(nextMode)) return;
         stopTickLoop();
         timerState.mode = nextMode;
         timerState.running = false;
         timerState.endTime = null;
+        timerState.swStartTime = null;
+        timerState.swAccumulatedMs = 0;
         timerState.sessionStartTime = null;
-        timerState.remainingMs = getModeDurationMs(nextMode);
+        const dur = getModeDurationMs(nextMode);
+        timerState.remainingMs = dur;
+        timerState.plannedMs = dur;
         saveTimerState();
         showInlineFeedback("timer-feedback", "");
         renderTimerView();
       }
 
-      /* ---------------- Rendering ---------------- */
+      /* ---------------- Render Timer, Subjects & Checklist ---------------- */
 
       function renderTimerView() {
         const card = document.getElementById("timer-card");
@@ -2166,33 +3091,47 @@
         const ringEl = document.getElementById("timer-ring-progress");
         const btnStart = document.getElementById("btn-start-pause");
         const btnFinish = document.getElementById("btn-finish-save");
+        const btnExtend = document.getElementById("btn-extend-5");
 
         card.dataset.mode = timerState.mode;
         modeLabel.textContent = MODE_LABELS[timerState.mode];
-        digitsEl.textContent = formatClock(timerState.remainingMs);
-
-        const every = appState.settings.longBreakEvery;
-        const currentPos = (timerState.completedFocusCount % every) + 1;
-        cycleEl.textContent = "Sesi ke-" + currentPos + " dari " + every;
-
-        const totalMs = getModeDurationMs(timerState.mode);
-        const fraction = totalMs > 0 ? Math.min(1, Math.max(0, timerState.remainingMs / totalMs)) : 0;
-        const offset = RING_CIRCUMFERENCE * (1 - fraction);
-        ringEl.setAttribute("stroke-dasharray", RING_CIRCUMFERENCE.toFixed(2));
-        ringEl.setAttribute("stroke-dashoffset", offset.toFixed(2));
-
         btnStart.textContent = timerState.running ? "Jeda" : "Mulai";
 
-        const elapsedSec = Math.round((totalMs - timerState.remainingMs) / 1000);
-        if (timerState.mode === "focus") {
+        if (timerState.mode === "stopwatch") {
+          const swMs = getStopwatchElapsedMs();
+          digitsEl.textContent = formatElapsedClock(swMs);
+          cycleEl.textContent = "Hitung maju bebas";
+          const secInMinute = (swMs / 1000) % 60;
+          const offset = RING_CIRCUMFERENCE * (1 - secInMinute / 60);
+          ringEl.setAttribute("stroke-dasharray", RING_CIRCUMFERENCE.toFixed(2));
+          ringEl.setAttribute("stroke-dashoffset", offset.toFixed(2));
           btnFinish.textContent = "Selesai & simpan";
-          btnFinish.disabled = elapsedSec < 1;
+          btnFinish.disabled = Math.round(swMs / 1000) < 1;
+          btnExtend.disabled = true;
         } else {
-          btnFinish.textContent = "Lewati istirahat";
-          btnFinish.disabled = false;
+          digitsEl.textContent = formatClock(timerState.remainingMs);
+          const every = appState.settings.longBreakEvery;
+          const currentPos = (timerState.completedFocusCount % every) + 1;
+          cycleEl.textContent = "Sesi ke-" + currentPos + " dari " + every;
+
+          const totalMs = timerState.plannedMs || getModeDurationMs(timerState.mode);
+          const fraction = totalMs > 0 ? Math.min(1, Math.max(0, timerState.remainingMs / totalMs)) : 0;
+          const offset = RING_CIRCUMFERENCE * (1 - fraction);
+          ringEl.setAttribute("stroke-dasharray", RING_CIRCUMFERENCE.toFixed(2));
+          ringEl.setAttribute("stroke-dashoffset", offset.toFixed(2));
+
+          const elapsedSec = Math.round((totalMs - timerState.remainingMs) / 1000);
+          if (timerState.mode === "focus") {
+            btnFinish.textContent = "Selesai & simpan";
+            btnFinish.disabled = elapsedSec < 1;
+          } else {
+            btnFinish.textContent = "Lewati istirahat";
+            btnFinish.disabled = false;
+          }
+          btnExtend.disabled = false;
         }
 
-        document.querySelectorAll(".mode-btn").forEach((btn) => {
+        document.querySelectorAll(".mode-btn[data-mode]").forEach((btn) => {
           btn.setAttribute("aria-selected", String(btn.dataset.mode === timerState.mode));
         });
 
@@ -2237,6 +3176,513 @@
         }
       }
 
+      function renderChecklist() {
+        const container = document.getElementById("checklist-items");
+        const emptyEl = document.getElementById("checklist-empty");
+        const progLabel = document.getElementById("checklist-progress-label");
+
+        const doneCount = timerState.tasks.filter((t) => t.done).length;
+        progLabel.textContent = doneCount + "/" + timerState.tasks.length + " selesai";
+        container.replaceChildren();
+
+        if (timerState.tasks.length === 0) {
+          emptyEl.hidden = false;
+          return;
+        }
+        emptyEl.hidden = true;
+
+        for (const task of timerState.tasks) {
+          const row = document.createElement("div");
+          row.className = "checklist-row";
+
+          const label = document.createElement("label");
+          label.className = "checklist-label";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "toggle-check";
+          cb.checked = task.done;
+          cb.addEventListener("change", () => {
+            task.done = cb.checked;
+            saveTimerState();
+            renderChecklist();
+          });
+
+          const txt = document.createElement("span");
+          txt.className = "checklist-text" + (task.done ? " done" : "");
+          txt.textContent = task.text;
+
+          label.appendChild(cb);
+          label.appendChild(txt);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "icon-btn";
+          delBtn.setAttribute("aria-label", "Hapus target " + task.text);
+          delBtn.textContent = "x";
+          delBtn.addEventListener("click", () => {
+            timerState.tasks = timerState.tasks.filter((t) => t.id !== task.id);
+            saveTimerState();
+            renderChecklist();
+          });
+
+          row.appendChild(label);
+          row.appendChild(delBtn);
+          container.appendChild(row);
+        }
+      }
+
+      /* ---------------- Latihan: Flashcard, Mock Test & Gemini ---------------- */
+
+      let fcPracticeAll = false;
+      let fcCurrentId = null;
+      let fcFlipped = false;
+
+      let activeQuiz = null;
+      let quizTimerInterval = null;
+
+      function getUniqueLatihanSubjects(items) {
+        const seen = new Set();
+        const res = [];
+        for (const s of [...appState.subjects, ...items.map((i) => i.subject)]) {
+          const clean = normalizeSubject(s);
+          if (!clean) continue;
+          const k = clean.toLocaleLowerCase("id-ID");
+          if (!seen.has(k)) {
+            seen.add(k);
+            res.push(clean);
+          }
+        }
+        return res;
+      }
+
+      function populateSubjectSelect(selectEl, items) {
+        const prevVal = selectEl.value;
+        selectEl.replaceChildren();
+        const allOpt = document.createElement("option");
+        allOpt.value = "__ALL__";
+        allOpt.textContent = "Semua Mapel";
+        selectEl.appendChild(allOpt);
+
+        for (const subj of getUniqueLatihanSubjects(items)) {
+          const opt = document.createElement("option");
+          opt.value = subj;
+          opt.textContent = subj;
+          selectEl.appendChild(opt);
+        }
+        if (Array.from(selectEl.options).some((o) => o.value === prevVal)) {
+          selectEl.value = prevVal;
+        }
+      }
+
+      function renderFlashcardView() {
+        const filterSel = document.getElementById("fc-filter-subject");
+        populateSubjectSelect(filterSel, appState.flashcards);
+
+        const chosen = filterSel.value;
+        const pool = appState.flashcards.filter((c) => chosen === "__ALL__" || c.subject === chosen);
+        const now = Date.now();
+        const dueCards = pool.filter((c) => (c.dueAt || 0) <= now);
+        const activeDeck = fcPracticeAll ? pool : dueCards;
+
+        document.getElementById("fc-due-summary").textContent = dueCards.length + " jatuh tempo / " + pool.length + " total";
+        document.getElementById("btn-fc-practice-all").textContent = fcPracticeAll ? "Hanya Jatuh Tempo" : "Latih Semua";
+
+        const activeArea = document.getElementById("fc-active-area");
+        const emptyEl = document.getElementById("fc-empty-state");
+        const emptyMsg = document.getElementById("fc-empty-msg");
+
+        if (activeDeck.length === 0) {
+          activeArea.hidden = true;
+          emptyEl.hidden = false;
+          fcCurrentId = null;
+          if (pool.length > 0 && !fcPracticeAll) {
+            emptyMsg.textContent = "Semua kartu untuk mapel ini sudah selesai direview hari ini. Klik 'Latih Semua' jika ingin mengulang.";
+          } else {
+            emptyMsg.textContent = "Belum ada flashcard untuk mapel ini. Buat kartu manual atau tempel catatan di tab Buat / Impor.";
+          }
+          return;
+        }
+
+        emptyEl.hidden = true;
+        activeArea.hidden = false;
+
+        let card = activeDeck.find((c) => c.id === fcCurrentId);
+        if (!card) {
+          card = activeDeck[0];
+          fcCurrentId = card.id;
+          fcFlipped = false;
+        }
+
+        const cardBtn = document.getElementById("fc-card-flip");
+        const sideTag = document.getElementById("fc-side-tag");
+        const cardText = document.getElementById("fc-card-text");
+        const subjTag = document.getElementById("fc-card-subject-tag");
+        const intervalInfo = document.getElementById("fc-card-interval-info");
+
+        cardBtn.dataset.flipped = String(fcFlipped);
+        sideTag.textContent = fcFlipped ? "JAWABAN (Ketuk untuk kembali)" : "PERTANYAAN (Ketuk untuk lihat jawaban)";
+        cardText.textContent = fcFlipped ? card.back : card.front;
+        subjTag.textContent = card.subject;
+        intervalInfo.textContent = card.intervalDays > 0 ? "Interval terakhir: " + card.intervalDays + " hari" : "Kartu baru";
+      }
+
+      function rateCurrentFlashcard(quality) {
+        if (!fcCurrentId) return;
+        const idx = appState.flashcards.findIndex((c) => c.id === fcCurrentId);
+        if (idx === -1) return;
+        const updated = computeNextFlashcardSchedule(appState.flashcards[idx], quality);
+        appState.flashcards[idx] = updated;
+        appState.flashcards.sort((a, b) => a.dueAt - b.dueAt);
+        appState.updatedAt = Date.now();
+        fcCurrentId = null;
+        fcFlipped = false;
+        pushStateToRemote();
+        renderFlashcardView();
+      }
+
+      function renderQuizSetupView() {
+        const sel = document.getElementById("quiz-subject-select");
+        populateSubjectSelect(sel, appState.questions);
+        const chosen = sel.value;
+        const pool = appState.questions.filter((q) => chosen === "__ALL__" || q.subject === chosen);
+        document.getElementById("quiz-pool-info").textContent = pool.length + " soal tersedia untuk pilihan ini.";
+      }
+
+      function stopQuizTimer() {
+        if (quizTimerInterval !== null) {
+          clearInterval(quizTimerInterval);
+          quizTimerInterval = null;
+        }
+      }
+
+      function startMockTest() {
+        const chosen = document.getElementById("quiz-subject-select").value;
+        const limitMin = Number(document.getElementById("quiz-timer-select").value) || 0;
+        const pool = appState.questions.filter((q) => chosen === "__ALL__" || q.subject === chosen);
+
+        if (pool.length === 0) {
+          showInlineFeedback("quiz-setup-feedback", "Belum ada soal pada mapel ini. Tambahkan soal di tab Buat / Impor.", "warn");
+          return;
+        }
+        showInlineFeedback("quiz-setup-feedback", "");
+
+        /* Acak urutan soal (Fisher-Yates) */
+        const shuffled = [...pool];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = shuffled[i];
+          shuffled[i] = shuffled[j];
+          shuffled[j] = tmp;
+        }
+
+        const now = Date.now();
+        activeQuiz = {
+          subjectLabel: chosen === "__ALL__" ? "Semua Mapel" : chosen,
+          questions: shuffled.slice(0, 20),
+          answers: new Array(Math.min(20, shuffled.length)).fill(null),
+          currentIndex: 0,
+          startedAt: now,
+          endTime: limitMin > 0 ? now + limitMin * 60 * 1000 : null
+        };
+
+        document.getElementById("quiz-setup-card").hidden = true;
+        document.getElementById("quiz-result-card").hidden = true;
+        document.getElementById("quiz-runner-card").hidden = false;
+
+        stopQuizTimer();
+        if (activeQuiz.endTime) {
+          quizTimerInterval = setInterval(() => {
+            if (!activeQuiz || !activeQuiz.endTime) return;
+            const rem = Math.max(0, activeQuiz.endTime - Date.now());
+            document.getElementById("quiz-timer-text").textContent = formatClock(rem);
+            if (rem <= 0) {
+              finishMockTest();
+            }
+          }, 250);
+        } else {
+          document.getElementById("quiz-timer-text").textContent = "Tanpa batas";
+        }
+        renderQuizRunner();
+      }
+
+      function renderQuizRunner() {
+        if (!activeQuiz) return;
+        const q = activeQuiz.questions[activeQuiz.currentIndex];
+        const total = activeQuiz.questions.length;
+
+        document.getElementById("quiz-progress-text").textContent = "Soal " + (activeQuiz.currentIndex + 1) + " dari " + total;
+        document.getElementById("quiz-question-subject").textContent = "Mapel: " + q.subject;
+        document.getElementById("quiz-question-stem").textContent = q.stem;
+
+        if (activeQuiz.endTime) {
+          document.getElementById("quiz-timer-text").textContent = formatClock(Math.max(0, activeQuiz.endTime - Date.now()));
+        }
+
+        const optsEl = document.getElementById("quiz-options-list");
+        optsEl.replaceChildren();
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option-btn";
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(activeQuiz.answers[activeQuiz.currentIndex] === idx));
+
+          const letterSpan = document.createElement("strong");
+          letterSpan.textContent = letters[idx] + ".";
+          const textSpan = document.createElement("span");
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          btn.addEventListener("click", () => {
+            activeQuiz.answers[activeQuiz.currentIndex] = idx;
+            renderQuizRunner();
+          });
+          optsEl.appendChild(btn);
+        });
+
+        document.getElementById("btn-quiz-prev").disabled = activeQuiz.currentIndex === 0;
+        document.getElementById("btn-quiz-next").disabled = activeQuiz.currentIndex >= total - 1;
+      }
+
+      function finishMockTest() {
+        if (!activeQuiz) return;
+        stopQuizTimer();
+
+        let correctCount = 0;
+        const reviewList = document.getElementById("quiz-review-list");
+        reviewList.replaceChildren();
+        const letters = ["A", "B", "C", "D"];
+
+        activeQuiz.questions.forEach((q, idx) => {
+          const picked = activeQuiz.answers[idx];
+          const isRight = picked === q.correctIndex;
+          if (isRight) correctCount += 1;
+
+          const item = document.createElement("div");
+          item.className = "quiz-review-item";
+
+          const badge = document.createElement("span");
+          badge.className = "quiz-badge " + (isRight ? "correct" : "wrong");
+          badge.textContent = isRight ? "Benar" : "Salah";
+
+          const stem = document.createElement("strong");
+          stem.textContent = (idx + 1) + ". " + q.stem;
+
+          const yourAns = document.createElement("div");
+          yourAns.className = "muted-text";
+          yourAns.textContent = "Jawabanmu: " + (picked !== null && q.options[picked] ? letters[picked] + ". " + q.options[picked] : "Tidak dijawab");
+
+          const keyAns = document.createElement("div");
+          keyAns.className = "muted-text";
+          keyAns.textContent = "Kunci: " + letters[q.correctIndex] + ". " + q.options[q.correctIndex];
+
+          item.appendChild(badge);
+          item.appendChild(stem);
+          item.appendChild(yourAns);
+          item.appendChild(keyAns);
+
+          if (q.explanation) {
+            const exp = document.createElement("div");
+            exp.className = "muted-text";
+            exp.textContent = "Pembahasan: " + q.explanation;
+            item.appendChild(exp);
+          }
+
+          reviewList.appendChild(item);
+        });
+
+        const total = activeQuiz.questions.length;
+        const pct = Math.round((correctCount / total) * 100);
+        const durationSec = Math.max(1, Math.round((Date.now() - activeQuiz.startedAt) / 1000));
+
+        document.getElementById("quiz-score-big").textContent = pct + "%";
+        document.getElementById("quiz-score-detail").textContent = correctCount + "/" + total + " benar (" + formatDuration(durationSec) + ")";
+
+        const resultRecord = {
+          id: generateId("qr"),
+          subject: activeQuiz.subjectLabel,
+          correct: correctCount,
+          total,
+          scorePct: pct,
+          durationSec,
+          finishedAt: Date.now()
+        };
+        appState.quizResults = [resultRecord, ...appState.quizResults];
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+
+        document.getElementById("quiz-runner-card").hidden = true;
+        document.getElementById("quiz-result-card").hidden = false;
+        activeQuiz = null;
+      }
+
+      async function generateWithGemini() {
+        const aiCfg = loadAiConfig();
+        if (!aiCfg.apiKey && !aiCfg.proxyUrl) {
+          showInlineFeedback("gen-feedback", "Gemini API Key atau URL Proxy belum diatur. Klik 'Atur API Key' untuk mengisinya.", "warn");
+          return;
+        }
+
+        const rawSource = document.getElementById("gen-source-text").value.trim();
+        if (rawSource.length < 30) {
+          showInlineFeedback("gen-feedback", "Tempel materi atau ringkasan minimal 30 karakter terlebih dahulu.", "warn");
+          return;
+        }
+
+        const subject = normalizeSubject(document.getElementById("gen-subject").value) || "Umum";
+        const kind = document.getElementById("gen-kind").value;
+        const count = Number(document.getElementById("gen-count").value) || 5;
+
+        const btn = document.getElementById("btn-gemini-generate");
+        btn.disabled = true;
+        showInlineFeedback("gen-feedback", "Sedang membuat materi latihan dari catatanmu...", "info");
+
+        const promptText = [
+          "Kamu adalah asisten belajar berbahasa Indonesia.",
+          "Berdasarkan materi berikut untuk mapel \"" + subject + "\", buat materi latihan dalam format JSON valid tanpa markdown.",
+          kind !== "questions" ? "Buat " + count + " flashcard (front: pertanyaan singkat, back: jawaban akurat)." : "Array flashcards harus kosong [].",
+          kind !== "flashcards" ? "Buat " + count + " soal pilihan ganda (stem: pertanyaan, options: array tepat 4 string pilihan, correctIndex: integer 0..3, explanation: pembahasan singkat)." : "Array questions harus kosong [].",
+          "Materi:\n" + rawSource.slice(0, 12000)
+        ].join("\n\n");
+
+        const schema = {
+          type: "OBJECT",
+          properties: {
+            flashcards: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  front: { type: "STRING" },
+                  back: { type: "STRING" }
+                },
+                required: ["front", "back"]
+              }
+            },
+            questions: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  stem: { type: "STRING" },
+                  options: { type: "ARRAY", items: { type: "STRING" } },
+                  correctIndex: { type: "INTEGER" },
+                  explanation: { type: "STRING" }
+                },
+                required: ["stem", "options", "correctIndex", "explanation"]
+              }
+            }
+          },
+          required: ["flashcards", "questions"]
+        };
+
+        try {
+          let generated;
+          if (aiCfg.proxyUrl) {
+            const res = await fetch(aiCfg.proxyUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ subject, kind, count, sourceText: rawSource.slice(0, 12000) })
+            });
+            if (!res.ok) throw new Error("Proxy HTTP " + res.status);
+            generated = await res.json();
+          } else {
+            const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(aiCfg.apiKey);
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: promptText }] }],
+                generationConfig: {
+                  responseMimeType: "application/json",
+                  responseSchema: schema
+                }
+              })
+            });
+            if (!res.ok) {
+              const errData = await res.json().catch(() => ({}));
+              throw new Error((errData.error && errData.error.message) || ("HTTP " + res.status));
+            }
+            const payload = await res.json();
+            const textOut = payload.candidates && payload.candidates[0] && payload.candidates[0].content && payload.candidates[0].content.parts && payload.candidates[0].content.parts[0] && payload.candidates[0].content.parts[0].text;
+            if (!textOut) throw new Error("Respon Gemini kosong.");
+            generated = JSON.parse(textOut);
+          }
+
+          let addedFc = 0;
+          let addedQ = 0;
+
+          if (Array.isArray(generated.flashcards)) {
+            for (const c of generated.flashcards) {
+              const clean = sanitizeFlashcard({
+                id: generateId("fc"),
+                subject,
+                front: c.front,
+                back: c.back,
+                intervalDays: 0,
+                ease: 2.5,
+                reps: 0,
+                dueAt: Date.now(),
+                updatedAt: Date.now()
+              });
+              if (clean) {
+                appState.flashcards.push(clean);
+                addedFc += 1;
+              }
+            }
+          }
+
+          if (Array.isArray(generated.questions)) {
+            for (const q of generated.questions) {
+              const clean = sanitizeQuestion({
+                id: generateId("q"),
+                subject,
+                stem: q.stem,
+                options: q.options,
+                correctIndex: q.correctIndex,
+                explanation: q.explanation,
+                updatedAt: Date.now()
+              });
+              if (clean) {
+                appState.questions.push(clean);
+                addedQ += 1;
+              }
+            }
+          }
+
+          if (subject !== "Umum") addSubjectToList(subject);
+          appState.updatedAt = Date.now();
+          pushStateToRemote();
+          renderAll();
+
+          showInlineFeedback("gen-feedback", "Berhasil membuat " + addedFc + " flashcard dan " + addedQ + " soal Mock Test untuk mapel " + subject + ".", "success");
+        } catch (err) {
+          showInlineFeedback("gen-feedback", "Gagal membuat materi: " + (err && err.message ? err.message : "Periksa koneksi atau API Key."), "error");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function activateLatihanSubtab(name) {
+        const valid = ["fc", "quiz", "gen"];
+        const target = valid.includes(name) ? name : "fc";
+        valid.forEach((n) => {
+          const panel = document.getElementById("subpanel-" + n);
+          const btn = document.getElementById("subtab-btn-" + n);
+          const match = n === target;
+          panel.classList.toggle("active", match);
+          panel.hidden = !match;
+          btn.setAttribute("aria-selected", String(match));
+        });
+        if (target === "fc") renderFlashcardView();
+        if (target === "quiz") renderQuizSetupView();
+      }
+
+      /* ---------------- Log & Analytics Rendering ---------------- */
+
       function deleteSessionById(sessionId) {
         const removed = appState.sessions.find((s) => s.id === sessionId);
         if (!removed) return;
@@ -2275,11 +3721,9 @@
 
         if (filtered.length === 0) {
           emptyEl.hidden = false;
-          if (appState.sessions.length > 0 && filterVal) {
-            emptyText.textContent = "Tidak ada sesi yang cocok dengan kata kunci filter.";
-          } else {
-            emptyText.textContent = "Belum ada sesi belajar tercatat. Mulai sesi fokus di tab Timer untuk mencatat riwayat belajarmu.";
-          }
+          emptyText.textContent = (appState.sessions.length > 0 && filterVal)
+            ? "Tidak ada sesi yang cocok dengan kata kunci filter."
+            : "Belum ada sesi belajar tercatat. Mulai sesi fokus di tab Timer untuk mencatat riwayat belajarmu.";
           return;
         }
         emptyEl.hidden = true;
@@ -2297,7 +3741,8 @@
 
           const details = document.createElement("div");
           details.className = "log-details";
-          details.textContent = formatDateId(ses.endedAt) + " | " + formatTimeId(ses.startedAt) + " - " + formatTimeId(ses.endedAt);
+          const taskSuffix = ses.tasksDone ? " | " + ses.tasksDone : "";
+          details.textContent = formatDateId(ses.endedAt) + " | " + formatTimeId(ses.startedAt) + " - " + formatTimeId(ses.endedAt) + taskSuffix;
 
           meta.appendChild(subj);
           meta.appendChild(details);
@@ -2354,9 +3799,7 @@
 
         if (!activeDays.has(toLocalDateKey(cursor.getTime()))) {
           cursor.setDate(cursor.getDate() - 1);
-          if (!activeDays.has(toLocalDateKey(cursor.getTime()))) {
-            return 0;
-          }
+          if (!activeDays.has(toLocalDateKey(cursor.getTime()))) return 0;
         }
 
         let streak = 0;
@@ -2387,13 +3830,18 @@
         let todaySec = 0;
         let totalSec = 0;
         const subjectTotals = new Map();
+        const subject7dTotals = new Map();
+        const dailyTotalsSec = new Map();
 
         for (const ses of appState.sessions) {
           totalSec += ses.durationSec;
           const dk = toLocalDateKey(ses.endedAt);
+          dailyTotalsSec.set(dk, (dailyTotalsSec.get(dk) || 0) + ses.durationSec);
           if (dk === todayKey) todaySec += ses.durationSec;
           if (dayMap.has(dk)) {
             dayMap.get(dk).sec += ses.durationSec;
+            const sk = ses.subject.toLocaleLowerCase("id-ID");
+            subject7dTotals.set(sk, (subject7dTotals.get(sk) || 0) + ses.durationSec);
           }
           subjectTotals.set(ses.subject, (subjectTotals.get(ses.subject) || 0) + ses.durationSec);
         }
@@ -2401,8 +3849,7 @@
         const sevenDaySec = last7Keys.reduce((acc, d) => acc + d.sec, 0);
         const streak = computeStreakDays(appState.sessions);
         const targetMin = appState.settings.dailyTargetMin;
-        const todayMinExact = todaySec / 60;
-        const pct = targetMin > 0 ? Math.min(100, Math.round((todayMinExact / targetMin) * 100)) : 0;
+        const pct = targetMin > 0 ? Math.min(100, Math.round(((todaySec / 60) / targetMin) * 100)) : 0;
 
         document.getElementById("analysis-target-label").textContent = "Target: " + targetMin + " mnt";
         document.getElementById("analysis-today-total").textContent = formatDuration(todaySec);
@@ -2452,7 +3899,39 @@
           chartEl.appendChild(col);
         });
 
-        /* Pembagian waktu per mapel */
+        /* Kalender Heatmap 12 Minggu (84 hari terakhir, disusun Senin-Minggu) */
+        const heatmapEl = document.getElementById("heatmap-grid");
+        heatmapEl.replaceChildren();
+        const todayMidnight = new Date(now);
+        todayMidnight.setHours(0, 0, 0, 0);
+        const dayOfWeekMon = (todayMidnight.getDay() + 6) % 7; /* 0 = Senin, 6 = Minggu */
+        const startDate = new Date(todayMidnight);
+        startDate.setDate(startDate.getDate() - (11 * 7 + dayOfWeekMon));
+
+        for (let offset = 0; offset < 84; offset++) {
+          const cur = new Date(startDate);
+          cur.setDate(startDate.getDate() + offset);
+          const dk = toLocalDateKey(cur.getTime());
+          const mins = Math.round((dailyTotalsSec.get(dk) || 0) / 60);
+          let level = 0;
+          if (mins >= 120) level = 4;
+          else if (mins >= 60) level = 3;
+          else if (mins >= 30) level = 2;
+          else if (mins > 0) level = 1;
+
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "heat-cell";
+          cell.dataset.level = String(level);
+          const dateNice = formatDateId(cur.getTime());
+          cell.setAttribute("aria-label", dateNice + ": " + mins + " menit");
+          cell.addEventListener("click", () => {
+            document.getElementById("heatmap-detail-text").textContent = dateNice + ": " + mins + " menit";
+          });
+          heatmapEl.appendChild(cell);
+        }
+
+        /* Pembagian waktu & Target mingguan per mapel */
         const breakdownEl = document.getElementById("subject-breakdown-list");
         const emptyAnalysisEl = document.getElementById("analysis-empty-state");
         breakdownEl.replaceChildren();
@@ -2460,40 +3939,111 @@
         const sortedSubjects = Array.from(subjectTotals.entries()).sort((a, b) => b[1] - a[1]);
         if (sortedSubjects.length === 0) {
           emptyAnalysisEl.hidden = false;
-          return;
+        } else {
+          emptyAnalysisEl.hidden = true;
+          for (const [subjName, sec] of sortedSubjects) {
+            const sharePct = totalSec > 0 ? Math.round((sec / totalSec) * 100) : 0;
+            const wrap = document.createElement("div");
+
+            const top = document.createElement("div");
+            top.className = "subject-row-top";
+
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "subject-row-name";
+            nameSpan.textContent = subjName;
+
+            const sk = subjName.toLocaleLowerCase("id-ID");
+            const targetObj = appState.subjectTargets[sk];
+            const weekMin = Math.round((subject7dTotals.get(sk) || 0) / 60);
+            const valSpan = document.createElement("span");
+            valSpan.textContent = targetObj
+              ? formatDuration(sec) + " (7hr: " + weekMin + "/" + targetObj.weeklyMin + " mnt)"
+              : formatDuration(sec) + " (" + sharePct + "%)";
+
+            top.appendChild(nameSpan);
+            top.appendChild(valSpan);
+
+            const track = document.createElement("div");
+            track.className = "progress-track";
+            track.style.height = "8px";
+            track.style.margin = "0";
+
+            const fill = document.createElement("div");
+            fill.className = "progress-fill";
+            const barPct = targetObj ? Math.min(100, Math.round((weekMin / targetObj.weeklyMin) * 100)) : sharePct;
+            fill.style.width = barPct + "%";
+
+            track.appendChild(fill);
+            wrap.appendChild(top);
+            wrap.appendChild(track);
+            breakdownEl.appendChild(wrap);
+          }
         }
-        emptyAnalysisEl.hidden = true;
 
-        for (const [subjName, sec] of sortedSubjects) {
-          const sharePct = totalSec > 0 ? Math.round((sec / totalSec) * 100) : 0;
-          const wrap = document.createElement("div");
+        /* Riwayat skor Mock Test */
+        const quizListEl = document.getElementById("quiz-analytics-list");
+        const quizEmptyEl = document.getElementById("quiz-analytics-empty");
+        quizListEl.replaceChildren();
 
-          const top = document.createElement("div");
-          top.className = "subject-row-top";
+        if (appState.quizResults.length === 0) {
+          quizEmptyEl.hidden = false;
+        } else {
+          quizEmptyEl.hidden = true;
+          for (const qr of appState.quizResults.slice(0, 10)) {
+            const row = document.createElement("div");
+            row.className = "log-item";
 
-          const nameSpan = document.createElement("span");
-          nameSpan.className = "subject-row-name";
-          nameSpan.textContent = subjName;
+            const meta = document.createElement("div");
+            meta.className = "log-meta";
+            const subj = document.createElement("div");
+            subj.className = "log-subject";
+            subj.textContent = qr.subject;
+            const det = document.createElement("div");
+            det.className = "log-details";
+            det.textContent = formatDateId(qr.finishedAt) + " | " + qr.correct + "/" + qr.total + " benar";
+            meta.appendChild(subj);
+            meta.appendChild(det);
 
-          const valSpan = document.createElement("span");
-          valSpan.textContent = formatDuration(sec) + " (" + sharePct + "%)";
+            const score = document.createElement("span");
+            score.className = "log-duration";
+            score.textContent = qr.scorePct + "%";
 
-          top.appendChild(nameSpan);
-          top.appendChild(valSpan);
+            row.appendChild(meta);
+            row.appendChild(score);
+            quizListEl.appendChild(row);
+          }
+        }
+      }
 
-          const track = document.createElement("div");
-          track.className = "progress-track";
-          track.style.height = "8px";
-          track.style.margin = "0";
+      function renderSubjectTargetsList() {
+        const container = document.getElementById("subject-targets-list");
+        container.replaceChildren();
+        const entries = Object.entries(appState.subjectTargets || {});
+        if (entries.length === 0) return;
 
-          const fill = document.createElement("div");
-          fill.className = "progress-fill";
-          fill.style.width = sharePct + "%";
+        for (const [key, item] of entries) {
+          const row = document.createElement("div");
+          row.className = "checklist-row";
 
-          track.appendChild(fill);
-          wrap.appendChild(top);
-          wrap.appendChild(track);
-          breakdownEl.appendChild(wrap);
+          const span = document.createElement("span");
+          span.className = "checklist-text";
+          span.textContent = item.name + ": " + item.weeklyMin + " menit/minggu";
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "icon-btn";
+          delBtn.setAttribute("aria-label", "Hapus target " + item.name);
+          delBtn.textContent = "x";
+          delBtn.addEventListener("click", () => {
+            delete appState.subjectTargets[key];
+            appState.updatedAt = Date.now();
+            pushStateToRemote();
+            renderAll();
+          });
+
+          row.appendChild(span);
+          row.appendChild(delBtn);
+          container.appendChild(row);
         }
       }
 
@@ -2507,11 +4057,19 @@
         document.getElementById("set-sound").checked = Boolean(s.soundEnabled);
         document.getElementById("set-vibrate").checked = Boolean(s.vibrateEnabled);
         document.getElementById("set-notify").checked = Boolean(s.notifyEnabled);
+
+        const aiCfg = loadAiConfig();
+        document.getElementById("gemini-api-key").value = aiCfg.apiKey;
+        document.getElementById("gemini-proxy-url").value = aiCfg.proxyUrl;
+        renderSubjectTargetsList();
       }
 
       function renderAll() {
         renderTimerView();
         renderSubjects();
+        renderChecklist();
+        renderFlashcardView();
+        renderQuizSetupView();
         renderLogView();
         renderAnalysisView();
         renderSettingsView();
@@ -2520,7 +4078,7 @@
       /* ---------------- Tab Navigation ---------------- */
 
       function activateTab(tabName) {
-        const validTabs = ["timer", "log", "analisis", "atur"];
+        const validTabs = ["timer", "latihan", "log", "analisis", "atur"];
         const target = validTabs.includes(tabName) ? tabName : "timer";
 
         validTabs.forEach((name) => {
@@ -2532,6 +4090,10 @@
           btn.setAttribute("aria-selected", String(isMatch));
         });
 
+        if (target === "latihan") {
+          renderFlashcardView();
+          renderQuizSetupView();
+        }
         if (target === "log") renderLogView();
         if (target === "analisis") renderAnalysisView();
         if (target === "atur") renderSettingsView();
@@ -2543,16 +4105,19 @@
         btn.addEventListener("click", () => activateTab(btn.dataset.tab));
       });
 
-      document.getElementById("btn-goto-timer-from-log").addEventListener("click", () => {
-        activateTab("timer");
+      document.getElementById("btn-goto-timer-from-log").addEventListener("click", () => activateTab("timer"));
+
+      document.querySelectorAll(".mode-btn[data-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => switchMode(btn.dataset.mode));
       });
 
-      document.querySelectorAll(".mode-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchMode(btn.dataset.mode));
+      document.querySelectorAll(".mode-btn[data-subtab]").forEach((btn) => {
+        btn.addEventListener("click", () => activateLatihanSubtab(btn.dataset.subtab));
       });
 
       document.getElementById("btn-start-pause").addEventListener("click", toggleStartPause);
       document.getElementById("btn-finish-save").addEventListener("click", () => completeCurrentTimer(true));
+      document.getElementById("btn-extend-5").addEventListener("click", extendFiveMinutes);
       document.getElementById("btn-reset").addEventListener("click", resetTimer);
 
       document.getElementById("theme-toggle-btn").addEventListener("click", () => {
@@ -2584,9 +4149,172 @@
         subjectInput.focus();
       });
 
+      /* Checklist form */
+      document.getElementById("checklist-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("checklist-input");
+        const val = inp.value.trim().slice(0, 80);
+        if (!val) return;
+        timerState.tasks.push({ id: generateId("tsk"), text: val, done: false });
+        inp.value = "";
+        saveTimerState();
+        renderChecklist();
+      });
+
+      /* Ambient sound */
+      document.querySelectorAll("#ambient-mode-chips .chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setAmbientSound(btn.dataset.ambient));
+      });
+      document.getElementById("ambient-volume").addEventListener("input", (e) => {
+        const val = Number(e.target.value);
+        document.getElementById("ambient-volume-val").textContent = val + "%";
+        if (ambientGain) {
+          ambientGain.gain.value = (val / 100) * (ambientMode === "white" ? 0.14 : 0.32);
+        }
+      });
+
+      /* Latihan Events */
+      document.getElementById("fc-filter-subject").addEventListener("change", () => {
+        fcCurrentId = null;
+        fcFlipped = false;
+        renderFlashcardView();
+      });
+
+      document.getElementById("btn-fc-practice-all").addEventListener("click", () => {
+        fcPracticeAll = !fcPracticeAll;
+        fcCurrentId = null;
+        fcFlipped = false;
+        renderFlashcardView();
+      });
+
+      document.getElementById("fc-card-flip").addEventListener("click", () => {
+        fcFlipped = !fcFlipped;
+        renderFlashcardView();
+      });
+
+      document.getElementById("btn-fc-again").addEventListener("click", () => rateCurrentFlashcard("again"));
+      document.getElementById("btn-fc-hard").addEventListener("click", () => rateCurrentFlashcard("hard"));
+      document.getElementById("btn-fc-good").addEventListener("click", () => rateCurrentFlashcard("good"));
+
+      document.getElementById("btn-fc-delete").addEventListener("click", () => {
+        if (!fcCurrentId) return;
+        const id = fcCurrentId;
+        appState.flashcards = appState.flashcards.filter((c) => c.id !== id);
+        if (!appState.deletedFlashcardIds.includes(id)) appState.deletedFlashcardIds.push(id);
+        appState.updatedAt = Date.now();
+        fcCurrentId = null;
+        fcFlipped = false;
+        pushStateToRemote();
+        renderFlashcardView();
+      });
+
+      document.getElementById("btn-fc-goto-create").addEventListener("click", () => activateLatihanSubtab("gen"));
+      document.getElementById("btn-quiz-goto-create").addEventListener("click", () => activateLatihanSubtab("gen"));
+      document.getElementById("quiz-subject-select").addEventListener("change", renderQuizSetupView);
+      document.getElementById("btn-quiz-start").addEventListener("click", startMockTest);
+      document.getElementById("btn-quiz-prev").addEventListener("click", () => {
+        if (activeQuiz && activeQuiz.currentIndex > 0) {
+          activeQuiz.currentIndex -= 1;
+          renderQuizRunner();
+        }
+      });
+      document.getElementById("btn-quiz-next").addEventListener("click", () => {
+        if (activeQuiz && activeQuiz.currentIndex < activeQuiz.questions.length - 1) {
+          activeQuiz.currentIndex += 1;
+          renderQuizRunner();
+        }
+      });
+      document.getElementById("btn-quiz-submit").addEventListener("click", finishMockTest);
+      document.getElementById("btn-quiz-back").addEventListener("click", () => {
+        document.getElementById("quiz-result-card").hidden = true;
+        document.getElementById("quiz-setup-card").hidden = false;
+        renderQuizSetupView();
+      });
+
+      document.getElementById("btn-gemini-generate").addEventListener("click", generateWithGemini);
+      document.getElementById("btn-goto-ai-settings").addEventListener("click", () => {
+        activateTab("atur");
+        document.getElementById("gemini-api-key").focus();
+      });
+
+      document.getElementById("manual-fc-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const subj = normalizeSubject(document.getElementById("mfc-subject").value) || "Umum";
+        const front = document.getElementById("mfc-front").value.trim();
+        const back = document.getElementById("mfc-back").value.trim();
+        const card = sanitizeFlashcard({
+          id: generateId("fc"),
+          subject: subj,
+          front,
+          back,
+          intervalDays: 0,
+          ease: 2.5,
+          reps: 0,
+          dueAt: Date.now(),
+          updatedAt: Date.now()
+        });
+        if (!card) return;
+        appState.flashcards.push(card);
+        if (subj !== "Umum") addSubjectToList(subj);
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+        document.getElementById("mfc-front").value = "";
+        document.getElementById("mfc-back").value = "";
+        renderAll();
+        showInlineFeedback("manual-fc-feedback", "Flashcard berhasil ditambahkan ke mapel " + subj + ".", "success");
+      });
+
+      document.getElementById("btn-bulk-fc-import").addEventListener("click", () => {
+        const subj = document.getElementById("bulk-fc-subject").value;
+        const raw = document.getElementById("bulk-fc-text").value;
+        const parsed = parseBulkFlashcards(raw, subj);
+        if (parsed.length === 0) {
+          showInlineFeedback("manual-fc-feedback", "Format tidak cocok. Gunakan format 'Pertanyaan | Jawaban' per baris.", "warn");
+          return;
+        }
+        appState.flashcards.push(...parsed);
+        const cleanSubj = normalizeSubject(subj);
+        if (cleanSubj) addSubjectToList(cleanSubj);
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+        document.getElementById("bulk-fc-text").value = "";
+        renderAll();
+        showInlineFeedback("manual-fc-feedback", parsed.length + " flashcard berhasil diimpor.", "success");
+      });
+
+      document.getElementById("manual-q-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const subj = normalizeSubject(document.getElementById("mq-subject").value) || "Umum";
+        const q = sanitizeQuestion({
+          id: generateId("q"),
+          subject: subj,
+          stem: document.getElementById("mq-stem").value,
+          options: [
+            document.getElementById("mq-opt-0").value,
+            document.getElementById("mq-opt-1").value,
+            document.getElementById("mq-opt-2").value,
+            document.getElementById("mq-opt-3").value
+          ],
+          correctIndex: document.getElementById("mq-correct").value,
+          explanation: document.getElementById("mq-exp").value,
+          updatedAt: Date.now()
+        });
+        if (!q) {
+          showInlineFeedback("manual-q-feedback", "Lengkapi pertanyaan dan keempat opsi jawaban.", "error");
+          return;
+        }
+        appState.questions.push(q);
+        if (subj !== "Umum") addSubjectToList(subj);
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+        e.target.reset();
+        renderAll();
+        showInlineFeedback("manual-q-feedback", "Soal Mock Test berhasil disimpan.", "success");
+      });
+
       document.getElementById("log-filter-input").addEventListener("input", renderLogView);
 
-      /* Form pengaturan */
+      /* Pengaturan Timer */
       document.getElementById("settings-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const nextSettings = sanitizeSettings({
@@ -2605,9 +4333,7 @@
         appState.settingsUpdatedAt = Date.now();
         appState.updatedAt = Date.now();
 
-        if (nextSettings.notifyEnabled) {
-          requestNotificationPermissionIfNeeded();
-        }
+        if (nextSettings.notifyEnabled) requestNotificationPermissionIfNeeded();
         syncTimerIfIdle();
         pushStateToRemote();
         renderAll();
@@ -2622,6 +4348,37 @@
         showInlineFeedback("settings-feedback", "Tes bunyi dan notifikasi dijalankan.", "info");
       });
 
+      /* Target Mingguan per Mapel */
+      document.getElementById("subject-target-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = normalizeSubject(document.getElementById("target-subject-name").value);
+        const weeklyMin = Math.min(4200, Math.max(10, Math.round(Number(document.getElementById("target-weekly-min").value) || 0)));
+        if (!name) return;
+        const key = name.toLocaleLowerCase("id-ID");
+        appState.subjectTargets[key] = { name, weeklyMin, updatedAt: Date.now() };
+        addSubjectToList(name);
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+        document.getElementById("target-subject-name").value = "";
+        renderAll();
+        showInlineFeedback("subject-target-feedback", "Target mingguan untuk " + name + " disimpan (" + weeklyMin + " mnt).", "success");
+      });
+
+      /* Konfigurasi AI lokal */
+      document.getElementById("btn-save-ai-config").addEventListener("click", () => {
+        const apiKey = document.getElementById("gemini-api-key").value.trim();
+        const proxyUrl = document.getElementById("gemini-proxy-url").value.trim();
+        localStorage.setItem(STORAGE_KEY_AI_CFG, JSON.stringify({ apiKey, proxyUrl }));
+        showInlineFeedback("ai-config-feedback", "Konfigurasi AI disimpan aman di perangkat ini.", "success");
+      });
+
+      document.getElementById("btn-clear-ai-config").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY_AI_CFG);
+        document.getElementById("gemini-api-key").value = "";
+        document.getElementById("gemini-proxy-url").value = "";
+        showInlineFeedback("ai-config-feedback", "Konfigurasi AI dihapus dari perangkat.", "info");
+      });
+
       /* Impor mapel */
       document.getElementById("btn-import-subjects").addEventListener("click", () => {
         const textarea = document.getElementById("import-subjects-text");
@@ -2633,7 +4390,7 @@
         appState.subjects = result.merged;
         appState.updatedAt = Date.now();
         pushStateToRemote();
-        renderSubjects();
+        renderAll();
 
         const msg = result.addedCount + " mapel berhasil diimpor" +
           (result.skippedDuplicates > 0 ? " (" + result.skippedDuplicates + " duplikat dilewati)." : ".");
@@ -2647,7 +4404,7 @@
           showInlineFeedback("data-feedback", "Belum ada sesi belajar untuk diekspor ke CSV.", "warn");
           return;
         }
-        const rows = [["ID", "Mapel", "Tanggal", "Mulai", "Selesai", "Durasi (detik)", "Durasi (menit)"]];
+        const rows = [["ID", "Mapel", "Tanggal", "Mulai", "Selesai", "Durasi (detik)", "Durasi (menit)", "Target Sesi"]];
         for (const ses of appState.sessions) {
           rows.push([
             ses.id,
@@ -2656,7 +4413,8 @@
             formatTimeId(ses.startedAt),
             formatTimeId(ses.endedAt),
             ses.durationSec,
-            (ses.durationSec / 60).toFixed(2)
+            (ses.durationSec / 60).toFixed(2),
+            ses.tasksDone || ""
           ]);
         }
         const csvContent = "\uFEFF" + rows.map((r) => r.map(csvEscape).join(",")).join("\n");
@@ -2758,15 +4516,11 @@
 
       /* Visibility & Network Listeners */
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && timerState.running) {
-          tickTimer();
-        }
+        if (!document.hidden && timerState.running) tickTimer();
       });
 
       window.addEventListener("online", () => {
-        if (pendingRemotePush || (syncAdapter && syncAdapter.isConnected())) {
-          pushStateToRemote();
-        }
+        if (pendingRemotePush || (syncAdapter && syncAdapter.isConnected())) pushStateToRemote();
       });
 
       window.addEventListener("offline", () => {
@@ -2779,12 +4533,19 @@
         });
       }
 
+      /* Service Worker Offline PWA */
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
       /* ---------------- Boot ---------------- */
       applyTheme();
       renderAll();
 
       if (timerState.running) {
-        if (timerState.remainingMs <= 0) {
+        if (timerState.mode !== "stopwatch" && timerState.remainingMs <= 0) {
           completeCurrentTimer(false);
         } else {
           startTickLoop();
