@@ -2060,8 +2060,15 @@ match /data/syncCodes/{codeHash}/{document=**} {
     (() => {
       "use strict";
 
-      /* Opsional: tempel konfigurasi Firebase publik projectmu di sini jika ingin langsung aktif */
-      const EMBEDDED_FIREBASE_CONFIG = null;
+      /* Konfigurasi Firebase publik project untuk sinkronisasi otomatis antar perangkat */
+      const EMBEDDED_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyDZZtclojThCD_7YX7Y1OVm00d0clCueN8",
+        authDomain: "study-assistant-36728.firebaseapp.com",
+        projectId: "study-assistant-36728",
+        storageBucket: "study-assistant-36728.firebasestorage.app",
+        messagingSenderId: "86841102843",
+        appId: "1:86841102843:web:751374d9f399cd8729fb5e"
+      };
 
       const STORAGE_KEY_STATE = "studyAssistant_state_v1";
       const STORAGE_KEY_TIMER = "studyAssistant_timer_v1";
