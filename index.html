@@ -1869,10 +1869,35 @@
             </div>
           </div>
 
+          <div id="sync-code-controls" class="stack-sm" style="margin-bottom: 12px;" hidden>
+            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
+              <div class="field-label" style="margin-bottom: 4px;">Atau sinkron tanpa akun Google (Kode Unik)</div>
+              <p class="muted-text" id="sync-code-status-text">Buat kode unik baru atau masukkan kode dari perangkat lain.</p>
+            </div>
+            <div id="sync-code-setup-row" class="stack-sm">
+              <button type="button" class="btn btn-secondary" id="btn-create-sync-code">Buat Kode Sinkron Baru</button>
+              <div class="input-row">
+                <label class="sr-only" for="sync-code-input">Masukkan kode sinkron unik</label>
+                <input type="text" id="sync-code-input" class="text-input" maxlength="32" placeholder="Tempel kode (contoh: ST-XXXX-XXXX-...)" autocomplete="off">
+                <button type="button" class="btn btn-primary" id="btn-join-sync-code">Gabung</button>
+              </div>
+            </div>
+            <div id="sync-code-active-row" class="stack-sm" hidden>
+              <div class="checklist-row" style="justify-content: space-between;">
+                <strong id="sync-code-display" style="font-family: ui-monospace, monospace; letter-spacing: 0.04em;"></strong>
+                <button type="button" class="btn" id="btn-copy-sync-code" style="min-height: 40px; padding: 6px 12px;">Salin</button>
+              </div>
+              <div class="row-wrap">
+                <button type="button" class="btn btn-secondary" id="btn-code-sync-now" style="flex: 1;">Sinkron sekarang</button>
+                <button type="button" class="btn btn-danger" id="btn-leave-sync-code">Putuskan Kode</button>
+              </div>
+            </div>
+          </div>
+
           <details class="details-guide" id="firebase-config-details">
-            <summary>Pengaturan Firebase (untuk sinkron HP dan laptop)</summary>
+            <summary>Pengaturan Firebase Admin (untuk pemilik web)</summary>
             <div class="stack-sm" style="margin-top: 10px;">
-              <p class="muted-text">Tempel objek <strong>firebaseConfig</strong> dalam format JSON dari Firebase Console, lalu simpan. Setelah itu masuk dengan akun Google yang sama di HP dan laptop.</p>
+              <p class="muted-text">Tempel objek <strong>firebaseConfig</strong> dari Firebase Console (aktifkan Google Sign-In &amp; Anonymous Auth), lalu simpan.</p>
               <label class="sr-only" for="firebase-config-input">JSON Konfigurasi Firebase</label>
               <textarea id="firebase-config-input" class="textarea-input" style="min-height: 96px; font-family: monospace; font-size: 0.8rem;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
               <div class="row-wrap">
@@ -1883,6 +1908,10 @@
               <pre class="code-snippet">match /data/users/{userId}/{document=**} {
   allow read, write: if request.auth != null
     &amp;&amp; request.auth.uid == userId;
+}
+match /data/syncCodes/{codeHash}/{document=**} {
+  allow get, create, update: if request.auth != null;
+  allow list, delete: if false;
 }</pre>
             </div>
           </details>
@@ -2011,11 +2040,12 @@
           </section>
 
           <section class="card stack-sm" id="guide-sec-sync">
-            <h3 class="section-heading" style="margin: 0;">6. Backup, Sinkron Firebase &amp; Install PWA</h3>
+            <h3 class="section-heading" style="margin: 0;">6. Backup, Sinkron Antar Perangkat &amp; Install PWA</h3>
             <ul class="guide-list">
               <li><strong>Impor Mapel Massal (Tab Atur):</strong> tempel daftar pelajaran (dipisah baris baru, koma, atau titik koma). Nomor urut dan tanda <code>-</code> / <code>•</code> dibersihkan otomatis.</li>
-              <li><strong>Pindah Perangkat Tanpa Akun:</strong> pakai tombol <strong>Ekspor backup JSON</strong> lalu <strong>Impor backup JSON</strong> di perangkat lain. Data akan digabung tanpa menimpa sesi yang sudah ada. Untuk olah data di Excel, pakai <strong>Ekspor log ke CSV</strong>.</li>
-              <li><strong>Sinkron Otomatis HP dan Laptop (Opsional - Firebase):</strong> buat project gratis di <a class="guide-link" href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a>, aktifkan <strong>Authentication (Google)</strong> dan <strong>Firestore Database</strong>, tambahkan domain GitHub Pages di <strong>Authentication → Settings → Authorized domains</strong>, pasang aturan akses yang tertera di tab <strong>Atur</strong>, lalu tempel <code>firebaseConfig</code> di tab <strong>Atur → Sinkronisasi Antar Perangkat</strong>.</li>
+              <li><strong>Sinkron dengan Akun Google:</strong> jika server sinkron sudah aktif, buka tab <strong>Atur → Sinkronisasi Antar Perangkat</strong> lalu klik <strong>Masuk dengan Google</strong> di HP dan laptop. Data tersimpan aman per akun.</li>
+              <li><strong>Sinkron Pakai Kode Unik (Tanpa Akun Google):</strong> klik <strong>Buat Kode Sinkron Baru</strong> di satu perangkat, lalu tempel kode tersebut di perangkat lain dan klik <strong>Gabung</strong>. Simpan kodemu baik-baik karena hanya perangkat yang memiliki kode itu yang bisa menyinkronkannya.</li>
+              <li><strong>Pindah Perangkat Manual (Offline Backup):</strong> pakai tombol <strong>Ekspor backup JSON</strong> lalu <strong>Impor backup JSON</strong> di perangkat lain. Untuk olah data di Excel, pakai <strong>Ekspor log ke CSV</strong>.</li>
               <li><strong>Install ke Layar Utama (PWA):</strong> di Chrome Android ketuk menu titik tiga lalu <strong>Tambahkan ke layar utama / Install app</strong>. Di Safari iPhone ketuk ikon Bagikan lalu <strong>Add to Home Screen</strong>. Aplikasi tetap bisa dibuka saat offline.</li>
             </ul>
           </section>
@@ -2036,6 +2066,7 @@
       const STORAGE_KEY_STATE = "studyAssistant_state_v1";
       const STORAGE_KEY_TIMER = "studyAssistant_timer_v1";
       const STORAGE_KEY_FB_CFG = "studyAssistant_firebaseConfig_v1";
+      const STORAGE_KEY_SYNC_CODE = "studyAssistant_syncCode_v1";
       const STORAGE_KEY_AI_CFG = "studyAssistant_aiConfig_v1";
       const MAX_SUBJECT_LEN = 40;
       const MAX_QUICK_SUBJECTS = 40;
@@ -2683,6 +2714,38 @@
         };
       }
 
+      function generateSyncCode() {
+        const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const bytes = new Uint8Array(16);
+        if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+        }
+        let raw = "";
+        for (let i = 0; i < 16; i++) {
+          raw += alphabet[bytes[i] % alphabet.length];
+        }
+        return "ST-" + raw.slice(0, 4) + "-" + raw.slice(4, 8) + "-" + raw.slice(8, 12) + "-" + raw.slice(12, 16);
+      }
+
+      function normalizeSyncCode(raw) {
+        const clean = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const body = clean.startsWith("ST") && clean.length >= 14 ? clean.slice(2) : clean;
+        if (body.length < 12) return "";
+        return "ST-" + body.slice(0, 4) + "-" + body.slice(4, 8) + "-" + body.slice(8, 12) + "-" + body.slice(12, 16);
+      }
+
+      async function hashSyncCode(formattedCode) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error("Kode sinkron membutuhkan koneksi HTTPS.");
+        }
+        const canonical = formattedCode.replace(/[^A-Z0-9]/g, "");
+        const encoded = new TextEncoder().encode("study-assistant-sync:" + canonical);
+        const digest = await window.crypto.subtle.digest("SHA-256", encoded);
+        return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
       async function createFirebaseAdapter(config) {
         const fbAppMod = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
         const fbAuthMod = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
@@ -2695,11 +2758,57 @@
         const provider = new fbAuthMod.GoogleAuthProvider();
 
         let currentUser = auth.currentUser;
+        let activeSyncCode = localStorage.getItem(STORAGE_KEY_SYNC_CODE) || "";
+        let activeCodeHash = "";
         let unsubscribeSnap = null;
         let unsubscribeAuth = null;
+        let snapshotCallback = null;
+        let uiCallback = null;
 
-        function getUserDocRef(uid) {
-          return fbFsMod.doc(db, "data", "users", uid, "state");
+        function clearSnap() {
+          if (unsubscribeSnap) {
+            unsubscribeSnap();
+            unsubscribeSnap = null;
+          }
+        }
+
+        function getActiveDocRef() {
+          if (currentUser && !currentUser.isAnonymous) {
+            return fbFsMod.doc(db, "data", "users", currentUser.uid, "state");
+          }
+          if (currentUser && activeCodeHash) {
+            return fbFsMod.doc(db, "data", "syncCodes", activeCodeHash, "state");
+          }
+          return null;
+        }
+
+        async function attachActiveListener() {
+          clearSnap();
+          if (activeSyncCode && (!currentUser || currentUser.isAnonymous)) {
+            activeCodeHash = await hashSyncCode(activeSyncCode);
+          } else {
+            activeCodeHash = "";
+          }
+          if (uiCallback) uiCallback(currentUser, activeSyncCode);
+
+          const ref = getActiveDocRef();
+          if (!ref) {
+            setSyncStatus("offline");
+            return;
+          }
+
+          setSyncStatus(navigator.onLine ? "menyimpan" : "offline");
+          unsubscribeSnap = fbFsMod.onSnapshot(
+            ref,
+            (snap) => {
+              if (snap.exists()) {
+                if (snapshotCallback) snapshotCallback(snap.data());
+              } else {
+                pushStateToRemote();
+              }
+            },
+            () => setSyncStatus("offline")
+          );
         }
 
         return {
@@ -2708,10 +2817,15 @@
           getUser() {
             return currentUser;
           },
+          getSyncCode() {
+            return activeSyncCode;
+          },
           isConnected() {
-            return Boolean(currentUser) && navigator.onLine;
+            return Boolean(getActiveDocRef()) && navigator.onLine;
           },
           async signIn() {
+            activeSyncCode = "";
+            localStorage.removeItem(STORAGE_KEY_SYNC_CODE);
             try {
               await fbAuthMod.signInWithPopup(auth, provider);
             } catch (err) {
@@ -2722,49 +2836,67 @@
               }
             }
           },
-          async signOut() {
-            if (unsubscribeSnap) {
-              unsubscribeSnap();
-              unsubscribeSnap = null;
+          async connectSyncCode(formattedCode) {
+            const norm = normalizeSyncCode(formattedCode);
+            if (!norm) throw new Error("Kode sinkron tidak valid.");
+            await hashSyncCode(norm);
+            activeSyncCode = norm;
+            localStorage.setItem(STORAGE_KEY_SYNC_CODE, norm);
+            if (!auth.currentUser) {
+              await fbAuthMod.signInAnonymously(auth);
+            } else {
+              currentUser = auth.currentUser;
+              await attachActiveListener();
             }
+            return norm;
+          },
+          async disconnectSyncCode() {
+            activeSyncCode = "";
+            activeCodeHash = "";
+            localStorage.removeItem(STORAGE_KEY_SYNC_CODE);
+            clearSnap();
+            if (currentUser && currentUser.isAnonymous) {
+              await fbAuthMod.signOut(auth);
+            } else if (uiCallback) {
+              uiCallback(currentUser, "");
+            }
+            setSyncStatus("offline");
+          },
+          async signOut() {
+            clearSnap();
+            activeSyncCode = "";
+            activeCodeHash = "";
+            localStorage.removeItem(STORAGE_KEY_SYNC_CODE);
             await fbAuthMod.signOut(auth);
           },
-          start(onRemoteData, onAuthChange) {
-            unsubscribeAuth = fbAuthMod.onAuthStateChanged(auth, (user) => {
+          start(onRemoteData, onStateChange) {
+            snapshotCallback = onRemoteData;
+            uiCallback = onStateChange;
+            unsubscribeAuth = fbAuthMod.onAuthStateChanged(auth, async (user) => {
               currentUser = user;
-              if (unsubscribeSnap) {
-                unsubscribeSnap();
-                unsubscribeSnap = null;
+              if (!user && activeSyncCode) {
+                try {
+                  await fbAuthMod.signInAnonymously(auth);
+                  return;
+                } catch (err) {
+                  setSyncStatus("offline");
+                }
               }
-              if (onAuthChange) onAuthChange(user);
-              if (user) {
-                setSyncStatus(navigator.onLine ? "menyimpan" : "offline");
-                const ref = getUserDocRef(user.uid);
-                unsubscribeSnap = fbFsMod.onSnapshot(
-                  ref,
-                  (snap) => {
-                    if (snap.exists()) {
-                      onRemoteData(snap.data());
-                    } else {
-                      pushStateToRemote();
-                    }
-                  },
-                  () => setSyncStatus("offline")
-                );
-              } else {
+              try {
+                await attachActiveListener();
+              } catch (err) {
                 setSyncStatus("offline");
               }
             });
           },
           async push(stateData) {
-            if (!currentUser) return;
-            const ref = getUserDocRef(currentUser.uid);
+            const ref = getActiveDocRef();
+            if (!ref) return;
             await fbFsMod.setDoc(ref, stateData, { merge: true });
           },
           stop() {
-            if (unsubscribeSnap) unsubscribeSnap();
+            clearSnap();
             if (unsubscribeAuth) unsubscribeAuth();
-            unsubscribeSnap = null;
             unsubscribeAuth = null;
           }
         };
@@ -2814,6 +2946,11 @@
       async function initSyncSystem() {
         const descEl = document.getElementById("sync-backend-desc");
         const authControls = document.getElementById("sync-auth-controls");
+        const codeControls = document.getElementById("sync-code-controls");
+        const codeSetupRow = document.getElementById("sync-code-setup-row");
+        const codeActiveRow = document.getElementById("sync-code-active-row");
+        const codeDisplay = document.getElementById("sync-code-display");
+        const codeStatusText = document.getElementById("sync-code-status-text");
         const userInfoEl = document.getElementById("sync-user-info");
         const btnSignIn = document.getElementById("btn-cloud-signin");
         const btnSignOut = document.getElementById("btn-cloud-signout");
@@ -2830,6 +2967,7 @@
           syncAdapter = artifactAdapter;
           descEl.textContent = "Terhubung ke " + artifactAdapter.label + " dengan pembaruan real-time (onSnapshot).";
           authControls.hidden = true;
+          codeControls.hidden = true;
           fbDetails.hidden = true;
           setSyncStatus(navigator.onLine ? "menyimpan" : "offline");
           artifactAdapter.start(handleRemoteSnapshot);
@@ -2839,35 +2977,56 @@
 
         const fbConfig = getStoredFirebaseConfig();
         if (fbConfig) {
-          document.getElementById("firebase-config-input").value = JSON.stringify(fbConfig, null, 2);
-          descEl.textContent = "Konfigurasi Firebase aktif. Masuk dengan Google untuk sinkron real-time di path data/users/<id>.";
+          const isEmbedded = Boolean(EMBEDDED_FIREBASE_CONFIG && EMBEDDED_FIREBASE_CONFIG.apiKey);
+          fbDetails.hidden = isEmbedded;
+          if (!isEmbedded) {
+            document.getElementById("firebase-config-input").value = JSON.stringify(fbConfig, null, 2);
+          }
+          descEl.textContent = "Pilih salah satu cara sinkronisasi antar perangkat: masuk dengan akun Google atau pakai Kode Unik.";
           authControls.hidden = false;
+          codeControls.hidden = false;
           try {
             const fbAdapter = await createFirebaseAdapter(fbConfig);
             syncAdapter = fbAdapter;
-            fbAdapter.start(handleRemoteSnapshot, (user) => {
-              if (user) {
-                userInfoEl.textContent = "Akun: " + (user.email || user.displayName || user.uid);
+            fbAdapter.start(handleRemoteSnapshot, (user, syncCode) => {
+              const isGoogleUser = Boolean(user && !user.isAnonymous);
+              if (isGoogleUser) {
+                userInfoEl.textContent = "Akun Google: " + (user.email || user.displayName || user.uid);
                 btnSignIn.hidden = true;
                 btnSignOut.hidden = false;
                 btnSyncNow.hidden = false;
+                codeControls.hidden = true;
+              } else if (syncCode) {
+                authControls.hidden = true;
+                codeControls.hidden = false;
+                codeSetupRow.hidden = true;
+                codeActiveRow.hidden = false;
+                codeDisplay.textContent = syncCode;
+                codeStatusText.textContent = "Tersambung dengan kode unik. Masukkan kode yang sama di perangkat lain.";
               } else {
-                userInfoEl.textContent = "Belum masuk. Data tersimpan lokal sampai kamu login.";
+                authControls.hidden = false;
+                userInfoEl.textContent = "Masuk dengan akun Google untuk sinkron otomatis:";
                 btnSignIn.hidden = false;
                 btnSignOut.hidden = true;
                 btnSyncNow.hidden = true;
+                codeControls.hidden = false;
+                codeSetupRow.hidden = false;
+                codeActiveRow.hidden = true;
+                codeStatusText.textContent = "Buat kode unik baru atau masukkan kode dari perangkat lain.";
               }
             });
           } catch (err) {
             descEl.textContent = "Gagal memuat Firebase SDK (kemungkinan offline atau konfigurasi tidak valid). Mode offline lokal tetap berjalan.";
             authControls.hidden = true;
+            codeControls.hidden = true;
             setSyncStatus("offline");
           }
           return;
         }
 
-        descEl.textContent = "Mode penyimpanan lokal aktif (localStorage). Kamu tetap bisa pasang Firebase kapan saja di bawah, atau gunakan Ekspor/Impor JSON untuk pindah perangkat.";
+        descEl.textContent = "Server sinkronisasi belum dihubungkan oleh pemilik web. Data tetap tersimpan aman secara lokal (localStorage), dan kamu bisa memindahkan data antar perangkat lewat Ekspor/Impor JSON.";
         authControls.hidden = true;
+        codeControls.hidden = true;
         fbDetails.hidden = false;
         setSyncStatus("offline");
       }
@@ -5269,6 +5428,52 @@
 
       document.getElementById("btn-cloud-sync-now").addEventListener("click", () => {
         pushStateToRemote();
+      });
+
+      document.getElementById("btn-create-sync-code").addEventListener("click", async () => {
+        if (!syncAdapter || typeof syncAdapter.connectSyncCode !== "function") return;
+        try {
+          const newCode = generateSyncCode();
+          await syncAdapter.connectSyncCode(newCode);
+          showInlineFeedback("sync-feedback", "Kode sinkron baru dibuat. Simpan dan tempel di perangkat lain: " + newCode, "success");
+        } catch (err) {
+          showInlineFeedback("sync-feedback", "Gagal membuat kode sinkron: " + (err && err.message ? err.message : "Pastikan Anonymous Auth aktif di Firebase."), "error");
+        }
+      });
+
+      document.getElementById("btn-join-sync-code").addEventListener("click", async () => {
+        if (!syncAdapter || typeof syncAdapter.connectSyncCode !== "function") return;
+        const raw = document.getElementById("sync-code-input").value;
+        try {
+          const joined = await syncAdapter.connectSyncCode(raw);
+          document.getElementById("sync-code-input").value = "";
+          showInlineFeedback("sync-feedback", "Berhasil tersambung ke kode " + joined + ". Menyinkronkan...", "success");
+        } catch (err) {
+          showInlineFeedback("sync-feedback", "Kode tidak valid atau gagal tersambung: " + (err && err.message ? err.message : "Periksa kode."), "error");
+        }
+      });
+
+      document.getElementById("btn-copy-sync-code").addEventListener("click", async () => {
+        const code = syncAdapter && typeof syncAdapter.getSyncCode === "function" ? syncAdapter.getSyncCode() : "";
+        if (!code) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(code);
+          }
+          showInlineFeedback("sync-feedback", "Kode sinkron disalin ke clipboard.", "success");
+        } catch (err) {
+          showInlineFeedback("sync-feedback", "Salin manual kode di atas: " + code, "info");
+        }
+      });
+
+      document.getElementById("btn-code-sync-now").addEventListener("click", () => {
+        pushStateToRemote();
+      });
+
+      document.getElementById("btn-leave-sync-code").addEventListener("click", async () => {
+        if (!syncAdapter || typeof syncAdapter.disconnectSyncCode !== "function") return;
+        await syncAdapter.disconnectSyncCode();
+        showInlineFeedback("sync-feedback", "Kode sinkron diputuskan dari perangkat ini.", "info");
       });
 
       /* Visibility & Network Listeners */
