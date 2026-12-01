@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" id="meta-theme-color" content="#FAF8F4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Timer Belajar">
+  <meta name="description" content="Aplikasi Pomodoro dan catatan sesi belajar mobile-first dengan analisis dan sinkronisasi lintas perangkat.">
+  <title>Timer Belajar</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B6B4A'/%3E%3Ccircle cx='32' cy='34' r='18' fill='none' stroke='%23FAF8F4' stroke-width='4.5'/%3E%3Cpath d='M32 23v11l7 5' fill='none' stroke='%23FAF8F4' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 11h14' fill='none' stroke='%23FAF8F4' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%231B6B4A'/%3E%3Ccircle cx='90' cy='96' r='50' fill='none' stroke='%23FAF8F4' stroke-width='12'/%3E%3Cpath d='M90 66v30l20 14' fill='none' stroke='%23FAF8F4' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M70 32h40' fill='none' stroke='%23FAF8F4' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Timer%20Belajar%20-%20Study%20Assistant%22%2C%22short_name%22%3A%22Timer%20Belajar%22%2C%22description%22%3A%22Timer%20Pomodoro%2C%20catatan%20sesi%20belajar%2C%20dan%20analisis%20harian.%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF8F4%22%2C%22theme_color%22%3A%22%231B6B4A%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%200%20512%20512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'104'%2520fill%3D'%25231B6B4A'%2F%253E%253Ccircle%2520cx%3D'256'%2520cy%3D'274'%2520r%3D'140'%2520fill%3D'none'%2520stroke%3D'%2523FAF8F4'%2520stroke-width%3D'32'%2F%253E%253Cpath%2520d%3D'M256%20190v84l56%2038'%2520fill%3D'none'%2520stroke%3D'%2523FAF8F4'%2520stroke-width%3D'32'%2520stroke-linecap%3D'round'%2520stroke-linejoin%3D'round'%2F%253E%253Cpath%2520d%3D'M200%2092h112'%2520fill%3D'none'%2520stroke%3D'%2523FAF8F4'%2520stroke-width%3D'32'%2520stroke-linecap%3D'round'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-alt: #F1EDE4;
+      --ink: #181A18;
+      --ink-muted: #525752;
+      --border: #D6D0C4;
+      --border-strong: #9E9789;
+      --accent: #1B6B4A;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #E3F1EA;
+      --break: #1D4ED8;
+      --break-ink: #FFFFFF;
+      --break-soft: #E6EEFC;
+      --warn: #92400E;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --focus-ring: #1B6B4A;
+      --shadow-sm: 0 1px 2px rgba(24, 26, 24, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --nav-h: 68px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #141615;
+      --surface: #1E211F;
+      --surface-alt: #272B28;
+      --ink: #F2F0EB;
+      --ink-muted: #A7ACA6;
+      --border: #363C38;
+      --border-strong: #636B65;
+      --accent: #49B684;
+      --accent-ink: #0D1A13;
+      --accent-soft: #173326;
+      --break: #60A5FA;
+      --break-ink: #0B192C;
+      --break-soft: #182942;
+      --warn: #FBBF24;
+      --warn-soft: #33270F;
+      --danger: #F87171;
+      --danger-soft: #3A1A1A;
+      --focus-ring: #49B684;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      max-width: 560px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sync-status[data-sync="tersinkron"] {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .sync-status[data-sync="menyimpan"] {
+      border-color: var(--break);
+      background-color: var(--break-soft);
+      color: var(--break);
+    }
+
+    .sync-status[data-sync="offline"] {
+      border-color: var(--border-strong);
+      background-color: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      cursor: pointer;
+      padding: 0 10px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .icon-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 16px 16px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* Cards & sections */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-heading {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .muted-text {
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+      margin: 0;
+    }
+
+    /* Segmented mode control */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn[aria-selected="true"] {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Timer focal card */
+    .timer-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px 16px;
+      gap: 16px;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: min(240px, 68vw);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .timer-ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--surface-alt);
+      stroke-width: 10;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear, stroke 0.2s ease;
+    }
+
+    .timer-card[data-mode="short"] .ring-progress,
+    .timer-card[data-mode="long"] .ring-progress {
+      stroke: var(--break);
+    }
+
+    .timer-readout {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .timer-mode-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .timer-card[data-mode="short"] .timer-mode-label,
+    .timer-card[data-mode="long"] .timer-mode-label {
+      color: var(--break);
+    }
+
+    .timer-digits {
+      font-size: clamp(2.6rem, 11vw, 3.5rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .timer-cycle-info {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-alt);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      background-color: var(--accent);
+    }
+
+    .timer-card[data-mode="short"] .btn-primary,
+    .timer-card[data-mode="long"] .btn-primary {
+      background-color: var(--break);
+      color: var(--break-ink);
+      border-color: var(--break);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--danger);
+      background-color: var(--surface);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--danger-soft);
+    }
+
+    .btn-full {
+      grid-column: 1 / -1;
+    }
+
+    /* Subject input & chips */
+    .field-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-size: 0.9375rem;
+    }
+
+    .textarea-input {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .char-counter {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Log list */
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .log-item:first-child {
+      padding-top: 0;
+    }
+
+    .log-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .log-subject {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .log-details {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .log-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .log-duration {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.875rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Analytics */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 390px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 170px;
+      padding-top: 24px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .bar-val {
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 34px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      background-color: var(--surface-alt);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      background-color: var(--accent);
+      border-radius: 6px 6px 0 0;
+      min-height: 0;
+      transition: height 0.25s ease;
+    }
+
+    .bar-day {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .subject-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .subject-row-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .subject-row-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Settings forms */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 420px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .toggle-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .feedback-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: none;
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-box[data-kind="success"] {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .feedback-box[data-kind="error"] {
+      border-color: var(--danger);
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .feedback-box[data-kind="warn"] {
+      border-color: var(--warn);
+      background-color: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 12px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      min-height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+
+    .nav-tab {
+      min-height: 54px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 4px;
+      position: relative;
+    }
+
+    .nav-tab[aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    .nav-tab[aria-selected="true"]::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 0 0 3px 3px;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 528px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background-color: var(--ink);
+      color: var(--bg);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast-action {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--bg);
+      background: transparent;
+      color: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .details-guide {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background-color: var(--bg);
+    }
+
+    .details-guide summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.875rem;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .code-snippet {
+      margin: 8px 0 0;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2.5 2.5"></path>
+            <path d="M9 2h6"></path>
+          </svg>
+        </div>
+        <h1 class="app-title">Timer Belajar</h1>
+      </div>
+
+      <div class="header-actions">
+        <div class="sync-status" id="sync-status-badge" data-sync="offline" role="status" aria-live="polite">
+          <svg id="sync-status-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>
+            <line x1="2" y1="2" x2="22" y2="22"></line>
+          </svg>
+          <span id="sync-status-text">offline</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: TIMER -->
+      <section id="panel-timer" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-timer">
+        <div class="mode-switch" role="tablist" aria-label="Mode timer">
+          <button type="button" class="mode-btn" id="mode-btn-focus" role="tab" aria-selected="true" data-mode="focus">Fokus</button>
+          <button type="button" class="mode-btn" id="mode-btn-short" role="tab" aria-selected="false" data-mode="short">Istirahat</button>
+          <button type="button" class="mode-btn" id="mode-btn-long" role="tab" aria-selected="false" data-mode="long">Panjang</button>
+        </div>
+
+        <section class="card timer-card" id="timer-card" data-mode="focus" aria-label="Pengatur waktu belajar">
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="ring-track" cx="110" cy="110" r="96"></circle>
+              <circle class="ring-progress" id="timer-ring-progress" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="timer-readout">
+              <div class="timer-mode-label" id="timer-mode-label">Fokus</div>
+              <div class="timer-digits" id="timer-digits" aria-live="off">25:00</div>
+              <div class="timer-cycle-info" id="timer-cycle-info">Sesi ke-1 dari 4</div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" class="btn btn-primary" id="btn-start-pause">Mulai</button>
+            <button type="button" class="btn btn-secondary" id="btn-finish-save">Selesai &amp; simpan</button>
+            <button type="button" class="btn btn-full" id="btn-reset">Reset timer</button>
+          </div>
+          <div class="feedback-box" id="timer-feedback" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-label="Mata pelajaran atau topik sesi">
+          <label class="field-label" for="subject-input">Mapel atau topik sesi ini</label>
+          <div class="input-row">
+            <input type="text" id="subject-input" class="text-input" maxlength="40" placeholder="Contoh: Matematika, Biologi..." autocomplete="off">
+            <button type="button" class="icon-btn" id="btn-clear-subject" aria-label="Kosongkan mapel" title="Kosongkan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="char-counter" id="subject-char-count">0/40 karakter</div>
+
+          <div style="margin-top: 12px;">
+            <div class="field-label" style="margin-bottom: 4px;">Pilihan cepat mapel</div>
+            <div class="chips-wrap" id="quick-subjects-list"></div>
+            <p class="muted-text" id="quick-subjects-empty" hidden>Belum ada mapel tersimpan. Ketik di atas atau impor daftar mapel di tab Atur.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- TAB 2: LOG -->
+      <section id="panel-log" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-log" hidden>
+        <section class="card">
+          <div class="stack-sm">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 class="section-heading" style="margin: 0;">Catatan Sesi Belajar</h2>
+              <span class="muted-text" id="log-count-label">0 sesi</span>
+            </div>
+            <label class="sr-only" for="log-filter-input">Cari mapel di catatan</label>
+            <input type="search" id="log-filter-input" class="text-input" placeholder="Filter berdasarkan nama mapel...">
+          </div>
+        </section>
+
+        <section class="card" id="log-list-card">
+          <div id="log-list-container"></div>
+          <div class="empty-state" id="log-empty-state" hidden>
+            <p class="muted-text" id="log-empty-text">Belum ada sesi belajar tercatat. Mulai sesi fokus di tab Timer untuk mencatat riwayat belajarmu.</p>
+            <button type="button" class="btn btn-primary" id="btn-goto-timer-from-log">Buka Timer</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- TAB 3: ANALISIS -->
+      <section id="panel-analisis" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-analisis" hidden>
+        <section class="card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+            <h2 class="section-heading" style="margin: 0;">Progres Hari Ini</h2>
+            <span class="muted-text" id="analysis-target-label">Target: 120 mnt</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px;">
+            <strong style="font-size: 1.5rem; font-variant-numeric: tabular-nums;" id="analysis-today-total">0 mnt</strong>
+            <span class="muted-text" id="analysis-today-pct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" id="analysis-target-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progres target belajar harian">
+            <div class="progress-fill" id="analysis-target-fill"></div>
+          </div>
+        </section>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-label">7 Hari Terakhir</div>
+            <div class="stat-value" id="stat-7d">0 mnt</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Streak</div>
+            <div class="stat-value" id="stat-streak">0 hari</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Semua</div>
+            <div class="stat-value" id="stat-all-time">0 mnt</div>
+          </div>
+        </div>
+
+        <section class="card">
+          <h2 class="section-heading">Durasi Belajar 7 Hari Terakhir (menit)</h2>
+          <div class="bar-chart" id="chart-7-days" role="img" aria-label="Grafik batang menit belajar selama 7 hari terakhir"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-heading">Pembagian Waktu per Mapel</h2>
+          <div class="subject-breakdown-list" id="subject-breakdown-list"></div>
+          <div class="empty-state" id="analysis-empty-state" hidden>
+            <p class="muted-text">Belum ada data mapel yang tercatat. Selesaikan satu sesi fokus untuk melihat pembagian waktumu.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- TAB 4: ATUR -->
+      <section id="panel-atur" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-atur" hidden>
+        <!-- Pengaturan Timer -->
+        <section class="card">
+          <h2 class="section-heading">Pengaturan Timer</h2>
+          <form id="settings-form" class="stack-sm">
+            <div class="settings-grid">
+              <div>
+                <label class="field-label" for="set-focus-min">Fokus (menit)</label>
+                <input type="number" id="set-focus-min" class="text-input" min="1" max="180" required>
+              </div>
+              <div>
+                <label class="field-label" for="set-short-min">Istirahat pendek (menit)</label>
+                <input type="number" id="set-short-min" class="text-input" min="1" max="60" required>
+              </div>
+              <div>
+                <label class="field-label" for="set-long-min">Istirahat panjang (menit)</label>
+                <input type="number" id="set-long-min" class="text-input" min="1" max="90" required>
+              </div>
+              <div>
+                <label class="field-label" for="set-long-every">Sesi sebelum istirahat panjang</label>
+                <input type="number" id="set-long-every" class="text-input" min="1" max="12" required>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="set-daily-target">Target harian (menit)</label>
+              <input type="number" id="set-daily-target" class="text-input" min="5" max="720" required>
+            </div>
+
+            <div style="margin-top: 6px;">
+              <label class="toggle-row" for="set-sound">
+                <span>Bunyi saat sesi selesai</span>
+                <input type="checkbox" id="set-sound" class="toggle-check">
+              </label>
+              <label class="toggle-row" for="set-vibrate">
+                <span>Getar saat sesi selesai</span>
+                <input type="checkbox" id="set-vibrate" class="toggle-check">
+              </label>
+              <label class="toggle-row" for="set-notify">
+                <span>Notifikasi browser</span>
+                <input type="checkbox" id="set-notify" class="toggle-check">
+              </label>
+            </div>
+
+            <div class="row-wrap">
+              <button type="submit" class="btn btn-primary" style="flex: 1;">Simpan pengaturan</button>
+              <button type="button" class="btn" id="btn-test-alert">Tes bunyi &amp; notif</button>
+            </div>
+            <div class="feedback-box" id="settings-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <!-- Impor Mapel -->
+        <section class="card">
+          <h2 class="section-heading">Impor Mapel</h2>
+          <p class="muted-text" style="margin-bottom: 10px;">Tempel daftar mapel sekaligus (satu per baris, atau dipisah koma/titik koma). Nomor urut serta awalan "-" atau "•" akan dibersihkan otomatis.</p>
+          <div class="stack-sm">
+            <label class="sr-only" for="import-subjects-text">Daftar mapel yang akan diimpor</label>
+            <textarea id="import-subjects-text" class="textarea-input" placeholder="1. Matematika&#10;2. Fisika Dasar&#10;- Bahasa Inggris&#10;• Pemrograman Web"></textarea>
+            <button type="button" class="btn btn-primary" id="btn-import-subjects">Impor ke daftar mapel</button>
+            <div class="feedback-box" id="import-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Ekspor & Cadangan Data -->
+        <section class="card">
+          <h2 class="section-heading">Ekspor &amp; Cadangan Data</h2>
+          <div class="stack-sm">
+            <button type="button" class="btn btn-secondary" id="btn-export-csv">Ekspor log ke CSV</button>
+            <div class="row-wrap">
+              <button type="button" class="btn" id="btn-export-json" style="flex: 1;">Ekspor backup JSON</button>
+              <button type="button" class="btn" id="btn-trigger-import-json" style="flex: 1;">Impor backup JSON</button>
+              <input type="file" id="import-json-file" accept=".json,application/json" hidden>
+            </div>
+            <div class="feedback-box" id="data-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Sinkronisasi Antar Perangkat -->
+        <section class="card" id="cloud-sync-card">
+          <h2 class="section-heading">Sinkronisasi Antar Perangkat</h2>
+          <p class="muted-text" id="sync-backend-desc" style="margin-bottom: 12px;">Memeriksa capability penyimpanan...</p>
+
+          <div id="sync-auth-controls" class="stack-sm" style="margin-bottom: 12px;" hidden>
+            <div id="sync-user-info" class="muted-text" style="font-weight: 700;"></div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-primary" id="btn-cloud-signin" style="flex: 1;">Masuk dengan Google</button>
+              <button type="button" class="btn btn-secondary" id="btn-cloud-sync-now" hidden>Sinkron sekarang</button>
+              <button type="button" class="btn btn-danger" id="btn-cloud-signout" hidden>Keluar</button>
+            </div>
+          </div>
+
+          <details class="details-guide" id="firebase-config-details">
+            <summary>Pengaturan Firebase (untuk sinkron HP dan laptop)</summary>
+            <div class="stack-sm" style="margin-top: 10px;">
+              <p class="muted-text">Tempel objek <strong>firebaseConfig</strong> dalam format JSON dari Firebase Console, lalu simpan. Setelah itu masuk dengan akun Google yang sama di HP dan laptop.</p>
+              <label class="sr-only" for="firebase-config-input">JSON Konfigurasi Firebase</label>
+              <textarea id="firebase-config-input" class="textarea-input" style="min-height: 96px; font-family: monospace; font-size: 0.8rem;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+              <div class="row-wrap">
+                <button type="button" class="btn btn-primary" id="btn-save-firebase-config" style="flex: 1;">Hubungkan Firebase</button>
+                <button type="button" class="btn btn-danger" id="btn-clear-firebase-config">Putuskan</button>
+              </div>
+              <p class="muted-text">Aturan Firestore yang direkomendasikan:</p>
+              <pre class="code-snippet">match /data/users/{userId}/{document=**} {
+  allow read, write: if request.auth != null
+    &amp;&amp; request.auth.uid == userId;
+}</pre>
+            </div>
+          </details>
+          <div class="feedback-box" id="sync-feedback" role="status" aria-live="polite" style="margin-top: 10px;"></div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" role="tablist" aria-label="Navigasi utama">
+      <button type="button" class="nav-tab" id="tab-btn-timer" role="tab" aria-selected="true" aria-controls="panel-timer" data-tab="timer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="13" r="8"></circle>
+          <path d="M12 9v4l2.5 2.5"></path>
+          <path d="M9 2h6"></path>
+        </svg>
+        <span>Timer</span>
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-log" role="tab" aria-selected="false" aria-controls="panel-log" data-tab="log">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+        </svg>
+        <span>Log</span>
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-analisis" role="tab" aria-selected="false" aria-controls="panel-analisis" data-tab="analisis">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18"></path>
+          <rect x="7" y="10" width="3" height="7" rx="1"></rect>
+          <rect x="12" y="6" width="3" height="11" rx="1"></rect>
+          <rect x="17" y="13" width="3" height="4" rx="1"></rect>
+        </svg>
+        <span>Analisis</span>
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-atur" role="tab" aria-selected="false" aria-controls="panel-atur" data-tab="atur">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1.01 1.44 1.07H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+        </svg>
+        <span>Atur</span>
+      </button>
+    </nav>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* Opsional: tempel konfigurasi Firebase di sini jika ingin langsung aktif tanpa input di tab Atur */
+      const EMBEDDED_FIREBASE_CONFIG = null;
+
+      const STORAGE_KEY_STATE = "studyAssistant_state_v1";
+      const STORAGE_KEY_TIMER = "studyAssistant_timer_v1";
+      const STORAGE_KEY_FB_CFG = "studyAssistant_firebaseConfig_v1";
+      const MAX_SUBJECT_LEN = 40;
+      const MAX_QUICK_SUBJECTS = 40;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 96;
+
+      const DEFAULT_SETTINGS = {
+        focusMin: 25,
+        shortMin: 5,
+        longMin: 15,
+        longBreakEvery: 4,
+        dailyTargetMin: 120,
+        soundEnabled: true,
+        vibrateEnabled: true,
+        notifyEnabled: true,
+        theme: "system"
+      };
+
+      const MODE_LABELS = {
+        focus: "Fokus",
+        short: "Istirahat Pendek",
+        long: "Istirahat Panjang"
+      };
+
+      function createDefaultState() {
+        return {
+          sessions: [],
+          subjects: [],
+          deletedSessionIds: [],
+          settings: { ...DEFAULT_SETTINGS },
+          settingsUpdatedAt: 0,
+          updatedAt: 0
+        };
+      }
+
+      /* ---------------- Pure Helpers & Sanitizers ---------------- */
+
+      function generateId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
+        }
+        return "ses-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+      }
+
+      function normalizeSubject(raw) {
+        if (typeof raw !== "string") return "";
+        let s = raw.trim();
+        let prev;
+        do {
+          prev = s;
+          s = s
+            .replace(/^\d+\s*[.):\-]\s*/, "")
+            .replace(/^[-•*·]+\s*/, "")
+            .trim();
+        } while (s !== prev);
+        s = s.replace(/\s+/g, " ").trim();
+        if (!s) return "";
+        return s.slice(0, MAX_SUBJECT_LEN).trim();
+      }
+
+      function parseImportedSubjects(rawText, existingList) {
+        const tokens = String(rawText || "").split(/[\n,;]+/);
+        const seen = new Set();
+        const existingClean = [];
+        for (const item of existingList || []) {
+          const clean = normalizeSubject(item);
+          if (clean) {
+            const key = clean.toLocaleLowerCase("id-ID");
+            if (!seen.has(key)) {
+              seen.add(key);
+              existingClean.push(clean);
+            }
+          }
+        }
+
+        const added = [];
+        let skippedDuplicates = 0;
+        for (const token of tokens) {
+          const clean = normalizeSubject(token);
+          if (!clean) continue;
+          const key = clean.toLocaleLowerCase("id-ID");
+          if (seen.has(key)) {
+            skippedDuplicates += 1;
+            continue;
+          }
+          seen.add(key);
+          added.push(clean);
+        }
+
+        return {
+          merged: [...added, ...existingClean],
+          addedCount: added.length,
+          skippedDuplicates
+        };
+      }
+
+      function mergeSubjectsUnion(localSubjects, remoteSubjects) {
+        const seen = new Set();
+        const merged = [];
+        for (const raw of [...(localSubjects || []), ...(remoteSubjects || [])]) {
+          const clean = normalizeSubject(raw);
+          if (!clean) continue;
+          const key = clean.toLocaleLowerCase("id-ID");
+          if (!seen.has(key)) {
+            seen.add(key);
+            merged.push(clean);
+          }
+        }
+        return merged;
+      }
+
+      function sanitizeSession(item) {
+        if (!item || typeof item !== "object" || typeof item.id !== "string" || !item.id) {
+          return null;
+        }
+        const durationSec = Math.max(1, Math.round(Number(item.durationSec) || 0));
+        const endedAt = Number(item.endedAt) || Date.now();
+        const startedAt = Number(item.startedAt) || Math.max(0, endedAt - durationSec * 1000);
+        const subject = normalizeSubject(item.subject) || "Umum";
+        return {
+          id: item.id,
+          subject,
+          durationSec,
+          startedAt,
+          endedAt,
+          updatedAt: Number(item.updatedAt) || endedAt
+        };
+      }
+
+      function sanitizeSettings(raw) {
+        const src = raw && typeof raw === "object" ? raw : {};
+        const clamp = (val, min, max, fallback) => {
+          const n = Math.round(Number(val));
+          if (!Number.isFinite(n)) return fallback;
+          return Math.min(max, Math.max(min, n));
+        };
+        const theme = ["system", "light", "dark"].includes(src.theme) ? src.theme : DEFAULT_SETTINGS.theme;
+        return {
+          focusMin: clamp(src.focusMin, 1, 180, DEFAULT_SETTINGS.focusMin),
+          shortMin: clamp(src.shortMin, 1, 60, DEFAULT_SETTINGS.shortMin),
+          longMin: clamp(src.longMin, 1, 90, DEFAULT_SETTINGS.longMin),
+          longBreakEvery: clamp(src.longBreakEvery, 1, 12, DEFAULT_SETTINGS.longBreakEvery),
+          dailyTargetMin: clamp(src.dailyTargetMin, 5, 720, DEFAULT_SETTINGS.dailyTargetMin),
+          soundEnabled: typeof src.soundEnabled === "boolean" ? src.soundEnabled : DEFAULT_SETTINGS.soundEnabled,
+          vibrateEnabled: typeof src.vibrateEnabled === "boolean" ? src.vibrateEnabled : DEFAULT_SETTINGS.vibrateEnabled,
+          notifyEnabled: typeof src.notifyEnabled === "boolean" ? src.notifyEnabled : DEFAULT_SETTINGS.notifyEnabled,
+          theme
+        };
+      }
+
+      function mergeAppState(localState, remoteState) {
+        const local = localState || createDefaultState();
+        const remote = remoteState || createDefaultState();
+
+        const deletedSet = new Set([
+          ...(Array.isArray(local.deletedSessionIds) ? local.deletedSessionIds : []),
+          ...(Array.isArray(remote.deletedSessionIds) ? remote.deletedSessionIds : [])
+        ].filter((id) => typeof id === "string" && id));
+
+        const sessionMap = new Map();
+        for (const raw of [...(remote.sessions || []), ...(local.sessions || [])]) {
+          const ses = sanitizeSession(raw);
+          if (!ses || deletedSet.has(ses.id)) continue;
+          const prev = sessionMap.get(ses.id);
+          if (!prev || ses.updatedAt >= prev.updatedAt) {
+            sessionMap.set(ses.id, ses);
+          }
+        }
+
+        const sessions = Array.from(sessionMap.values()).sort((a, b) => b.endedAt - a.endedAt);
+        const subjects = mergeSubjectsUnion(local.subjects, remote.subjects);
+
+        const localSetTs = Number(local.settingsUpdatedAt) || 0;
+        const remoteSetTs = Number(remote.settingsUpdatedAt) || 0;
+        const useRemoteSettings = remoteSetTs > localSetTs;
+
+        return {
+          sessions,
+          subjects,
+          deletedSessionIds: Array.from(deletedSet),
+          settings: sanitizeSettings(useRemoteSettings ? remote.settings : local.settings),
+          settingsUpdatedAt: Math.max(localSetTs, remoteSetTs),
+          updatedAt: Math.max(Number(local.updatedAt) || 0, Number(remote.updatedAt) || 0)
+        };
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function formatClock(ms) {
+        const totalSec = Math.max(0, Math.ceil(ms / 1000));
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        return pad2(mins) + ":" + pad2(secs);
+      }
+
+      function formatDuration(sec) {
+        const s = Math.max(0, Math.round(sec));
+        if (s < 60) return s + " dtk";
+        const mins = Math.round(s / 60);
+        if (mins < 60) return mins + " mnt";
+        const hours = Math.floor(mins / 60);
+        const remMins = mins % 60;
+        return remMins > 0 ? hours + " jam " + remMins + " mnt" : hours + " jam";
+      }
+
+      function toLocalDateKey(ts) {
+        const d = new Date(ts);
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      }
+
+      function formatDateId(ts) {
+        return new Date(ts).toLocaleDateString("id-ID", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function formatTimeId(ts) {
+        return new Date(ts).toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        });
+      }
+
+      function csvEscape(val) {
+        const str = String(val == null ? "" : val);
+        if (/[",\n\r]/.test(str)) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      /* ---------------- App State & Storage ---------------- */
+
+      let appState = loadLocalState();
+      let timerState = loadTimerState();
+      let syncAdapter = null;
+      let tickIntervalId = null;
+      let pendingRemotePush = false;
+      let isPushingRemote = false;
+
+      function loadLocalState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_STATE);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          return mergeAppState(parsed, createDefaultState());
+        } catch (err) {
+          return createDefaultState();
+        }
+      }
+
+      function saveLocalState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(appState));
+        } catch (err) {
+          showToast("Gagal menyimpan cadangan lokal.", null, null);
+        }
+      }
+
+      function getModeDurationMs(mode) {
+        const s = appState.settings;
+        if (mode === "short") return s.shortMin * 60 * 1000;
+        if (mode === "long") return s.longMin * 60 * 1000;
+        return s.focusMin * 60 * 1000;
+      }
+
+      function loadTimerState() {
+        const fallback = {
+          mode: "focus",
+          running: false,
+          endTime: null,
+          remainingMs: getModeDurationMs("focus"),
+          sessionStartTime: null,
+          completedFocusCount: 0,
+          activeSubject: ""
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_TIMER);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          const mode = ["focus", "short", "long"].includes(parsed.mode) ? parsed.mode : "focus";
+          const totalMs = getModeDurationMs(mode);
+          let remainingMs = Number(parsed.remainingMs);
+          if (!Number.isFinite(remainingMs) || remainingMs < 0) remainingMs = totalMs;
+          const running = Boolean(parsed.running && parsed.endTime);
+          const endTime = running ? Number(parsed.endTime) : null;
+          if (running && endTime) {
+            remainingMs = Math.max(0, endTime - Date.now());
+          }
+          return {
+            mode,
+            running,
+            endTime,
+            remainingMs,
+            sessionStartTime: parsed.sessionStartTime ? Number(parsed.sessionStartTime) : null,
+            completedFocusCount: Math.max(0, Math.round(Number(parsed.completedFocusCount) || 0)),
+            activeSubject: normalizeSubject(parsed.activeSubject || "")
+          };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveTimerState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_TIMER, JSON.stringify(timerState));
+        } catch (err) {
+          /* Abaikan jika kuota penuh */
+        }
+      }
+
+      /* ---------------- Sync Status UI ---------------- */
+
+      const syncBadge = document.getElementById("sync-status-badge");
+      const syncText = document.getElementById("sync-status-text");
+      const syncIcon = document.getElementById("sync-status-icon");
+
+      function setSyncStatus(status) {
+        const valid = ["tersinkron", "menyimpan", "offline"].includes(status) ? status : "offline";
+        syncBadge.dataset.sync = valid;
+        syncText.textContent = valid;
+
+        syncIcon.replaceChildren();
+        if (valid === "tersinkron") {
+          const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p.setAttribute("d", "M20 6L9 17l-5-5");
+          syncIcon.appendChild(p);
+        } else if (valid === "menyimpan") {
+          const p1 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p1.setAttribute("d", "M21 12a9 9 0 1 1-6.219-8.56");
+          syncIcon.appendChild(p1);
+        } else {
+          const p1 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p1.setAttribute("d", "M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25");
+          const l1 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          l1.setAttribute("x1", "2");
+          l1.setAttribute("y1", "2");
+          l1.setAttribute("x2", "22");
+          l1.setAttribute("y2", "22");
+          syncIcon.appendChild(p1);
+          syncIcon.appendChild(l1);
+        }
+      }
+
+      /* ---------------- Cloud & Runtime Capabilities Adapter ---------------- */
+
+      function getStoredFirebaseConfig() {
+        if (EMBEDDED_FIREBASE_CONFIG && EMBEDDED_FIREBASE_CONFIG.apiKey) {
+          return EMBEDDED_FIREBASE_CONFIG;
+        }
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_FB_CFG);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && parsed.apiKey && parsed.projectId ? parsed : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function parseFirebaseConfigText(raw) {
+        const trimmed = String(raw || "").trim();
+        if (!trimmed) return null;
+        let jsonCandidate = trimmed;
+        const braceStart = trimmed.indexOf("{");
+        const braceEnd = trimmed.lastIndexOf("}");
+        if (braceStart !== -1 && braceEnd > braceStart) {
+          jsonCandidate = trimmed.slice(braceStart, braceEnd + 1);
+        }
+        try {
+          return JSON.parse(jsonCandidate);
+        } catch (err) {
+          /* Izinkan objek JS sederhana dari Firebase Console seperti { apiKey: "..." } */
+          const normalized = jsonCandidate
+            .replace(/,\s*}/g, "}")
+            .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+            .replace(/'([^']*)'/g, '"$1"');
+          return JSON.parse(normalized);
+        }
+      }
+
+      function createArtifactCapabilityAdapter() {
+        const capRoot = window.artifact || window.__ARTIFACT_CAPABILITIES__ || null;
+        const dbCap = (capRoot && capRoot.db) || window.db || null;
+        const userCap = (capRoot && capRoot.user) || window.user || null;
+
+        if (!dbCap || !userCap) return null;
+
+        const userId = userCap.id || userCap.uid || userCap.userId || null;
+        if (!userId) return null;
+
+        const userPath = "data/users/" + userId;
+        let unsubscribe = null;
+
+        return {
+          kind: "artifact",
+          label: "Runtime Artifact (" + userId + ")",
+          isConnected() {
+            return navigator.onLine;
+          },
+          start(onRemoteData) {
+            if (typeof dbCap.onSnapshot === "function") {
+              unsubscribe = dbCap.onSnapshot(userPath, (snap) => {
+                const payload = snap && typeof snap.data === "function" ? snap.data() : snap;
+                if (payload && typeof payload === "object") {
+                  onRemoteData(payload);
+                }
+              }, () => {
+                setSyncStatus("offline");
+              });
+            } else if (typeof dbCap.doc === "function" && typeof dbCap.onSnapshot === "undefined" && typeof window.onSnapshot === "function") {
+              const ref = dbCap.doc(userPath);
+              unsubscribe = window.onSnapshot(ref, (snap) => {
+                const payload = snap && typeof snap.data === "function" ? snap.data() : snap;
+                if (payload) onRemoteData(payload);
+              });
+            }
+          },
+          async push(stateData) {
+            if (typeof dbCap.set === "function") {
+              await dbCap.set(userPath, stateData);
+            } else if (typeof dbCap.setDoc === "function" && typeof dbCap.doc === "function") {
+              await dbCap.setDoc(dbCap.doc(userPath), stateData, { merge: true });
+            } else {
+              throw new Error("Metode tulis capability db tidak ditemukan.");
+            }
+          },
+          stop() {
+            if (typeof unsubscribe === "function") unsubscribe();
+            unsubscribe = null;
+          }
+        };
+      }
+
+      async function createFirebaseAdapter(config) {
+        const fbAppMod = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+        const fbAuthMod = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+        const fbFsMod = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+
+        const existingApps = fbAppMod.getApps();
+        const app = existingApps.length ? existingApps[0] : fbAppMod.initializeApp(config);
+        const auth = fbAuthMod.getAuth(app);
+        const db = fbFsMod.getFirestore(app);
+        const provider = new fbAuthMod.GoogleAuthProvider();
+
+        let currentUser = auth.currentUser;
+        let unsubscribeSnap = null;
+        let unsubscribeAuth = null;
+
+        function getUserDocRef(uid) {
+          /* 4 segmen valid Firestore dengan prefix data/users/<id> */
+          return fbFsMod.doc(db, "data", "users", uid, "state");
+        }
+
+        return {
+          kind: "firebase",
+          label: "Firebase Cloud",
+          getUser() {
+            return currentUser;
+          },
+          isConnected() {
+            return Boolean(currentUser) && navigator.onLine;
+          },
+          async signIn() {
+            try {
+              await fbAuthMod.signInWithPopup(auth, provider);
+            } catch (err) {
+              if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
+                await fbAuthMod.signInWithRedirect(auth, provider);
+              } else {
+                throw err;
+              }
+            }
+          },
+          async signOut() {
+            if (unsubscribeSnap) {
+              unsubscribeSnap();
+              unsubscribeSnap = null;
+            }
+            await fbAuthMod.signOut(auth);
+          },
+          start(onRemoteData, onAuthChange) {
+            unsubscribeAuth = fbAuthMod.onAuthStateChanged(auth, (user) => {
+              currentUser = user;
+              if (unsubscribeSnap) {
+                unsubscribeSnap();
+                unsubscribeSnap = null;
+              }
+              if (onAuthChange) onAuthChange(user);
+              if (user) {
+                setSyncStatus(navigator.onLine ? "menyimpan" : "offline");
+                const ref = getUserDocRef(user.uid);
+                unsubscribeSnap = fbFsMod.onSnapshot(
+                  ref,
+                  (snap) => {
+                    if (snap.exists()) {
+                      onRemoteData(snap.data());
+                    } else {
+                      pushStateToRemote();
+                    }
+                  },
+                  () => {
+                    setSyncStatus("offline");
+                  }
+                );
+              } else {
+                setSyncStatus("offline");
+              }
+            });
+          },
+          async push(stateData) {
+            if (!currentUser) return;
+            const ref = getUserDocRef(currentUser.uid);
+            await fbFsMod.setDoc(ref, stateData, { merge: true });
+          },
+          stop() {
+            if (unsubscribeSnap) unsubscribeSnap();
+            if (unsubscribeAuth) unsubscribeAuth();
+            unsubscribeSnap = null;
+            unsubscribeAuth = null;
+          }
+        };
+      }
+
+      async function pushStateToRemote() {
+        saveLocalState();
+        if (!syncAdapter || !syncAdapter.isConnected()) {
+          pendingRemotePush = true;
+          setSyncStatus("offline");
+          return;
+        }
+        if (isPushingRemote) {
+          pendingRemotePush = true;
+          return;
+        }
+        isPushingRemote = true;
+        pendingRemotePush = false;
+        setSyncStatus("menyimpan");
+        try {
+          await syncAdapter.push(appState);
+          setSyncStatus(navigator.onLine ? "tersinkron" : "offline");
+        } catch (err) {
+          pendingRemotePush = true;
+          setSyncStatus("offline");
+        } finally {
+          isPushingRemote = false;
+          if (pendingRemotePush && syncAdapter && syncAdapter.isConnected()) {
+            pushStateToRemote();
+          }
+        }
+      }
+
+      function handleRemoteSnapshot(remotePayload) {
+        const merged = mergeAppState(appState, remotePayload);
+        const changed = JSON.stringify(merged) !== JSON.stringify(appState);
+        appState = merged;
+        saveLocalState();
+        if (changed) {
+          applyTheme();
+          syncTimerIfIdle();
+          renderAll();
+        }
+        setSyncStatus(navigator.onLine ? "tersinkron" : "offline");
+      }
+
+      async function initSyncSystem() {
+        const descEl = document.getElementById("sync-backend-desc");
+        const authControls = document.getElementById("sync-auth-controls");
+        const userInfoEl = document.getElementById("sync-user-info");
+        const btnSignIn = document.getElementById("btn-cloud-signin");
+        const btnSignOut = document.getElementById("btn-cloud-signout");
+        const btnSyncNow = document.getElementById("btn-cloud-sync-now");
+        const fbDetails = document.getElementById("firebase-config-details");
+
+        if (syncAdapter && typeof syncAdapter.stop === "function") {
+          syncAdapter.stop();
+          syncAdapter = null;
+        }
+
+        /* 1. Cek runtime capabilities artifact (db dan user) terlebih dahulu */
+        const artifactAdapter = createArtifactCapabilityAdapter();
+        if (artifactAdapter) {
+          syncAdapter = artifactAdapter;
+          descEl.textContent = "Terhubung ke " + artifactAdapter.label + " dengan pembaruan real-time (onSnapshot).";
+          authControls.hidden = true;
+          fbDetails.hidden = true;
+          setSyncStatus(navigator.onLine ? "menyimpan" : "offline");
+          artifactAdapter.start(handleRemoteSnapshot);
+          pushStateToRemote();
+          return;
+        }
+
+        /* 2. Jika bukan runtime artifact, cek konfigurasi Firebase */
+        const fbConfig = getStoredFirebaseConfig();
+        if (fbConfig) {
+          document.getElementById("firebase-config-input").value = JSON.stringify(fbConfig, null, 2);
+          descEl.textContent = "Konfigurasi Firebase aktif. Masuk dengan Google untuk sinkron real-time di path data/users/<id>.";
+          authControls.hidden = false;
+          try {
+            const fbAdapter = await createFirebaseAdapter(fbConfig);
+            syncAdapter = fbAdapter;
+            fbAdapter.start(handleRemoteSnapshot, (user) => {
+              if (user) {
+                userInfoEl.textContent = "Akun: " + (user.email || user.displayName || user.uid);
+                btnSignIn.hidden = true;
+                btnSignOut.hidden = false;
+                btnSyncNow.hidden = false;
+              } else {
+                userInfoEl.textContent = "Belum masuk. Data tersimpan lokal sampai kamu login.";
+                btnSignIn.hidden = false;
+                btnSignOut.hidden = true;
+                btnSyncNow.hidden = true;
+              }
+            });
+          } catch (err) {
+            descEl.textContent = "Gagal memuat Firebase SDK (kemungkinan offline atau konfigurasi tidak valid). Mode offline lokal tetap berjalan.";
+            authControls.hidden = true;
+            setSyncStatus("offline");
+          }
+          return;
+        }
+
+        /* 3. Cadangan lokal offline jika belum ada server/Firebase */
+        descEl.textContent = "Capability server (db/user) tidak terdeteksi di browser lokal. Data tersimpan aman di perangkat (localStorage). Hubungkan Firebase di bawah atau pakai Ekspor/Impor JSON untuk pindah perangkat.";
+        authControls.hidden = true;
+        fbDetails.hidden = false;
+        setSyncStatus("offline");
+      }
+
+      /* ---------------- Theme Management ---------------- */
+
+      function resolveEffectiveTheme() {
+        const pref = appState.settings.theme;
+        if (pref === "light" || pref === "dark") return pref;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function applyTheme() {
+        const effective = resolveEffectiveTheme();
+        document.documentElement.setAttribute("data-theme", effective);
+        const metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) {
+          metaTheme.setAttribute("content", effective === "dark" ? "#141615" : "#FAF8F4");
+        }
+        const sun = document.getElementById("theme-icon-sun");
+        const moon = document.getElementById("theme-icon-moon");
+        if (sun && moon) {
+          sun.hidden = effective === "dark";
+          moon.hidden = effective !== "dark";
+        }
+      }
+
+      /* ---------------- Sound, Vibration, Notification ---------------- */
+
+      function playCompletionChime() {
+        if (!appState.settings.soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.38);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.4);
+          });
+          setTimeout(() => {
+            if (ctx && typeof ctx.close === "function") ctx.close().catch(() => {});
+          }, 1200);
+        } catch (err) {
+          /* Abaikan jika browser memblokir audio */
+        }
+      }
+
+      function triggerVibration() {
+        if (!appState.settings.vibrateEnabled) return;
+        if (navigator.vibrate) {
+          navigator.vibrate([220, 100, 220]);
+        }
+      }
+
+      async function requestNotificationPermissionIfNeeded() {
+        if (!appState.settings.notifyEnabled || !("Notification" in window)) return;
+        if (Notification.permission === "default") {
+          try {
+            await Notification.requestPermission();
+          } catch (err) {
+            /* Abaikan */
+          }
+        }
+      }
+
+      function sendBrowserNotification(title, body) {
+        if (!appState.settings.notifyEnabled || !("Notification" in window)) return;
+        if (Notification.permission === "granted") {
+          try {
+            new Notification(title, { body });
+          } catch (err) {
+            /* Beberapa mobile browser mewajibkan Service Worker untuk Notification */
+          }
+        }
+      }
+
+      /* ---------------- Feedback & Toast ---------------- */
+
+      function showInlineFeedback(elId, message, kind) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (!message) {
+          el.textContent = "";
+          el.className = "feedback-box";
+          return;
+        }
+        el.textContent = message;
+        el.dataset.kind = kind || "info";
+        el.className = "feedback-box visible";
+      }
+
+      function showToast(message, actionLabel, onAction) {
+        const region = document.getElementById("toast-region");
+        const item = document.createElement("div");
+        item.className = "toast-item";
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = message;
+        item.appendChild(textSpan);
+
+        let timeoutId;
+        const removeToast = () => {
+          clearTimeout(timeoutId);
+          if (item.parentNode) item.parentNode.removeChild(item);
+        };
+
+        if (actionLabel && typeof onAction === "function") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "toast-action";
+          btn.textContent = actionLabel;
+          btn.addEventListener("click", () => {
+            onAction();
+            removeToast();
+          });
+          item.appendChild(btn);
+        }
+
+        region.appendChild(item);
+        timeoutId = setTimeout(removeToast, 5000);
+      }
+
+      /* ---------------- Timer Logic (Timestamp-Based) ---------------- */
+
+      function syncTimerIfIdle() {
+        if (!timerState.running && timerState.sessionStartTime === null) {
+          timerState.remainingMs = getModeDurationMs(timerState.mode);
+          saveTimerState();
+        }
+      }
+
+      function updateDocumentTitle() {
+        const totalMs = getModeDurationMs(timerState.mode);
+        const clock = formatClock(timerState.remainingMs);
+        if (timerState.running || timerState.remainingMs < totalMs) {
+          document.title = clock + " - " + MODE_LABELS[timerState.mode] + " | Timer Belajar";
+        } else {
+          document.title = "Timer Belajar";
+        }
+      }
+
+      function addSubjectToList(subject) {
+        const clean = normalizeSubject(subject);
+        if (!clean) return;
+        const key = clean.toLocaleLowerCase("id-ID");
+        const filtered = appState.subjects.filter((s) => s.toLocaleLowerCase("id-ID") !== key);
+        appState.subjects = [clean, ...filtered];
+      }
+
+      function recordFocusSession(durationSec, startedAt, endedAt) {
+        const subjectInput = document.getElementById("subject-input");
+        const rawSubject = subjectInput ? subjectInput.value : timerState.activeSubject;
+        const cleanSubject = normalizeSubject(rawSubject) || "Umum";
+        if (cleanSubject !== "Umum") {
+          addSubjectToList(cleanSubject);
+        }
+
+        const session = {
+          id: generateId(),
+          subject: cleanSubject,
+          durationSec: Math.max(1, Math.round(durationSec)),
+          startedAt,
+          endedAt,
+          updatedAt: Date.now()
+        };
+
+        appState.sessions = [session, ...appState.sessions].sort((a, b) => b.endedAt - a.endedAt);
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+        return session;
+      }
+
+      function completeCurrentTimer(isManualSave) {
+        stopTickLoop();
+        const mode = timerState.mode;
+        const totalMs = getModeDurationMs(mode);
+        const now = Date.now();
+
+        let elapsedMs = totalMs - timerState.remainingMs;
+        if (!isManualSave) {
+          elapsedMs = totalMs;
+        }
+        const elapsedSec = Math.round(elapsedMs / 1000);
+
+        if (isManualSave && mode === "focus" && elapsedSec < 1) {
+          showInlineFeedback("timer-feedback", "Timer belum berjalan. Tekan Mulai terlebih dahulu.", "warn");
+          return;
+        }
+
+        if (mode === "focus") {
+          const startedAt = timerState.sessionStartTime || (now - elapsedSec * 1000);
+          const saved = recordFocusSession(elapsedSec, startedAt, now);
+          timerState.completedFocusCount += 1;
+
+          const nextMode = (timerState.completedFocusCount % appState.settings.longBreakEvery === 0) ? "long" : "short";
+          timerState.mode = nextMode;
+          timerState.running = false;
+          timerState.endTime = null;
+          timerState.sessionStartTime = null;
+          timerState.remainingMs = getModeDurationMs(nextMode);
+          saveTimerState();
+
+          const msg = "Sesi tersimpan: " + saved.subject + " (" + formatDuration(saved.durationSec) + ").";
+          showInlineFeedback("timer-feedback", msg, "success");
+
+          if (!isManualSave) {
+            playCompletionChime();
+            triggerVibration();
+            sendBrowserNotification("Sesi Fokus Selesai", msg + " Waktunya " + MODE_LABELS[nextMode].toLowerCase() + ".");
+          }
+        } else {
+          if (isManualSave) {
+            showInlineFeedback("timer-feedback", "Sesi istirahat selesai. Siap lanjut fokus.", "info");
+          } else {
+            playCompletionChime();
+            triggerVibration();
+            sendBrowserNotification("Istirahat Selesai", "Saatnya kembali ke sesi fokus.");
+            showInlineFeedback("timer-feedback", "Istirahat selesai. Siap lanjut fokus.", "success");
+          }
+          timerState.mode = "focus";
+          timerState.running = false;
+          timerState.endTime = null;
+          timerState.sessionStartTime = null;
+          timerState.remainingMs = getModeDurationMs("focus");
+          saveTimerState();
+        }
+
+        renderAll();
+      }
+
+      function tickTimer() {
+        if (!timerState.running || !timerState.endTime) return;
+        const rem = Math.max(0, timerState.endTime - Date.now());
+        timerState.remainingMs = rem;
+        renderTimerView();
+        if (rem <= 0) {
+          completeCurrentTimer(false);
+        }
+      }
+
+      function startTickLoop() {
+        stopTickLoop();
+        tickIntervalId = setInterval(tickTimer, 250);
+      }
+
+      function stopTickLoop() {
+        if (tickIntervalId !== null) {
+          clearInterval(tickIntervalId);
+          tickIntervalId = null;
+        }
+      }
+
+      function toggleStartPause() {
+        showInlineFeedback("timer-feedback", "");
+        if (timerState.running) {
+          timerState.remainingMs = Math.max(0, timerState.endTime - Date.now());
+          timerState.running = false;
+          timerState.endTime = null;
+          stopTickLoop();
+          saveTimerState();
+          renderTimerView();
+        } else {
+          requestNotificationPermissionIfNeeded();
+          if (timerState.remainingMs <= 0) {
+            timerState.remainingMs = getModeDurationMs(timerState.mode);
+          }
+          if (!timerState.sessionStartTime) {
+            timerState.sessionStartTime = Date.now();
+          }
+          timerState.endTime = Date.now() + timerState.remainingMs;
+          timerState.running = true;
+          saveTimerState();
+          startTickLoop();
+          renderTimerView();
+        }
+      }
+
+      function resetTimer() {
+        stopTickLoop();
+        timerState.running = false;
+        timerState.endTime = null;
+        timerState.sessionStartTime = null;
+        timerState.remainingMs = getModeDurationMs(timerState.mode);
+        saveTimerState();
+        showInlineFeedback("timer-feedback", "");
+        renderTimerView();
+      }
+
+      function switchMode(nextMode) {
+        if (!["focus", "short", "long"].includes(nextMode)) return;
+        stopTickLoop();
+        timerState.mode = nextMode;
+        timerState.running = false;
+        timerState.endTime = null;
+        timerState.sessionStartTime = null;
+        timerState.remainingMs = getModeDurationMs(nextMode);
+        saveTimerState();
+        showInlineFeedback("timer-feedback", "");
+        renderTimerView();
+      }
+
+      /* ---------------- Rendering ---------------- */
+
+      function renderTimerView() {
+        const card = document.getElementById("timer-card");
+        const modeLabel = document.getElementById("timer-mode-label");
+        const digitsEl = document.getElementById("timer-digits");
+        const cycleEl = document.getElementById("timer-cycle-info");
+        const ringEl = document.getElementById("timer-ring-progress");
+        const btnStart = document.getElementById("btn-start-pause");
+        const btnFinish = document.getElementById("btn-finish-save");
+
+        card.dataset.mode = timerState.mode;
+        modeLabel.textContent = MODE_LABELS[timerState.mode];
+        digitsEl.textContent = formatClock(timerState.remainingMs);
+
+        const every = appState.settings.longBreakEvery;
+        const currentPos = (timerState.completedFocusCount % every) + 1;
+        cycleEl.textContent = "Sesi ke-" + currentPos + " dari " + every;
+
+        const totalMs = getModeDurationMs(timerState.mode);
+        const fraction = totalMs > 0 ? Math.min(1, Math.max(0, timerState.remainingMs / totalMs)) : 0;
+        const offset = RING_CIRCUMFERENCE * (1 - fraction);
+        ringEl.setAttribute("stroke-dasharray", RING_CIRCUMFERENCE.toFixed(2));
+        ringEl.setAttribute("stroke-dashoffset", offset.toFixed(2));
+
+        btnStart.textContent = timerState.running ? "Jeda" : "Mulai";
+
+        const elapsedSec = Math.round((totalMs - timerState.remainingMs) / 1000);
+        if (timerState.mode === "focus") {
+          btnFinish.textContent = "Selesai & simpan";
+          btnFinish.disabled = elapsedSec < 1;
+        } else {
+          btnFinish.textContent = "Lewati istirahat";
+          btnFinish.disabled = false;
+        }
+
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.setAttribute("aria-selected", String(btn.dataset.mode === timerState.mode));
+        });
+
+        updateDocumentTitle();
+      }
+
+      function renderSubjects() {
+        const input = document.getElementById("subject-input");
+        const counter = document.getElementById("subject-char-count");
+        const listEl = document.getElementById("quick-subjects-list");
+        const emptyEl = document.getElementById("quick-subjects-empty");
+
+        if (input.value !== timerState.activeSubject) {
+          input.value = timerState.activeSubject;
+        }
+        counter.textContent = input.value.length + "/" + MAX_SUBJECT_LEN + " karakter";
+
+        const quickList = appState.subjects.slice(0, MAX_QUICK_SUBJECTS);
+        listEl.replaceChildren();
+
+        if (quickList.length === 0) {
+          emptyEl.hidden = false;
+          return;
+        }
+        emptyEl.hidden = true;
+
+        const currentKey = normalizeSubject(input.value).toLocaleLowerCase("id-ID");
+        for (const subj of quickList) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-btn";
+          btn.textContent = subj;
+          const isSelected = currentKey !== "" && subj.toLocaleLowerCase("id-ID") === currentKey;
+          btn.setAttribute("aria-pressed", String(isSelected));
+          btn.addEventListener("click", () => {
+            timerState.activeSubject = subj;
+            input.value = subj;
+            saveTimerState();
+            renderSubjects();
+          });
+          listEl.appendChild(btn);
+        }
+      }
+
+      function deleteSessionById(sessionId) {
+        const removed = appState.sessions.find((s) => s.id === sessionId);
+        if (!removed) return;
+
+        appState.sessions = appState.sessions.filter((s) => s.id !== sessionId);
+        if (!appState.deletedSessionIds.includes(sessionId)) {
+          appState.deletedSessionIds = [...appState.deletedSessionIds, sessionId];
+        }
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+        renderAll();
+
+        showToast("Sesi \"" + removed.subject + "\" dihapus.", "Urungkan", () => {
+          appState.deletedSessionIds = appState.deletedSessionIds.filter((id) => id !== sessionId);
+          appState.sessions = [removed, ...appState.sessions].sort((a, b) => b.endedAt - a.endedAt);
+          appState.updatedAt = Date.now();
+          pushStateToRemote();
+          renderAll();
+        });
+      }
+
+      function renderLogView() {
+        const container = document.getElementById("log-list-container");
+        const emptyEl = document.getElementById("log-empty-state");
+        const emptyText = document.getElementById("log-empty-text");
+        const countLabel = document.getElementById("log-count-label");
+        const filterVal = (document.getElementById("log-filter-input").value || "").trim().toLocaleLowerCase("id-ID");
+
+        const filtered = appState.sessions.filter((s) => {
+          if (!filterVal) return true;
+          return s.subject.toLocaleLowerCase("id-ID").includes(filterVal);
+        });
+
+        countLabel.textContent = appState.sessions.length + " sesi";
+        container.replaceChildren();
+
+        if (filtered.length === 0) {
+          emptyEl.hidden = false;
+          if (appState.sessions.length > 0 && filterVal) {
+            emptyText.textContent = "Tidak ada sesi yang cocok dengan kata kunci filter.";
+          } else {
+            emptyText.textContent = "Belum ada sesi belajar tercatat. Mulai sesi fokus di tab Timer untuk mencatat riwayat belajarmu.";
+          }
+          return;
+        }
+        emptyEl.hidden = true;
+
+        for (const ses of filtered) {
+          const row = document.createElement("div");
+          row.className = "log-item";
+
+          const meta = document.createElement("div");
+          meta.className = "log-meta";
+
+          const subj = document.createElement("div");
+          subj.className = "log-subject";
+          subj.textContent = ses.subject;
+
+          const details = document.createElement("div");
+          details.className = "log-details";
+          details.textContent = formatDateId(ses.endedAt) + " | " + formatTimeId(ses.startedAt) + " - " + formatTimeId(ses.endedAt);
+
+          meta.appendChild(subj);
+          meta.appendChild(details);
+
+          const right = document.createElement("div");
+          right.className = "log-right";
+
+          const dur = document.createElement("span");
+          dur.className = "log-duration";
+          dur.textContent = formatDuration(ses.durationSec);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "icon-btn";
+          delBtn.setAttribute("aria-label", "Hapus sesi " + ses.subject);
+          delBtn.title = "Hapus sesi";
+          delBtn.addEventListener("click", () => deleteSessionById(ses.id));
+
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("width", "16");
+          svg.setAttribute("height", "16");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+          const p1 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+          p1.setAttribute("points", "3 6 5 6 21 6");
+          const p2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p2.setAttribute("d", "M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6");
+          const p3 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p3.setAttribute("d", "M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2");
+          svg.appendChild(p1);
+          svg.appendChild(p2);
+          svg.appendChild(p3);
+          delBtn.appendChild(svg);
+
+          right.appendChild(dur);
+          right.appendChild(delBtn);
+
+          row.appendChild(meta);
+          row.appendChild(right);
+          container.appendChild(row);
+        }
+      }
+
+      function computeStreakDays(sessions) {
+        if (!sessions.length) return 0;
+        const activeDays = new Set(sessions.map((s) => toLocalDateKey(s.endedAt)));
+        const cursor = new Date();
+        cursor.setHours(0, 0, 0, 0);
+
+        if (!activeDays.has(toLocalDateKey(cursor.getTime()))) {
+          cursor.setDate(cursor.getDate() - 1);
+          if (!activeDays.has(toLocalDateKey(cursor.getTime()))) {
+            return 0;
+          }
+        }
+
+        let streak = 0;
+        while (activeDays.has(toLocalDateKey(cursor.getTime()))) {
+          streak += 1;
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        return streak;
+      }
+
+      function renderAnalysisView() {
+        const now = new Date();
+        const todayKey = toLocalDateKey(now.getTime());
+
+        const last7Keys = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(now);
+          d.setHours(0, 0, 0, 0);
+          d.setDate(d.getDate() - i);
+          last7Keys.push({
+            key: toLocalDateKey(d.getTime()),
+            dayLabel: d.toLocaleDateString("id-ID", { weekday: "short" }).replace(".", ""),
+            sec: 0
+          });
+        }
+        const dayMap = new Map(last7Keys.map((item) => [item.key, item]));
+
+        let todaySec = 0;
+        let totalSec = 0;
+        const subjectTotals = new Map();
+
+        for (const ses of appState.sessions) {
+          totalSec += ses.durationSec;
+          const dk = toLocalDateKey(ses.endedAt);
+          if (dk === todayKey) todaySec += ses.durationSec;
+          if (dayMap.has(dk)) {
+            dayMap.get(dk).sec += ses.durationSec;
+          }
+          subjectTotals.set(ses.subject, (subjectTotals.get(ses.subject) || 0) + ses.durationSec);
+        }
+
+        const sevenDaySec = last7Keys.reduce((acc, d) => acc + d.sec, 0);
+        const streak = computeStreakDays(appState.sessions);
+        const targetMin = appState.settings.dailyTargetMin;
+        const todayMinExact = todaySec / 60;
+        const pct = targetMin > 0 ? Math.min(100, Math.round((todayMinExact / targetMin) * 100)) : 0;
+
+        document.getElementById("analysis-target-label").textContent = "Target: " + targetMin + " mnt";
+        document.getElementById("analysis-today-total").textContent = formatDuration(todaySec);
+        document.getElementById("analysis-today-pct").textContent = pct + "%";
+
+        const barEl = document.getElementById("analysis-target-bar");
+        barEl.setAttribute("aria-valuenow", String(pct));
+        document.getElementById("analysis-target-fill").style.width = pct + "%";
+
+        document.getElementById("stat-7d").textContent = formatDuration(sevenDaySec);
+        document.getElementById("stat-streak").textContent = streak + " hari";
+        document.getElementById("stat-all-time").textContent = formatDuration(totalSec);
+
+        /* Grafik batang 7 hari */
+        const chartEl = document.getElementById("chart-7-days");
+        chartEl.replaceChildren();
+        const dayMinutes = last7Keys.map((d) => Math.round(d.sec / 60));
+        const maxMin = Math.max(10, ...dayMinutes);
+
+        last7Keys.forEach((d, idx) => {
+          const mins = dayMinutes[idx];
+          const heightPct = mins > 0 ? Math.max(6, Math.round((mins / maxMin) * 100)) : 0;
+
+          const col = document.createElement("div");
+          col.className = "bar-col";
+          col.setAttribute("aria-label", d.dayLabel + ": " + mins + " menit");
+
+          const val = document.createElement("span");
+          val.className = "bar-val";
+          val.textContent = String(mins);
+
+          const track = document.createElement("div");
+          track.className = "bar-track";
+
+          const fill = document.createElement("div");
+          fill.className = "bar-fill";
+          fill.style.height = heightPct + "%";
+
+          const day = document.createElement("span");
+          day.className = "bar-day";
+          day.textContent = d.dayLabel;
+
+          track.appendChild(fill);
+          col.appendChild(val);
+          col.appendChild(track);
+          col.appendChild(day);
+          chartEl.appendChild(col);
+        });
+
+        /* Pembagian waktu per mapel */
+        const breakdownEl = document.getElementById("subject-breakdown-list");
+        const emptyAnalysisEl = document.getElementById("analysis-empty-state");
+        breakdownEl.replaceChildren();
+
+        const sortedSubjects = Array.from(subjectTotals.entries()).sort((a, b) => b[1] - a[1]);
+        if (sortedSubjects.length === 0) {
+          emptyAnalysisEl.hidden = false;
+          return;
+        }
+        emptyAnalysisEl.hidden = true;
+
+        for (const [subjName, sec] of sortedSubjects) {
+          const sharePct = totalSec > 0 ? Math.round((sec / totalSec) * 100) : 0;
+          const wrap = document.createElement("div");
+
+          const top = document.createElement("div");
+          top.className = "subject-row-top";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "subject-row-name";
+          nameSpan.textContent = subjName;
+
+          const valSpan = document.createElement("span");
+          valSpan.textContent = formatDuration(sec) + " (" + sharePct + "%)";
+
+          top.appendChild(nameSpan);
+          top.appendChild(valSpan);
+
+          const track = document.createElement("div");
+          track.className = "progress-track";
+          track.style.height = "8px";
+          track.style.margin = "0";
+
+          const fill = document.createElement("div");
+          fill.className = "progress-fill";
+          fill.style.width = sharePct + "%";
+
+          track.appendChild(fill);
+          wrap.appendChild(top);
+          wrap.appendChild(track);
+          breakdownEl.appendChild(wrap);
+        }
+      }
+
+      function renderSettingsView() {
+        const s = appState.settings;
+        document.getElementById("set-focus-min").value = String(s.focusMin);
+        document.getElementById("set-short-min").value = String(s.shortMin);
+        document.getElementById("set-long-min").value = String(s.longMin);
+        document.getElementById("set-long-every").value = String(s.longBreakEvery);
+        document.getElementById("set-daily-target").value = String(s.dailyTargetMin);
+        document.getElementById("set-sound").checked = Boolean(s.soundEnabled);
+        document.getElementById("set-vibrate").checked = Boolean(s.vibrateEnabled);
+        document.getElementById("set-notify").checked = Boolean(s.notifyEnabled);
+      }
+
+      function renderAll() {
+        renderTimerView();
+        renderSubjects();
+        renderLogView();
+        renderAnalysisView();
+        renderSettingsView();
+      }
+
+      /* ---------------- Tab Navigation ---------------- */
+
+      function activateTab(tabName) {
+        const validTabs = ["timer", "log", "analisis", "atur"];
+        const target = validTabs.includes(tabName) ? tabName : "timer";
+
+        validTabs.forEach((name) => {
+          const panel = document.getElementById("panel-" + name);
+          const btn = document.getElementById("tab-btn-" + name);
+          const isMatch = name === target;
+          panel.classList.toggle("active", isMatch);
+          panel.hidden = !isMatch;
+          btn.setAttribute("aria-selected", String(isMatch));
+        });
+
+        if (target === "log") renderLogView();
+        if (target === "analisis") renderAnalysisView();
+        if (target === "atur") renderSettingsView();
+      }
+
+      /* ---------------- Event Wiring ---------------- */
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+      });
+
+      document.getElementById("btn-goto-timer-from-log").addEventListener("click", () => {
+        activateTab("timer");
+      });
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchMode(btn.dataset.mode));
+      });
+
+      document.getElementById("btn-start-pause").addEventListener("click", toggleStartPause);
+      document.getElementById("btn-finish-save").addEventListener("click", () => completeCurrentTimer(true));
+      document.getElementById("btn-reset").addEventListener("click", resetTimer);
+
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        const currentEffective = resolveEffectiveTheme();
+        appState.settings.theme = currentEffective === "dark" ? "light" : "dark";
+        appState.settingsUpdatedAt = Date.now();
+        appState.updatedAt = Date.now();
+        applyTheme();
+        pushStateToRemote();
+      });
+
+      const subjectInput = document.getElementById("subject-input");
+      subjectInput.addEventListener("input", () => {
+        timerState.activeSubject = subjectInput.value.slice(0, MAX_SUBJECT_LEN);
+        saveTimerState();
+        document.getElementById("subject-char-count").textContent = subjectInput.value.length + "/" + MAX_SUBJECT_LEN + " karakter";
+        const currentKey = normalizeSubject(subjectInput.value).toLocaleLowerCase("id-ID");
+        document.querySelectorAll("#quick-subjects-list .chip-btn").forEach((chip) => {
+          const isSelected = currentKey !== "" && chip.textContent.toLocaleLowerCase("id-ID") === currentKey;
+          chip.setAttribute("aria-pressed", String(isSelected));
+        });
+      });
+
+      document.getElementById("btn-clear-subject").addEventListener("click", () => {
+        subjectInput.value = "";
+        timerState.activeSubject = "";
+        saveTimerState();
+        renderSubjects();
+        subjectInput.focus();
+      });
+
+      document.getElementById("log-filter-input").addEventListener("input", renderLogView);
+
+      /* Form pengaturan */
+      document.getElementById("settings-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nextSettings = sanitizeSettings({
+          focusMin: document.getElementById("set-focus-min").value,
+          shortMin: document.getElementById("set-short-min").value,
+          longMin: document.getElementById("set-long-min").value,
+          longBreakEvery: document.getElementById("set-long-every").value,
+          dailyTargetMin: document.getElementById("set-daily-target").value,
+          soundEnabled: document.getElementById("set-sound").checked,
+          vibrateEnabled: document.getElementById("set-vibrate").checked,
+          notifyEnabled: document.getElementById("set-notify").checked,
+          theme: appState.settings.theme
+        });
+
+        appState.settings = nextSettings;
+        appState.settingsUpdatedAt = Date.now();
+        appState.updatedAt = Date.now();
+
+        if (nextSettings.notifyEnabled) {
+          requestNotificationPermissionIfNeeded();
+        }
+        syncTimerIfIdle();
+        pushStateToRemote();
+        renderAll();
+        showInlineFeedback("settings-feedback", "Pengaturan tersimpan.", "success");
+      });
+
+      document.getElementById("btn-test-alert").addEventListener("click", async () => {
+        await requestNotificationPermissionIfNeeded();
+        playCompletionChime();
+        triggerVibration();
+        sendBrowserNotification("Tes Timer Belajar", "Bunyi, getar, dan notifikasi berfungsi.");
+        showInlineFeedback("settings-feedback", "Tes bunyi dan notifikasi dijalankan.", "info");
+      });
+
+      /* Impor mapel */
+      document.getElementById("btn-import-subjects").addEventListener("click", () => {
+        const textarea = document.getElementById("import-subjects-text");
+        const result = parseImportedSubjects(textarea.value, appState.subjects);
+        if (result.addedCount === 0 && result.skippedDuplicates === 0) {
+          showInlineFeedback("import-feedback", "Belum ada nama mapel yang valid untuk diimpor.", "warn");
+          return;
+        }
+        appState.subjects = result.merged;
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+        renderSubjects();
+
+        const msg = result.addedCount + " mapel berhasil diimpor" +
+          (result.skippedDuplicates > 0 ? " (" + result.skippedDuplicates + " duplikat dilewati)." : ".");
+        showInlineFeedback("import-feedback", msg, "success");
+        textarea.value = "";
+      });
+
+      /* Ekspor CSV */
+      document.getElementById("btn-export-csv").addEventListener("click", () => {
+        if (appState.sessions.length === 0) {
+          showInlineFeedback("data-feedback", "Belum ada sesi belajar untuk diekspor ke CSV.", "warn");
+          return;
+        }
+        const rows = [["ID", "Mapel", "Tanggal", "Mulai", "Selesai", "Durasi (detik)", "Durasi (menit)"]];
+        for (const ses of appState.sessions) {
+          rows.push([
+            ses.id,
+            ses.subject,
+            toLocalDateKey(ses.endedAt),
+            formatTimeId(ses.startedAt),
+            formatTimeId(ses.endedAt),
+            ses.durationSec,
+            (ses.durationSec / 60).toFixed(2)
+          ]);
+        }
+        const csvContent = "\uFEFF" + rows.map((r) => r.map(csvEscape).join(",")).join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "study-log-" + toLocalDateKey(Date.now()) + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showInlineFeedback("data-feedback", "Log CSV berhasil diunduh (" + appState.sessions.length + " sesi).", "success");
+      });
+
+      /* Ekspor & Impor Backup JSON */
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "timer-belajar-backup-" + toLocalDateKey(Date.now()) + ".json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showInlineFeedback("data-feedback", "Backup JSON berhasil diunduh.", "success");
+      });
+
+      document.getElementById("btn-trigger-import-json").addEventListener("click", () => {
+        document.getElementById("import-json-file").click();
+      });
+
+      document.getElementById("import-json-file").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            appState = mergeAppState(appState, parsed);
+            appState.updatedAt = Date.now();
+            applyTheme();
+            syncTimerIfIdle();
+            pushStateToRemote();
+            renderAll();
+            showInlineFeedback("data-feedback", "Backup JSON berhasil digabungkan.", "success");
+          } catch (err) {
+            showInlineFeedback("data-feedback", "File JSON tidak valid.", "error");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      /* Kontrol Firebase di tab Atur */
+      document.getElementById("btn-save-firebase-config").addEventListener("click", async () => {
+        const raw = document.getElementById("firebase-config-input").value;
+        try {
+          const parsed = parseFirebaseConfigText(raw);
+          if (!parsed || !parsed.apiKey || !parsed.projectId) {
+            showInlineFeedback("sync-feedback", "Objek firebaseConfig wajib memiliki apiKey dan projectId.", "error");
+            return;
+          }
+          localStorage.setItem(STORAGE_KEY_FB_CFG, JSON.stringify(parsed));
+          showInlineFeedback("sync-feedback", "Konfigurasi Firebase disimpan. Menghubungkan...", "success");
+          await initSyncSystem();
+        } catch (err) {
+          showInlineFeedback("sync-feedback", "Format konfigurasi Firebase tidak valid. Gunakan JSON yang valid.", "error");
+        }
+      });
+
+      document.getElementById("btn-clear-firebase-config").addEventListener("click", async () => {
+        localStorage.removeItem(STORAGE_KEY_FB_CFG);
+        document.getElementById("firebase-config-input").value = "";
+        showInlineFeedback("sync-feedback", "Konfigurasi Firebase dihapus. Kembali ke mode lokal.", "info");
+        await initSyncSystem();
+      });
+
+      document.getElementById("btn-cloud-signin").addEventListener("click", async () => {
+        if (!syncAdapter || typeof syncAdapter.signIn !== "function") return;
+        try {
+          await syncAdapter.signIn();
+          showInlineFeedback("sync-feedback", "Berhasil masuk. Menyinkronkan data...", "success");
+        } catch (err) {
+          showInlineFeedback("sync-feedback", "Gagal masuk: " + (err && err.message ? err.message : "Coba lagi."), "error");
+        }
+      });
+
+      document.getElementById("btn-cloud-signout").addEventListener("click", async () => {
+        if (!syncAdapter || typeof syncAdapter.signOut !== "function") return;
+        await syncAdapter.signOut();
+        showInlineFeedback("sync-feedback", "Sudah keluar dari akun.", "info");
+      });
+
+      document.getElementById("btn-cloud-sync-now").addEventListener("click", () => {
+        pushStateToRemote();
+      });
+
+      /* Visibility & Network Listeners */
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && timerState.running) {
+          tickTimer();
+        }
+      });
+
+      window.addEventListener("online", () => {
+        if (pendingRemotePush || (syncAdapter && syncAdapter.isConnected())) {
+          pushStateToRemote();
+        }
+      });
+
+      window.addEventListener("offline", () => {
+        setSyncStatus("offline");
+      });
+
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+          if (appState.settings.theme === "system") applyTheme();
+        });
+      }
+
+      /* ---------------- Boot ---------------- */
+      applyTheme();
+      renderAll();
+
+      if (timerState.running) {
+        if (timerState.remainingMs <= 0) {
+          completeCurrentTimer(false);
+        } else {
+          startTickLoop();
+        }
+      }
+
+      initSyncSystem();
+    })();
+  </script>
+</body>
+</html>
