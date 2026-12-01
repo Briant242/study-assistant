@@ -1244,14 +1244,14 @@
           <div class="ambient-controls">
             <div class="chips-wrap" id="ambient-mode-chips" style="margin-top: 0;">
               <button type="button" class="chip-btn" data-ambient="off" aria-pressed="true">Hening</button>
-              <button type="button" class="chip-btn" data-ambient="white" aria-pressed="false">White Noise</button>
-              <button type="button" class="chip-btn" data-ambient="brown" aria-pressed="false">Brown Noise</button>
-              <button type="button" class="chip-btn" data-ambient="rain" aria-pressed="false">Hujan Lembut</button>
+              <button type="button" class="chip-btn" data-ambient="ocean" aria-pressed="false">Ombak Pelan</button>
+              <button type="button" class="chip-btn" data-ambient="soft_rain" aria-pressed="false">Hujan Jauh</button>
+              <button type="button" class="chip-btn" data-ambient="ambient_pad" aria-pressed="false">Pad Ambient</button>
             </div>
             <div class="range-row">
               <label class="muted-text" for="ambient-volume" style="min-width: 58px;">Volume</label>
-              <input type="range" id="ambient-volume" class="range-input" min="5" max="100" value="35">
-              <span class="muted-text" id="ambient-volume-val" style="min-width: 38px; text-align: right;">35%</span>
+              <input type="range" id="ambient-volume" class="range-input" min="5" max="100" value="25">
+              <span class="muted-text" id="ambient-volume-val" style="min-width: 38px; text-align: right;">25%</span>
             </div>
           </div>
         </section>
@@ -1363,7 +1363,14 @@
         <div id="subpanel-gen" class="subtab-panel" hidden>
           <section class="card stack-sm">
             <h2 class="section-heading" style="margin: 0;">Generator Materi via Gemini API</h2>
-            <p class="muted-text">Tempel ringkasan dari NotebookLM, catatan kuliah, atau teks materi untuk membuat Flashcard dan soal Mock Test otomatis.</p>
+            <p class="muted-text">Pilih sumber materi: upload file (PDF, DOCX, PPTX, TXT, JPG/PNG), tempel link YouTube publik, atau ketik kata kunci agar Gemini mencarikan materinya.</p>
+
+            <div class="mode-switch three-col" role="tablist" aria-label="Sumber materi generator">
+              <button type="button" class="mode-btn" id="gen-mode-file" role="tab" aria-selected="true" data-gen-mode="file">Upload File</button>
+              <button type="button" class="mode-btn" id="gen-mode-youtube" role="tab" aria-selected="false" data-gen-mode="youtube">Link YouTube</button>
+              <button type="button" class="mode-btn" id="gen-mode-keyword" role="tab" aria-selected="false" data-gen-mode="keyword">Cari Keyword</button>
+            </div>
+
             <div class="settings-grid">
               <div>
                 <label class="field-label" for="gen-subject">Mapel</label>
@@ -1387,15 +1394,43 @@
                 <option value="10">10 item</option>
               </select>
             </div>
-            <div>
-              <label class="field-label" for="gen-source-text">Teks materi / ringkasan NotebookLM</label>
-              <textarea id="gen-source-text" class="textarea-input" placeholder="Tempel ringkasan, poin penting, atau catatan belajar di sini..."></textarea>
+
+            <!-- Sumber 1: Upload File -->
+            <div id="gen-src-panel-file" class="stack-sm">
+              <label class="field-label" for="gen-file-input">File materi (PDF, DOCX, PPTX, TXT/MD, JPG/PNG/WEBP)</label>
+              <input type="file" id="gen-file-input" accept=".pdf,.docx,.pptx,.txt,.md,.csv,.jpg,.jpeg,.png,.webp,application/pdf,image/*" hidden>
+              <div class="row-wrap">
+                <button type="button" class="btn btn-secondary" id="btn-gen-pick-file" style="flex: 1;">Pilih File Materi</button>
+                <button type="button" class="btn" id="btn-gen-clear-file" hidden>Hapus File</button>
+              </div>
+              <p class="muted-text" id="gen-file-info">Belum ada file dipilih (maksimal 15 MB).</p>
             </div>
+
+            <!-- Sumber 2: Link YouTube -->
+            <div id="gen-src-panel-youtube" class="stack-sm" hidden>
+              <label class="field-label" for="gen-youtube-url">Link video YouTube publik</label>
+              <input type="url" id="gen-youtube-url" class="text-input" placeholder="https://www.youtube.com/watch?v=... atau https://youtu.be/...">
+              <p class="muted-text">Pastikan video bersifat publik (bukan private/unlisted).</p>
+            </div>
+
+            <!-- Sumber 3: Cari Keyword -->
+            <div id="gen-src-panel-keyword" class="stack-sm" hidden>
+              <label class="field-label" for="gen-keyword-input">Kata kunci atau topik yang ingin dicari</label>
+              <input type="text" id="gen-keyword-input" class="text-input" maxlength="160" placeholder="Contoh: Hukum Termodinamika dan contoh soal SMA">
+              <p class="muted-text">Gemini akan menelusuri referensi web yang relevan lalu menyusun Flashcard/Mock Test.</p>
+            </div>
+
+            <div>
+              <label class="field-label" for="gen-extra-note">Fokus atau instruksi tambahan (opsional)</label>
+              <input type="text" id="gen-extra-note" class="text-input" maxlength="200" placeholder="Contoh: Fokus pada rumus dan soal hitungan bab 3">
+            </div>
+
             <div class="row-wrap">
               <button type="button" class="btn btn-primary" id="btn-gemini-generate" style="flex: 1;">Buat Otomatis dengan Gemini</button>
               <button type="button" class="btn" id="btn-goto-ai-settings">Atur API Key</button>
             </div>
             <div class="feedback-box" id="gen-feedback" role="status" aria-live="polite"></div>
+            <div id="gen-grounding-sources" class="stack-sm" hidden></div>
           </section>
 
           <!-- Tambah Manual Flashcard -->
@@ -2696,17 +2731,54 @@
         }
       }
 
-      /* Web Audio Ambient Synthesizer */
+      /* Web Audio Ambient Synthesizer (Lembut & Bebas Desis Tajam) */
       let ambientCtx = null;
       let ambientGain = null;
-      let ambientSource = null;
+      let ambientNodes = [];
       let ambientMode = "off";
 
-      function stopAmbientSound() {
-        if (ambientSource) {
-          try { ambientSource.stop(); } catch (err) {}
-          ambientSource = null;
+      function getAmbientScale(mode) {
+        if (mode === "ambient_pad") return 0.08;
+        if (mode === "ocean") return 0.14;
+        return 0.12;
+      }
+
+      function createSmoothPinkBuffer(ctx, seconds) {
+        const len = Math.floor(ctx.sampleRate * seconds);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
+          b6 = white * 0.115926;
+          data[i] = Math.max(-0.9, Math.min(0.9, pink));
         }
+        /* Crossfade 200ms ujung loop agar tidak ada bunyi klik saat berulang */
+        const fadeSamples = Math.min(Math.floor(ctx.sampleRate * 0.2), Math.floor(len / 4));
+        for (let i = 0; i < fadeSamples; i++) {
+          const w = i / fadeSamples;
+          data[i] = data[i] * w + data[len - fadeSamples + i] * (1 - w);
+        }
+        return buf;
+      }
+
+      function stopAmbientSound() {
+        for (const node of ambientNodes) {
+          try {
+            if (typeof node.stop === "function") node.stop();
+          } catch (err) {}
+          try {
+            node.disconnect();
+          } catch (err) {}
+        }
+        ambientNodes = [];
         if (ambientCtx) {
           try { ambientCtx.close(); } catch (err) {}
           ambientCtx = null;
@@ -2726,48 +2798,87 @@
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
           ambientCtx = new AudioCtx();
-          const bufferSize = ambientCtx.sampleRate * 3;
-          const buffer = ambientCtx.createBuffer(1, bufferSize, ambientCtx.sampleRate);
-          const data = buffer.getChannelData(0);
-
-          if (mode === "white") {
-            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-          } else {
-            let lastOut = 0;
-            for (let i = 0; i < bufferSize; i++) {
-              const white = Math.random() * 2 - 1;
-              lastOut = (lastOut + 0.02 * white) / 1.02;
-              data[i] = lastOut * 3.2;
-            }
-          }
-
-          ambientSource = ambientCtx.createBufferSource();
-          ambientSource.buffer = buffer;
-          ambientSource.loop = true;
+          const now = ambientCtx.currentTime;
 
           ambientGain = ambientCtx.createGain();
           const vol = Number(document.getElementById("ambient-volume").value) / 100;
-          ambientGain.gain.value = vol * (mode === "white" ? 0.14 : 0.32);
+          const targetGain = Math.max(0.001, vol * getAmbientScale(mode));
+          ambientGain.gain.setValueAtTime(0.0001, now);
+          ambientGain.gain.linearRampToValueAtTime(targetGain, now + 0.6);
+          ambientGain.connect(ambientCtx.destination);
+          ambientNodes.push(ambientGain);
 
-          if (mode === "rain") {
-            const filter = ambientCtx.createBiquadFilter();
-            filter.type = "bandpass";
-            filter.frequency.value = 750;
-            filter.Q.value = 0.65;
-            ambientSource.connect(filter);
-            filter.connect(ambientGain);
-          } else if (mode === "brown") {
-            const filter = ambientCtx.createBiquadFilter();
-            filter.type = "lowpass";
-            filter.frequency.value = 320;
-            ambientSource.connect(filter);
-            filter.connect(ambientGain);
-          } else {
-            ambientSource.connect(ambientGain);
+          if (mode === "ambient_pad") {
+            const masterFilter = ambientCtx.createBiquadFilter();
+            masterFilter.type = "lowpass";
+            masterFilter.frequency.value = 380;
+            masterFilter.Q.value = 0.7;
+            masterFilter.connect(ambientGain);
+            ambientNodes.push(masterFilter);
+
+            const freqs = [130.81, 196.00, 293.66];
+            freqs.forEach((f, idx) => {
+              const osc = ambientCtx.createOscillator();
+              osc.type = idx === 0 ? "sine" : "triangle";
+              osc.frequency.value = f;
+              osc.detune.value = (idx - 1) * 3;
+              const oscGain = ambientCtx.createGain();
+              oscGain.gain.value = idx === 0 ? 0.55 : 0.25;
+              osc.connect(oscGain);
+              oscGain.connect(masterFilter);
+              osc.start(now);
+              ambientNodes.push(osc, oscGain);
+            });
+
+            const lfo = ambientCtx.createOscillator();
+            lfo.type = "sine";
+            lfo.frequency.value = 0.08;
+            const lfoGain = ambientCtx.createGain();
+            lfoGain.gain.value = 90;
+            lfo.connect(lfoGain);
+            lfoGain.connect(masterFilter.frequency);
+            lfo.start(now);
+            ambientNodes.push(lfo, lfoGain);
+            return;
           }
 
-          ambientGain.connect(ambientCtx.destination);
-          ambientSource.start(0);
+          const src = ambientCtx.createBufferSource();
+          src.buffer = createSmoothPinkBuffer(ambientCtx, 6);
+          src.loop = true;
+
+          const lp1 = ambientCtx.createBiquadFilter();
+          lp1.type = "lowpass";
+          lp1.frequency.value = mode === "ocean" ? 260 : 360;
+          lp1.Q.value = 0.5;
+
+          const lp2 = ambientCtx.createBiquadFilter();
+          lp2.type = "lowpass";
+          lp2.frequency.value = mode === "ocean" ? 220 : 320;
+          lp2.Q.value = 0.5;
+
+          src.connect(lp1);
+          lp1.connect(lp2);
+
+          if (mode === "ocean") {
+            const waveGain = ambientCtx.createGain();
+            waveGain.gain.value = 0.62;
+            const waveLfo = ambientCtx.createOscillator();
+            waveLfo.type = "sine";
+            waveLfo.frequency.value = 0.11;
+            const waveDepth = ambientCtx.createGain();
+            waveDepth.gain.value = 0.34;
+            waveLfo.connect(waveDepth);
+            waveDepth.connect(waveGain.gain);
+            lp2.connect(waveGain);
+            waveGain.connect(ambientGain);
+            waveLfo.start(now);
+            ambientNodes.push(waveGain, waveLfo, waveDepth);
+          } else {
+            lp2.connect(ambientGain);
+          }
+
+          src.start(now);
+          ambientNodes.push(src, lp1, lp2);
         } catch (err) {
           stopAmbientSound();
         }
@@ -3519,6 +3630,197 @@
         activeQuiz = null;
       }
 
+      let genSourceMode = "file";
+      let selectedGenFile = null;
+
+      function switchGenSourceMode(mode) {
+        const valid = ["file", "youtube", "keyword"];
+        genSourceMode = valid.includes(mode) ? mode : "file";
+        valid.forEach((m) => {
+          const btn = document.getElementById("gen-mode-" + m);
+          const panel = document.getElementById("gen-src-panel-" + m);
+          const active = m === genSourceMode;
+          if (btn) btn.setAttribute("aria-selected", String(active));
+          if (panel) panel.hidden = !active;
+        });
+        showInlineFeedback("gen-feedback", "");
+      }
+
+      function isValidYouTubeUrl(urlStr) {
+        try {
+          const u = new URL(String(urlStr || "").trim());
+          if (u.protocol !== "https:" && u.protocol !== "http:") return false;
+          const host = u.hostname.toLowerCase();
+          return host === "youtu.be" || host === "youtube.com" || host === "www.youtube.com" || host === "m.youtube.com";
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function parseJsonFromGeminiText(rawText) {
+        let s = String(rawText || "").trim();
+        s = s.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+        const start = s.indexOf("{");
+        const end = s.lastIndexOf("}");
+        if (start !== -1 && end > start) {
+          s = s.slice(start, end + 1);
+        }
+        return JSON.parse(s);
+      }
+
+      function readFileAsBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const res = String(reader.result || "");
+            const commaIdx = res.indexOf(",");
+            resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+          };
+          reader.onerror = () => reject(new Error("Gagal membaca file."));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function extractOfficeXmlText(arrayBuffer, ext) {
+        const bytes = new Uint8Array(arrayBuffer);
+        const view = new DataView(arrayBuffer);
+
+        /* Cari End of Central Directory (0x06054b50) dari belakang */
+        let eocdOffset = -1;
+        const minOffset = Math.max(0, bytes.length - 65557);
+        for (let i = bytes.length - 22; i >= minOffset; i--) {
+          if (view.getUint32(i, true) === 0x06054b50) {
+            eocdOffset = i;
+            break;
+          }
+        }
+        if (eocdOffset === -1) {
+          throw new Error("Struktur arsip dokumen tidak valid.");
+        }
+
+        const cdSize = view.getUint32(eocdOffset + 12, true);
+        const cdOffset = view.getUint32(eocdOffset + 16, true);
+        const decoder = new TextDecoder("utf-8");
+        const entries = [];
+        let ptr = cdOffset;
+        const cdEnd = cdOffset + cdSize;
+
+        while (ptr + 46 <= cdEnd && ptr + 46 <= bytes.length) {
+          if (view.getUint32(ptr, true) !== 0x02014b50) break;
+          const method = view.getUint16(ptr + 10, true);
+          const compSize = view.getUint32(ptr + 20, true);
+          const nameLen = view.getUint16(ptr + 28, true);
+          const extraLen = view.getUint16(ptr + 30, true);
+          const commentLen = view.getUint16(ptr + 32, true);
+          const localOffset = view.getUint32(ptr + 42, true);
+          const name = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+
+          entries.push({ name, method, compSize, localOffset });
+          ptr += 46 + nameLen + extraLen + commentLen;
+        }
+
+        let targetEntries = [];
+        if (ext === "docx") {
+          targetEntries = entries.filter((e) => e.name === "word/document.xml");
+        } else if (ext === "pptx") {
+          targetEntries = entries
+            .filter((e) => /^ppt\/slides\/slide\d+\.xml$/.test(e.name))
+            .sort((a, b) => {
+              const na = parseInt(a.name.match(/slide(\d+)/)[1], 10);
+              const nb = parseInt(b.name.match(/slide(\d+)/)[1], 10);
+              return na - nb;
+            });
+        }
+
+        if (targetEntries.length === 0) {
+          throw new Error("Teks tidak ditemukan di dalam dokumen " + ext.toUpperCase() + ".");
+        }
+
+        const extractedChunks = [];
+        for (const entry of targetEntries) {
+          const lh = entry.localOffset;
+          if (lh + 30 > bytes.length || view.getUint32(lh, true) !== 0x04034b50) continue;
+          const lNameLen = view.getUint16(lh + 26, true);
+          const lExtraLen = view.getUint16(lh + 28, true);
+          const dataStart = lh + 30 + lNameLen + lExtraLen;
+          const compSlice = bytes.subarray(dataStart, dataStart + entry.compSize);
+
+          let xmlText = "";
+          if (entry.method === 0) {
+            xmlText = decoder.decode(compSlice);
+          } else if (entry.method === 8) {
+            if (typeof DecompressionStream !== "function") {
+              throw new Error("Browser ini belum mendukung dekompresi DOCX/PPTX. Gunakan PDF atau TXT.");
+            }
+            const ds = new DecompressionStream("deflate-raw");
+            const stream = new Blob([compSlice]).stream().pipeThrough(ds);
+            xmlText = await new Response(stream).text();
+          } else {
+            continue;
+          }
+
+          const xmlDoc = new DOMParser().parseFromString(xmlText, "application/xml");
+          const nodes = xmlDoc.getElementsByTagName("*");
+          const parts = [];
+          for (let i = 0; i < nodes.length; i++) {
+            const tag = nodes[i].localName;
+            if (tag === "t" && nodes[i].textContent) {
+              parts.push(nodes[i].textContent);
+            } else if ((tag === "p" || tag === "br") && parts.length > 0) {
+              parts.push("\n");
+            }
+          }
+          const combined = parts.join(" ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+          if (combined) extractedChunks.push(combined);
+        }
+
+        return extractedChunks.join("\n\n").trim();
+      }
+
+      function renderGroundingSources(groundingMetadata) {
+        const box = document.getElementById("gen-grounding-sources");
+        box.replaceChildren();
+        const chunks = groundingMetadata && Array.isArray(groundingMetadata.groundingChunks)
+          ? groundingMetadata.groundingChunks
+          : [];
+
+        const uniqueLinks = [];
+        const seenUrls = new Set();
+        for (const ch of chunks) {
+          const web = ch && ch.web;
+          if (!web || typeof web.uri !== "string") continue;
+          try {
+            const parsed = new URL(web.uri);
+            if (parsed.protocol !== "https:" && parsed.protocol !== "http:") continue;
+            if (seenUrls.has(parsed.href)) continue;
+            seenUrls.add(parsed.href);
+            uniqueLinks.push({ url: parsed.href, title: String(web.title || parsed.hostname) });
+          } catch (err) {}
+        }
+
+        if (uniqueLinks.length === 0) {
+          box.hidden = true;
+          return;
+        }
+
+        const heading = document.createElement("div");
+        heading.className = "field-label";
+        heading.textContent = "Referensi yang ditemukan:";
+        box.appendChild(heading);
+
+        for (const item of uniqueLinks.slice(0, 6)) {
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "muted-text";
+          a.style.textDecoration = "underline";
+          a.textContent = item.title;
+          box.appendChild(a);
+        }
+        box.hidden = false;
+      }
+
       async function generateWithGemini() {
         const aiCfg = loadAiConfig();
         if (!aiCfg.apiKey && !aiCfg.proxyUrl) {
@@ -3526,27 +3828,15 @@
           return;
         }
 
-        const rawSource = document.getElementById("gen-source-text").value.trim();
-        if (rawSource.length < 30) {
-          showInlineFeedback("gen-feedback", "Tempel materi atau ringkasan minimal 30 karakter terlebih dahulu.", "warn");
-          return;
-        }
-
         const subject = normalizeSubject(document.getElementById("gen-subject").value) || "Umum";
         const kind = document.getElementById("gen-kind").value;
         const count = Number(document.getElementById("gen-count").value) || 5;
+        const extraNote = document.getElementById("gen-extra-note").value.trim();
 
         const btn = document.getElementById("btn-gemini-generate");
-        btn.disabled = true;
-        showInlineFeedback("gen-feedback", "Sedang membuat materi latihan dari catatanmu...", "info");
-
-        const promptText = [
-          "Kamu adalah asisten belajar berbahasa Indonesia.",
-          "Berdasarkan materi berikut untuk mapel \"" + subject + "\", buat materi latihan dalam format JSON valid tanpa markdown.",
-          kind !== "questions" ? "Buat " + count + " flashcard (front: pertanyaan singkat, back: jawaban akurat)." : "Array flashcards harus kosong [].",
-          kind !== "flashcards" ? "Buat " + count + " soal pilihan ganda (stem: pertanyaan, options: array tepat 4 string pilihan, correctIndex: integer 0..3, explanation: pembahasan singkat)." : "Array questions harus kosong [].",
-          "Materi:\n" + rawSource.slice(0, 12000)
-        ].join("\n\n");
+        const sourcesBox = document.getElementById("gen-grounding-sources");
+        sourcesBox.hidden = true;
+        sourcesBox.replaceChildren();
 
         const schema = {
           type: "OBJECT",
@@ -3579,37 +3869,135 @@
           required: ["flashcards", "questions"]
         };
 
+        const baseTaskLines = [
+          "Kamu adalah asisten belajar berbahasa Indonesia.",
+          "Mapel/topik: \"" + subject + "\".",
+          kind !== "questions" ? "Buat tepat " + count + " flashcard (front: pertanyaan singkat, back: jawaban akurat)." : "Array flashcards harus kosong [].",
+          kind !== "flashcards" ? "Buat tepat " + count + " soal pilihan ganda (stem: pertanyaan, options: array tepat 4 string pilihan jawaban, correctIndex: integer 0 sampai 3, explanation: pembahasan singkat)." : "Array questions harus kosong [].",
+          extraNote ? ("Instruksi tambahan: " + extraNote) : ""
+        ].filter(Boolean);
+
+        let parts = [];
+        let useSearchGrounding = false;
+        let proxyPayload = { subject, kind, count, sourceMode: genSourceMode, extraNote };
+
         try {
+          if (genSourceMode === "file") {
+            if (!selectedGenFile) {
+              showInlineFeedback("gen-feedback", "Pilih file materi terlebih dahulu (PDF, DOCX, PPTX, TXT, atau JPG/PNG).", "warn");
+              return;
+            }
+            if (selectedGenFile.size > 15 * 1024 * 1024) {
+              showInlineFeedback("gen-feedback", "Ukuran file melebihi batas 15 MB.", "error");
+              return;
+            }
+
+            const nameLower = selectedGenFile.name.toLowerCase();
+            const ext = nameLower.includes(".") ? nameLower.split(".").pop() : "";
+            if (ext === "doc" || ext === "ppt") {
+              showInlineFeedback("gen-feedback", "Format biner ." + ext + " lama tidak didukung langsung di browser. Simpan ulang sebagai ." + ext + "x atau .pdf.", "error");
+              return;
+            }
+
+            btn.disabled = true;
+            showInlineFeedback("gen-feedback", "Memproses file dan membuat materi latihan...", "info");
+
+            const mime = selectedGenFile.type || "";
+            if (ext === "pdf" || mime === "application/pdf" || mime.startsWith("image/") || ["jpg", "jpeg", "png", "webp"].includes(ext)) {
+              const resolvedMime = mime || (ext === "pdf" ? "application/pdf" : "image/" + (ext === "jpg" ? "jpeg" : ext));
+              const b64 = await readFileAsBase64(selectedGenFile);
+              parts.push({ inlineData: { mimeType: resolvedMime, data: b64 } });
+              parts.push({ text: baseTaskLines.join("\n\n") + "\n\nBuat materi latihan berdasarkan file terlampir dan kembalikan JSON valid." });
+              proxyPayload.fileName = selectedGenFile.name;
+              proxyPayload.mimeType = resolvedMime;
+              proxyPayload.base64 = b64;
+            } else if (ext === "docx" || ext === "pptx") {
+              const buf = await selectedGenFile.arrayBuffer();
+              const extracted = await extractOfficeXmlText(buf, ext);
+              if (extracted.length < 20) {
+                throw new Error("Isi teks dokumen terlalu sedikit atau tidak terbaca.");
+              }
+              parts.push({ text: baseTaskLines.join("\n\n") + "\n\nMateri dari dokumen (" + selectedGenFile.name + "):\n" + extracted.slice(0, 30000) });
+              proxyPayload.sourceText = extracted.slice(0, 30000);
+            } else {
+              const txt = await selectedGenFile.text();
+              if (txt.trim().length < 20) {
+                throw new Error("Isi file teks terlalu pendek.");
+              }
+              parts.push({ text: baseTaskLines.join("\n\n") + "\n\nMateri dari file (" + selectedGenFile.name + "):\n" + txt.slice(0, 30000) });
+              proxyPayload.sourceText = txt.slice(0, 30000);
+            }
+          } else if (genSourceMode === "youtube") {
+            const ytUrl = document.getElementById("gen-youtube-url").value.trim();
+            if (!isValidYouTubeUrl(ytUrl)) {
+              showInlineFeedback("gen-feedback", "Masukkan link YouTube yang valid (youtube.com atau youtu.be).", "warn");
+              return;
+            }
+            btn.disabled = true;
+            showInlineFeedback("gen-feedback", "Menganalisis video YouTube dan membuat materi latihan...", "info");
+            parts.push({ fileData: { mimeType: "video/*", fileUri: ytUrl } });
+            parts.push({ text: baseTaskLines.join("\n\n") + "\n\nBuat materi latihan berdasarkan isi video YouTube tersebut dan kembalikan JSON valid." });
+            proxyPayload.youtubeUrl = ytUrl;
+          } else {
+            const kw = document.getElementById("gen-keyword-input").value.trim();
+            if (kw.length < 3) {
+              showInlineFeedback("gen-feedback", "Ketik kata kunci topik minimal 3 karakter.", "warn");
+              return;
+            }
+            btn.disabled = true;
+            useSearchGrounding = true;
+            showInlineFeedback("gen-feedback", "Mencari referensi untuk \"" + kw + "\" dan menyusun latihan...", "info");
+            const strictJsonInstruction = [
+              ...baseTaskLines,
+              "Cari dan rangkum fakta belajar yang akurat mengenai kata kunci: \"" + kw + "\".",
+              "Kembalikan HANYA JSON valid tanpa blok markdown dengan struktur persis: {\"flashcards\":[{\"front\":\"...\",\"back\":\"...\"}],\"questions\":[{\"stem\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"correctIndex\":0,\"explanation\":\"...\"}]}"
+            ].join("\n\n");
+            parts.push({ text: strictJsonInstruction });
+            proxyPayload.keyword = kw;
+          }
+
           let generated;
+          let groundingMeta = null;
+
           if (aiCfg.proxyUrl) {
             const res = await fetch(aiCfg.proxyUrl, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ subject, kind, count, sourceText: rawSource.slice(0, 12000) })
+              body: JSON.stringify(proxyPayload)
             });
             if (!res.ok) throw new Error("Proxy HTTP " + res.status);
             generated = await res.json();
           } else {
             const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(aiCfg.apiKey);
+            const requestBody = {
+              contents: [{ role: "user", parts }]
+            };
+            if (useSearchGrounding) {
+              requestBody.tools = [{ google_search: {} }];
+            } else {
+              requestBody.generationConfig = {
+                responseMimeType: "application/json",
+                responseSchema: schema
+              };
+            }
+
             const res = await fetch(endpoint, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: promptText }] }],
-                generationConfig: {
-                  responseMimeType: "application/json",
-                  responseSchema: schema
-                }
-              })
+              body: JSON.stringify(requestBody)
             });
             if (!res.ok) {
               const errData = await res.json().catch(() => ({}));
               throw new Error((errData.error && errData.error.message) || ("HTTP " + res.status));
             }
             const payload = await res.json();
-            const textOut = payload.candidates && payload.candidates[0] && payload.candidates[0].content && payload.candidates[0].content.parts && payload.candidates[0].content.parts[0] && payload.candidates[0].content.parts[0].text;
-            if (!textOut) throw new Error("Respon Gemini kosong.");
-            generated = JSON.parse(textOut);
+            const candidate = payload.candidates && payload.candidates[0];
+            groundingMeta = candidate && candidate.groundingMetadata;
+            const textOut = candidate && candidate.content && candidate.content.parts
+              ? candidate.content.parts.map((p) => p.text || "").join("\n")
+              : "";
+            if (!textOut.trim()) throw new Error("Respon Gemini kosong.");
+            generated = parseJsonFromGeminiText(textOut);
           }
 
           let addedFc = 0;
@@ -3657,10 +4045,11 @@
           appState.updatedAt = Date.now();
           pushStateToRemote();
           renderAll();
+          if (groundingMeta) renderGroundingSources(groundingMeta);
 
           showInlineFeedback("gen-feedback", "Berhasil membuat " + addedFc + " flashcard dan " + addedQ + " soal Mock Test untuk mapel " + subject + ".", "success");
         } catch (err) {
-          showInlineFeedback("gen-feedback", "Gagal membuat materi: " + (err && err.message ? err.message : "Periksa koneksi atau API Key."), "error");
+          showInlineFeedback("gen-feedback", "Gagal membuat materi: " + (err && err.message ? err.message : "Periksa koneksi, format sumber, atau API Key."), "error");
         } finally {
           btn.disabled = false;
         }
@@ -4168,8 +4557,8 @@
       document.getElementById("ambient-volume").addEventListener("input", (e) => {
         const val = Number(e.target.value);
         document.getElementById("ambient-volume-val").textContent = val + "%";
-        if (ambientGain) {
-          ambientGain.gain.value = (val / 100) * (ambientMode === "white" ? 0.14 : 0.32);
+        if (ambientGain && ambientCtx) {
+          ambientGain.gain.setTargetAtTime(Math.max(0.001, (val / 100) * getAmbientScale(ambientMode)), ambientCtx.currentTime, 0.05);
         }
       });
 
@@ -4229,6 +4618,38 @@
         document.getElementById("quiz-result-card").hidden = true;
         document.getElementById("quiz-setup-card").hidden = false;
         renderQuizSetupView();
+      });
+
+      document.querySelectorAll(".mode-btn[data-gen-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => switchGenSourceMode(btn.dataset.genMode));
+      });
+
+      document.getElementById("btn-gen-pick-file").addEventListener("click", () => {
+        document.getElementById("gen-file-input").click();
+      });
+
+      document.getElementById("gen-file-input").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        const infoEl = document.getElementById("gen-file-info");
+        const clearBtn = document.getElementById("btn-gen-clear-file");
+        if (!file) {
+          selectedGenFile = null;
+          infoEl.textContent = "Belum ada file dipilih (maksimal 15 MB).";
+          clearBtn.hidden = true;
+          return;
+        }
+        selectedGenFile = file;
+        const mb = (file.size / (1024 * 1024)).toFixed(2);
+        infoEl.textContent = "File dipilih: " + file.name + " (" + mb + " MB)";
+        clearBtn.hidden = false;
+        showInlineFeedback("gen-feedback", "");
+      });
+
+      document.getElementById("btn-gen-clear-file").addEventListener("click", () => {
+        selectedGenFile = null;
+        document.getElementById("gen-file-input").value = "";
+        document.getElementById("gen-file-info").textContent = "Belum ada file dipilih (maksimal 15 MB).";
+        document.getElementById("btn-gen-clear-file").hidden = true;
       });
 
       document.getElementById("btn-gemini-generate").addEventListener("click", generateWithGemini);

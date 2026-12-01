@@ -1,4 +1,4 @@
-const CACHE_NAME = "timer-belajar-cache-v2";
+const CACHE_NAME = "timer-belajar-cache-v3";
 const APP_SHELL_URLS = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
