@@ -1532,6 +1532,255 @@
       }
     }
 
+    /* Interactive Timer Upgrades: Zen Mode, Presets, Keyboard Hints, Reflection */
+    .timer-card-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .zen-toggle-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 0.8125rem;
+      gap: 6px;
+    }
+
+    .timer-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .preset-chip {
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-chip[aria-pressed="true"] {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .zen-context-bar {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zen-subject-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    body.zen-mode {
+      overflow: hidden;
+    }
+
+    body.zen-mode .app-header,
+    body.zen-mode .bottom-nav,
+    body.zen-mode .mode-switch,
+    body.zen-mode #panel-timer .layout-col:nth-child(2) {
+      display: none !important;
+    }
+
+    body.zen-mode #timer-card {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      border-radius: 0;
+      border: none;
+      margin: 0;
+      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      justify-content: center;
+      overflow-y: auto;
+      background-color: var(--bg);
+    }
+
+    body.zen-mode #timer-card .timer-ring-wrap {
+      width: min(290px, 68vw, 48dvh);
+    }
+
+    body.zen-mode #timer-card .timer-controls,
+    body.zen-mode #timer-card .feedback-box,
+    body.zen-mode #timer-card .reflection-panel,
+    body.zen-mode #timer-card .timer-card-top {
+      max-width: 480px;
+    }
+
+    body.zen-mode .zen-context-bar {
+      display: flex;
+    }
+
+    @media (max-width: 899px) and (max-height: 540px) and (orientation: landscape) {
+      body.zen-mode #timer-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+      }
+
+      body.zen-mode #timer-card .timer-ring-wrap {
+        width: clamp(140px, 38dvh, 184px);
+      }
+
+      .timer-card-top {
+        grid-column: 1 / -1;
+      }
+
+      .reflection-panel {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .kbd-hint {
+      display: none;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .kbd-hint {
+        display: block;
+      }
+    }
+
+    /* Post-session Focus Reflection */
+    .reflection-panel {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rating-pills {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .rating-pill-btn {
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .rating-pill-btn[aria-pressed="true"] {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .session-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* AI Explain Box (Flashcard & Mock Test) */
+    .ai-explain-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* Achievement Badges Grid */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      background-color: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 0.62;
+    }
+
+    .badge-item[data-earned="true"] {
+      opacity: 1;
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .badge-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .badge-item[data-earned="true"] .badge-title {
+      color: var(--accent);
+    }
+
+    .badge-desc {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -1609,6 +1858,20 @@
             </div>
 
             <section class="card timer-card" id="timer-card" data-mode="focus" data-i18n-aria="aria_timer_card" aria-label="Pengatur waktu belajar">
+              <div class="timer-card-top">
+                <div class="timer-presets" role="group" data-i18n-aria="aria_timer_presets" aria-label="Preset durasi cepat">
+                  <button type="button" class="preset-chip" data-preset-focus="15" data-preset-short="3" data-preset-long="10" aria-pressed="false">15/3</button>
+                  <button type="button" class="preset-chip" data-preset-focus="25" data-preset-short="5" data-preset-long="15" aria-pressed="false">25/5</button>
+                  <button type="button" class="preset-chip" data-preset-focus="50" data-preset-short="10" data-preset-long="20" aria-pressed="false">50/10</button>
+                </div>
+                <button type="button" class="btn zen-toggle-btn" id="btn-zen-mode" aria-pressed="false" data-i18n="btn_zen_enter">Layar Penuh</button>
+              </div>
+
+              <div class="zen-context-bar" id="zen-context-bar">
+                <span class="zen-subject-pill" id="zen-subject-pill">Umum</span>
+                <span class="muted-text" id="zen-goals-summary"></span>
+              </div>
+
               <div class="timer-ring-wrap">
                 <svg class="timer-ring-svg" viewBox="0 0 220 220" aria-hidden="true">
                   <circle class="ring-track" cx="110" cy="110" r="96"></circle>
@@ -1628,6 +1891,27 @@
                 <button type="button" class="btn" id="btn-reset" data-i18n="btn_reset">Reset</button>
               </div>
               <div class="feedback-box" id="timer-feedback" role="status" aria-live="polite" style="width: 100%;"></div>
+
+              <div class="reflection-panel" id="post-session-reflection" hidden>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                  <strong style="font-size: 0.9rem;" data-i18n="reflection_title">Bagaimana kualitas fokusmu barusan?</strong>
+                  <button type="button" class="icon-btn" id="btn-reflection-dismiss" data-i18n-aria="aria_close_reflection" aria-label="Tutup refleksi" style="min-width: 36px; min-height: 36px;">x</button>
+                </div>
+                <div class="rating-pills" role="group" data-i18n-aria="aria_focus_rating" aria-label="Skala kualitas fokus">
+                  <button type="button" class="rating-pill-btn" data-focus-rating="1" aria-pressed="false">1</button>
+                  <button type="button" class="rating-pill-btn" data-focus-rating="2" aria-pressed="false">2</button>
+                  <button type="button" class="rating-pill-btn" data-focus-rating="3" aria-pressed="false">3</button>
+                  <button type="button" class="rating-pill-btn" data-focus-rating="4" aria-pressed="false">4</button>
+                  <button type="button" class="rating-pill-btn" data-focus-rating="5" aria-pressed="false">5</button>
+                </div>
+                <div class="input-row">
+                  <label class="sr-only" for="reflection-note-input" data-i18n="label_reflection_note">Catatan singkat sesi</label>
+                  <input type="text" id="reflection-note-input" class="text-input" maxlength="120" data-i18n-placeholder="ph_reflection_note" placeholder="Catatan singkat sesi (opsional)...">
+                  <button type="button" class="btn btn-primary" id="btn-reflection-save" style="min-height: 44px;" data-i18n="btn_save">Simpan</button>
+                </div>
+              </div>
+
+              <div class="kbd-hint" id="timer-kbd-hint" data-i18n="timer_kbd_hint">Shortcut: Space Mulai/Jeda | R Reset | F Layar Penuh | 1-4 Mode</div>
             </section>
           </div>
 
@@ -1724,10 +2008,14 @@
                   <button type="button" class="btn btn-secondary" id="btn-fc-hard" data-i18n="btn_fc_hard">Ragu</button>
                   <button type="button" class="btn btn-primary" id="btn-fc-good" data-i18n="btn_fc_good">Hafal</button>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
                   <span class="muted-text" id="fc-card-interval-info"></span>
-                  <button type="button" class="btn btn-danger" id="btn-fc-delete" style="min-height: 44px;" data-i18n="btn_fc_delete">Hapus kartu</button>
+                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn" id="btn-fc-explain" style="min-height: 44px;" data-i18n="btn_explain_ai">Jelaskan via AI</button>
+                    <button type="button" class="btn btn-danger" id="btn-fc-delete" style="min-height: 44px;" data-i18n="btn_fc_delete">Hapus kartu</button>
+                  </div>
                 </div>
+                <div class="ai-explain-box" id="fc-ai-explain-box" role="status" aria-live="polite" hidden></div>
               </div>
 
               <div class="empty-state" id="fc-empty-state" hidden>
@@ -2050,6 +2338,15 @@
               <div class="empty-state" id="quiz-analytics-empty" hidden>
                 <p class="muted-text" data-i18n="empty_quiz_history">Belum ada hasil Mock Test. Selesaikan satu kuis di tab Latihan untuk melihat perkembangan skormu.</p>
               </div>
+            </section>
+
+            <section class="card stack-sm" id="analysis-badges-card">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+                <h2 class="section-heading" style="margin: 0;" data-i18n="heading_badges">Lencana Pencapaian</h2>
+                <span class="muted-text" id="badges-summary-label">0/8</span>
+              </div>
+              <p class="muted-text" id="analysis-focus-avg" hidden></p>
+              <div class="badges-grid" id="badges-grid"></div>
             </section>
           </div>
         </div>
@@ -2544,6 +2841,9 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const startedAt = Number(item.startedAt) || Math.max(0, endedAt - durationSec * 1000);
         const subject = normalizeSubject(item.subject) || "Umum";
         const tasksDone = typeof item.tasksDone === "string" ? item.tasksDone.slice(0, 120) : "";
+        const rawRating = Number(item.focusRating);
+        const focusRating = Number.isInteger(rawRating) && rawRating >= 1 && rawRating <= 5 ? rawRating : null;
+        const reflectionNote = typeof item.reflectionNote === "string" ? item.reflectionNote.trim().slice(0, 120) : "";
         return {
           id: item.id,
           subject,
@@ -2551,6 +2851,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
           startedAt,
           endedAt,
           tasksDone,
+          focusRating,
+          reflectionNote,
           updatedAt: Number(item.updatedAt) || endedAt
         };
       }
@@ -2870,6 +3172,27 @@ match /data/syncCodes/{codeHash}/{document=**} {
           return '"' + str.replace(/"/g, '""') + '"';
         }
         return str;
+      }
+
+      function computeAchievementBadges(state, streakDays) {
+        const src = state && typeof state === "object" ? state : {};
+        const sessions = Array.isArray(src.sessions) ? src.sessions : [];
+        const flashcards = Array.isArray(src.flashcards) ? src.flashcards : [];
+        const quizResults = Array.isArray(src.quizResults) ? src.quizResults : [];
+        const totalSec = sessions.reduce((acc, s) => acc + (Number(s && s.durationSec) || 0), 0);
+        const reviewedCards = flashcards.filter((c) => (Number(c && c.reps) || 0) >= 1).length;
+        const streak = Number(streakDays) || 0;
+
+        return [
+          { id: "first_step", earned: sessions.length >= 1 },
+          { id: "hours_5", earned: totalSec >= 5 * 3600 },
+          { id: "hours_25", earned: totalSec >= 25 * 3600 },
+          { id: "streak_3", earned: streak >= 3 },
+          { id: "streak_7", earned: streak >= 7 },
+          { id: "cards_10", earned: reviewedCards >= 10 },
+          { id: "quiz_3", earned: quizResults.length >= 3 },
+          { id: "quiz_high", earned: quizResults.some((r) => (Number(r && r.scorePct) || 0) >= 80) }
+        ];
       }
 
       /* ---------------- App State & Storage ---------------- */
@@ -3276,7 +3599,47 @@ match /data/syncCodes/{codeHash}/{document=**} {
           code_check_hint: "Periksa kode.",
           code_copied: "Kode sinkron disalin ke clipboard.",
           code_copy_fallback: "Salin manual kode di atas: {code}",
-          code_left: "Kode sinkron diputuskan dari perangkat ini."
+          code_left: "Kode sinkron diputuskan dari perangkat ini.",
+          aria_timer_presets: "Preset durasi cepat",
+          btn_zen_enter: "Layar Penuh",
+          btn_zen_exit: "Keluar Layar Penuh",
+          preset_applied: "Preset {f}/{s} mnt aktif.",
+          preset_next_session: "Preset {f}/{s} mnt disimpan untuk sesi berikutnya.",
+          subject_general: "Umum",
+          timer_kbd_hint: "Shortcut: Space Mulai/Jeda | R Reset | F Layar Penuh | 1-4 Mode",
+          reflection_title: "Bagaimana kualitas fokusmu barusan?",
+          aria_close_reflection: "Tutup refleksi",
+          aria_focus_rating: "Skala kualitas fokus",
+          label_reflection_note: "Catatan singkat sesi",
+          ph_reflection_note: "Catatan singkat sesi (opsional)...",
+          btn_save: "Simpan",
+          reflection_saved: "Refleksi fokus tersimpan.",
+          log_focus_rating: "Fokus: {rating}/5",
+          btn_explain_ai: "Jelaskan via AI",
+          btn_explain_simple_ai: "Jelaskan Lebih Sederhana (AI)",
+          ai_explain_loading: "Gemini sedang menyusun penjelasan...",
+          ai_explain_need_key: "Pasang Gemini API Key atau URL Proxy di tab Atur / Panduan untuk menggunakan fitur ini.",
+          ai_explain_fail: "Gagal meminta penjelasan AI: {err}",
+          heading_badges: "Lencana Pencapaian",
+          badges_summary: "{earned}/{total} terbuka",
+          analysis_focus_avg: "Rata-rata kualitas fokus: {avg}/5 ({count} sesi dinilai)",
+          badge_unlocked_toast: "Lencana baru terbuka: {name}!",
+          badge_first_step_title: "Langkah Pertama",
+          badge_first_step_desc: "Selesaikan sesi belajar pertamamu",
+          badge_hours_5_title: "5 Jam Fokus",
+          badge_hours_5_desc: "Kumpulkan total 5 jam waktu belajar",
+          badge_hours_25_title: "Master 25 Jam",
+          badge_hours_25_desc: "Kumpulkan total 25 jam waktu belajar",
+          badge_streak_3_title: "Streak 3 Hari",
+          badge_streak_3_desc: "Belajar 3 hari berturut-turut",
+          badge_streak_7_title: "Juara Mingguan",
+          badge_streak_7_desc: "Belajar 7 hari berturut-turut",
+          badge_cards_10_title: "Pembangun Memori",
+          badge_cards_10_desc: "Review minimal 10 flashcard",
+          badge_quiz_3_title: "Penantang Kuis",
+          badge_quiz_3_desc: "Selesaikan 3 Mock Test",
+          badge_quiz_high_title: "Skor Tinggi",
+          badge_quiz_high_desc: "Raih skor minimal 80% pada Mock Test"
         },
         en: {
           app_title: "Study Timer",
@@ -3657,7 +4020,47 @@ match /data/syncCodes/{codeHash}/{document=**} {
           code_check_hint: "Check the code.",
           code_copied: "Sync code copied to clipboard.",
           code_copy_fallback: "Copy the code manually above: {code}",
-          code_left: "Sync code disconnected from this device."
+          code_left: "Sync code disconnected from this device.",
+          aria_timer_presets: "Quick duration presets",
+          btn_zen_enter: "Fullscreen",
+          btn_zen_exit: "Exit Fullscreen",
+          preset_applied: "Preset {f}/{s} min active.",
+          preset_next_session: "Preset {f}/{s} min saved for next session.",
+          subject_general: "General",
+          timer_kbd_hint: "Shortcuts: Space Start/Pause | R Reset | F Fullscreen | 1-4 Mode",
+          reflection_title: "How was your focus just now?",
+          aria_close_reflection: "Close reflection",
+          aria_focus_rating: "Focus quality scale",
+          label_reflection_note: "Short session note",
+          ph_reflection_note: "Short session note (optional)...",
+          btn_save: "Save",
+          reflection_saved: "Focus reflection saved.",
+          log_focus_rating: "Focus: {rating}/5",
+          btn_explain_ai: "Explain with AI",
+          btn_explain_simple_ai: "Explain Simply (AI)",
+          ai_explain_loading: "Gemini is preparing an explanation...",
+          ai_explain_need_key: "Set your Gemini API Key or Proxy URL in Settings / Guide to use this feature.",
+          ai_explain_fail: "Failed to get AI explanation: {err}",
+          heading_badges: "Achievement Badges",
+          badges_summary: "{earned}/{total} unlocked",
+          analysis_focus_avg: "Average focus quality: {avg}/5 ({count} rated sessions)",
+          badge_unlocked_toast: "New badge unlocked: {name}!",
+          badge_first_step_title: "First Step",
+          badge_first_step_desc: "Complete your first study session",
+          badge_hours_5_title: "5 Hours Focused",
+          badge_hours_5_desc: "Accumulate 5 hours of study time",
+          badge_hours_25_title: "25 Hours Master",
+          badge_hours_25_desc: "Accumulate 25 hours of study time",
+          badge_streak_3_title: "3-Day Streak",
+          badge_streak_3_desc: "Study 3 days in a row",
+          badge_streak_7_title: "Weekly Champion",
+          badge_streak_7_desc: "Study 7 days in a row",
+          badge_cards_10_title: "Memory Builder",
+          badge_cards_10_desc: "Review at least 10 flashcards",
+          badge_quiz_3_title: "Quiz Challenger",
+          badge_quiz_3_desc: "Finish 3 Mock Tests",
+          badge_quiz_high_title: "High Scorer",
+          badge_quiz_high_desc: "Score at least 80% in a Mock Test"
         },
         ms: {
           app_title: "Pemasa Belajar",
@@ -4038,7 +4441,47 @@ match /data/syncCodes/{codeHash}/{document=**} {
           code_check_hint: "Periksa kod.",
           code_copied: "Kod segerak disalin ke papan keratan.",
           code_copy_fallback: "Salin kod di atas secara manual: {code}",
-          code_left: "Kod segerak diputuskan daripada peranti ini."
+          code_left: "Kod segerak diputuskan daripada peranti ini.",
+          aria_timer_presets: "Praset tempoh pantas",
+          btn_zen_enter: "Skrin Penuh",
+          btn_zen_exit: "Keluar Skrin Penuh",
+          preset_applied: "Praset {f}/{s} min aktif.",
+          preset_next_session: "Praset {f}/{s} min disimpan untuk sesi seterusnya.",
+          subject_general: "Umum",
+          timer_kbd_hint: "Pintasan: Space Mula/Jeda | R Set semula | F Skrin Penuh | 1-4 Mod",
+          reflection_title: "Bagaimana kualiti fokus anda tadi?",
+          aria_close_reflection: "Tutup refleksi",
+          aria_focus_rating: "Skala kualiti fokus",
+          label_reflection_note: "Catatan ringkas sesi",
+          ph_reflection_note: "Catatan ringkas sesi (pilihan)...",
+          btn_save: "Simpan",
+          reflection_saved: "Refleksi fokus disimpan.",
+          log_focus_rating: "Fokus: {rating}/5",
+          btn_explain_ai: "Terangkan dengan AI",
+          btn_explain_simple_ai: "Terangkan Lebih Mudah (AI)",
+          ai_explain_loading: "Gemini sedang menyediakan penerangan...",
+          ai_explain_need_key: "Tetapkan Gemini API Key atau URL Proksi di tab Tetapan / Panduan untuk menggunakan ciri ini.",
+          ai_explain_fail: "Gagal mendapatkan penerangan AI: {err}",
+          heading_badges: "Lencana Pencapaian",
+          badges_summary: "{earned}/{total} dibuka",
+          analysis_focus_avg: "Purata kualiti fokus: {avg}/5 ({count} sesi dinilai)",
+          badge_unlocked_toast: "Lencana baharu dibuka: {name}!",
+          badge_first_step_title: "Langkah Pertama",
+          badge_first_step_desc: "Selesaikan sesi belajar pertama anda",
+          badge_hours_5_title: "5 Jam Fokus",
+          badge_hours_5_desc: "Kumpulkan 5 jam jumlah masa belajar",
+          badge_hours_25_title: "25 Jam Belajar",
+          badge_hours_25_desc: "Kumpulkan 25 jam jumlah masa belajar",
+          badge_streak_3_title: "Rentetan 3 Hari",
+          badge_streak_3_desc: "Belajar 3 hari berturut-turut",
+          badge_streak_7_title: "Juara Mingguan",
+          badge_streak_7_desc: "Belajar 7 hari berturut-turut",
+          badge_cards_10_title: "Pembina Memori",
+          badge_cards_10_desc: "Semak sekurang-kurangnya 10 kad imbas",
+          badge_quiz_3_title: "Pencabar Kuiz",
+          badge_quiz_3_desc: "Selesaikan 3 Ujian Olok-olok",
+          badge_quiz_high_title: "Skor Tinggi",
+          badge_quiz_high_desc: "Capai sekurang-kurangnya 80% dalam Ujian Olok-olok"
         },
         ja: {
           app_title: "学習タイマー",
@@ -4419,7 +4862,47 @@ match /data/syncCodes/{codeHash}/{document=**} {
           code_check_hint: "コードを確認してください。",
           code_copied: "同期コードをクリップボードにコピーしました。",
           code_copy_fallback: "上のコードを手動でコピーしてください: {code}",
-          code_left: "この端末から同期コードを解除しました。"
+          code_left: "この端末から同期コードを解除しました。",
+          aria_timer_presets: "クイック時間プリセット",
+          btn_zen_enter: "全画面",
+          btn_zen_exit: "全画面終了",
+          preset_applied: "プリセット {f}/{s}分を適用しました。",
+          preset_next_session: "プリセット {f}/{s}分を次回セッション用に保存しました。",
+          subject_general: "一般",
+          timer_kbd_hint: "ショートカット: Space 開始/停止 | R リセット | F 全画面 | 1-4 モード",
+          reflection_title: "今回の集中度はどうでしたか？",
+          aria_close_reflection: "振り返りを閉じる",
+          aria_focus_rating: "集中度スケール",
+          label_reflection_note: "セッションの短いメモ",
+          ph_reflection_note: "一言メモ (任意)...",
+          btn_save: "保存",
+          reflection_saved: "集中度の振り返りを保存しました。",
+          log_focus_rating: "集中度: {rating}/5",
+          btn_explain_ai: "AIで解説",
+          btn_explain_simple_ai: "わかりやすく解説 (AI)",
+          ai_explain_loading: "Geminiが解説を作成しています...",
+          ai_explain_need_key: "この機能を使うには「設定 / ガイド」でGemini API KeyまたはProxy URLを設定してください。",
+          ai_explain_fail: "AI解説の取得に失敗しました: {err}",
+          heading_badges: "実績バッジ",
+          badges_summary: "{earned}/{total} 獲得",
+          analysis_focus_avg: "平均集中度: {avg}/5 ({count}件の評価)",
+          badge_unlocked_toast: "新しいバッジ獲得: {name}!",
+          badge_first_step_title: "はじめの一歩",
+          badge_first_step_desc: "学習セッションを1回完了する",
+          badge_hours_5_title: "5時間集中",
+          badge_hours_5_desc: "累計学習時間5時間を達成する",
+          badge_hours_25_title: "25時間マスター",
+          badge_hours_25_desc: "累計学習時間25時間を達成する",
+          badge_streak_3_title: "3日連続",
+          badge_streak_3_desc: "3日連続で学習する",
+          badge_streak_7_title: "1週間ストリーク",
+          badge_streak_7_desc: "7日連続で学習する",
+          badge_cards_10_title: "記憶ビルダー",
+          badge_cards_10_desc: "単語カードを10枚以上復習する",
+          badge_quiz_3_title: "テスト挑戦者",
+          badge_quiz_3_desc: "模擬テストを3回完了する",
+          badge_quiz_high_title: "ハイスコア",
+          badge_quiz_high_desc: "模擬テストで80%以上を獲得する"
         }
       };
 
@@ -4512,6 +4995,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
         setSyncStatus(currentSyncStatus);
         if (typeof refreshSyncStatusTexts === "function") refreshSyncStatusTexts();
         if (typeof updateGenFileInfo === "function") updateGenFileInfo();
+        if (typeof syncZenContext === "function") syncZenContext();
       }
 
       function setAppLanguage(nextLang) {
@@ -5489,6 +5973,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
           saveTimerState();
           showInlineFeedback("timer-feedback", t("timer_saved_sw", { subject: saved.subject, dur: formatDuration(saved.durationSec) }), "success");
           renderAll();
+          showPostSessionReflection(saved.id);
+          trackNewlyUnlockedBadges();
           return;
         }
 
@@ -5501,9 +5987,11 @@ match /data/syncCodes/{codeHash}/{document=**} {
           return;
         }
 
+        let savedSessionId = null;
         if (mode === "focus") {
           const startedAt = timerState.sessionStartTime || (now - elapsedSec * 1000);
           const saved = recordFocusSession(elapsedSec, startedAt, now);
+          savedSessionId = saved.id;
           timerState.completedFocusCount += 1;
 
           const nextMode = (timerState.completedFocusCount % appState.settings.longBreakEvery === 0) ? "long" : "short";
@@ -5544,6 +6032,10 @@ match /data/syncCodes/{codeHash}/{document=**} {
         }
 
         renderAll();
+        if (savedSessionId) {
+          showPostSessionReflection(savedSessionId);
+          trackNewlyUnlockedBadges();
+        }
       }
 
       function tickTimer() {
@@ -5575,6 +6067,10 @@ match /data/syncCodes/{codeHash}/{document=**} {
 
       function toggleStartPause() {
         showInlineFeedback("timer-feedback", "");
+        if (!timerState.running && (timerState.mode === "focus" || timerState.mode === "stopwatch")) {
+          const reflBox = document.getElementById("post-session-reflection");
+          if (reflBox) reflBox.hidden = true;
+        }
         if (timerState.mode === "stopwatch") {
           if (timerState.running) {
             timerState.swAccumulatedMs = getStopwatchElapsedMs();
@@ -5716,6 +6212,13 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn.setAttribute("aria-selected", String(btn.dataset.mode === timerState.mode));
         });
 
+        document.querySelectorAll(".preset-chip[data-preset-focus]").forEach((btn) => {
+          const match = Number(btn.dataset.presetFocus) === appState.settings.focusMin &&
+            Number(btn.dataset.presetShort) === appState.settings.shortMin;
+          btn.setAttribute("aria-pressed", String(match));
+        });
+
+        if (typeof syncZenContext === "function") syncZenContext();
         updateDocumentTitle();
       }
 
@@ -5922,6 +6425,18 @@ match /data/syncCodes/{codeHash}/{document=**} {
         cardText.textContent = fcFlipped ? card.back : card.front;
         subjTag.textContent = card.subject;
         intervalInfo.textContent = card.intervalDays > 0 ? t("fc_last_interval", { days: card.intervalDays }) : t("fc_new_card");
+
+        const explainBox = document.getElementById("fc-ai-explain-box");
+        if (explainBox) {
+          const cachedExplain = aiExplainCache.get("fc:" + card.id + ":" + getLang());
+          if (cachedExplain) {
+            explainBox.textContent = cachedExplain;
+            explainBox.hidden = false;
+          } else {
+            explainBox.textContent = "";
+            explainBox.hidden = true;
+          }
+        }
       }
 
       function rateCurrentFlashcard(quality) {
@@ -5936,6 +6451,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
         fcFlipped = false;
         pushStateToRemote();
         renderFlashcardView();
+        renderAnalysisView();
+        trackNewlyUnlockedBadges();
       }
 
       function renderQuizSetupView() {
@@ -6091,6 +6608,45 @@ match /data/syncCodes/{codeHash}/{document=**} {
             item.appendChild(exp);
           }
 
+          const explainWrap = document.createElement("div");
+          explainWrap.style.marginTop = "4px";
+          const explainBtn = document.createElement("button");
+          explainBtn.type = "button";
+          explainBtn.className = "btn";
+          explainBtn.style.minHeight = "38px";
+          explainBtn.style.fontSize = "0.8125rem";
+          explainBtn.textContent = t("btn_explain_simple_ai");
+
+          const explainBox = document.createElement("div");
+          explainBox.className = "ai-explain-box";
+          explainBox.style.marginTop = "6px";
+          explainBox.hidden = true;
+
+          explainBtn.addEventListener("click", () => {
+            const aiLangName = LANG_AI_NAMES[getLang()] || "Indonesian";
+            const pickedStr = picked !== null && q.options[picked] ? letters[picked] + ". " + q.options[picked] : "Unanswered";
+            const promptText = [
+              "You are a patient tutor. Explain this multiple-choice question simply and clearly in " + aiLangName + ".",
+              "Explain step by step why the correct option is right" + (!isRight ? " and briefly why the student's chosen answer (" + pickedStr + ") is incorrect" : "") + ". Keep it under 160 words in plain text.",
+              "Subject: " + q.subject,
+              "Question: " + q.stem,
+              "Options: " + q.options.map((o, oi) => letters[oi] + ". " + o).join(" | "),
+              "Correct option: " + letters[q.correctIndex] + ". " + q.options[q.correctIndex]
+            ].join("\n");
+
+            requestAiExplanation({
+              cacheKey: "q:" + q.id + ":" + String(picked) + ":" + getLang(),
+              subject: q.subject,
+              promptText,
+              targetBox: explainBox,
+              triggerBtn: explainBtn
+            });
+          });
+
+          explainWrap.appendChild(explainBtn);
+          explainWrap.appendChild(explainBox);
+          item.appendChild(explainWrap);
+
           reviewList.appendChild(item);
         });
 
@@ -6113,6 +6669,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
         appState.quizResults = [resultRecord, ...appState.quizResults];
         appState.updatedAt = Date.now();
         pushStateToRemote();
+        renderAnalysisView();
+        trackNewlyUnlockedBadges();
 
         document.getElementById("quiz-runner-card").hidden = true;
         document.getElementById("quiz-result-card").hidden = false;
@@ -6626,6 +7184,29 @@ match /data/syncCodes/{codeHash}/{document=**} {
           meta.appendChild(subj);
           meta.appendChild(details);
 
+          if ((Number.isInteger(ses.focusRating) && ses.focusRating >= 1 && ses.focusRating <= 5) || ses.reflectionNote) {
+            const refRow = document.createElement("div");
+            refRow.style.display = "flex";
+            refRow.style.flexWrap = "wrap";
+            refRow.style.alignItems = "center";
+            refRow.style.gap = "6px";
+            refRow.style.marginTop = "4px";
+            if (Number.isInteger(ses.focusRating) && ses.focusRating >= 1 && ses.focusRating <= 5) {
+              const rPill = document.createElement("span");
+              rPill.className = "session-rating-pill";
+              rPill.textContent = t("log_focus_rating", { rating: ses.focusRating });
+              refRow.appendChild(rPill);
+            }
+            if (ses.reflectionNote) {
+              const noteEl = document.createElement("span");
+              noteEl.className = "muted-text";
+              noteEl.style.overflowWrap = "anywhere";
+              noteEl.textContent = ses.reflectionNote;
+              refRow.appendChild(noteEl);
+            }
+            meta.appendChild(refRow);
+          }
+
           const right = document.createElement("div");
           right.className = "log-right";
 
@@ -6892,6 +7473,41 @@ match /data/syncCodes/{codeHash}/{document=**} {
             row.appendChild(score);
             quizListEl.appendChild(row);
           }
+        }
+
+        /* Lencana Pencapaian & Rata-rata Fokus */
+        const ratedSessions = appState.sessions.filter((s) => Number.isInteger(s.focusRating) && s.focusRating >= 1 && s.focusRating <= 5);
+        const avgEl = document.getElementById("analysis-focus-avg");
+        if (ratedSessions.length > 0) {
+          const avg = (ratedSessions.reduce((acc, s) => acc + s.focusRating, 0) / ratedSessions.length).toFixed(1);
+          avgEl.textContent = t("analysis_focus_avg", { avg, count: ratedSessions.length });
+          avgEl.hidden = false;
+        } else {
+          avgEl.hidden = true;
+        }
+
+        const badges = computeAchievementBadges(appState, streak);
+        const earnedCount = badges.filter((b) => b.earned).length;
+        document.getElementById("badges-summary-label").textContent = t("badges_summary", { earned: earnedCount, total: badges.length });
+
+        const badgesGrid = document.getElementById("badges-grid");
+        badgesGrid.replaceChildren();
+        for (const b of badges) {
+          const card = document.createElement("div");
+          card.className = "badge-item";
+          card.dataset.earned = String(b.earned);
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "badge-title";
+          titleEl.textContent = t("badge_" + b.id + "_title");
+
+          const descEl = document.createElement("div");
+          descEl.className = "badge-desc";
+          descEl.textContent = t("badge_" + b.id + "_desc");
+
+          card.appendChild(titleEl);
+          card.appendChild(descEl);
+          badgesGrid.appendChild(card);
         }
       }
 
@@ -7383,8 +7999,41 @@ match /data/syncCodes/{codeHash}/{document=**} {
         if (e.target.id === "guide-modal") closeGuideModal();
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !document.getElementById("guide-modal").hidden) {
-          closeGuideModal();
+        if (e.key === "Escape") {
+          if (!document.getElementById("guide-modal").hidden) {
+            closeGuideModal();
+            return;
+          }
+          if (zenModeActive) {
+            toggleZenMode(false);
+            return;
+          }
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = e.target && e.target.tagName ? e.target.tagName : "";
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(tag) || (e.target && e.target.isContentEditable)) return;
+        if (!document.getElementById("guide-modal").hidden) return;
+        const timerPanel = document.getElementById("panel-timer");
+        if (!timerPanel || timerPanel.hidden) return;
+
+        const keyLower = (e.key || "").toLowerCase();
+        if (e.code === "Space" || e.key === " ") {
+          e.preventDefault();
+          toggleStartPause();
+        } else if (keyLower === "r") {
+          e.preventDefault();
+          resetTimer();
+        } else if (keyLower === "f") {
+          e.preventDefault();
+          toggleZenMode();
+        } else if (e.key === "1") {
+          switchMode("focus");
+        } else if (e.key === "2") {
+          switchMode("short");
+        } else if (e.key === "3") {
+          switchMode("long");
+        } else if (e.key === "4") {
+          switchMode("stopwatch");
         }
       });
       document.querySelectorAll(".guide-nav-btn[data-guide-target]").forEach((btn) => {
@@ -7624,6 +8273,256 @@ match /data/syncCodes/{codeHash}/{document=**} {
         showInlineFeedback("sync-feedback", t("code_left"), "info");
       });
 
+      /* Interactive Timer: Presets, Zen Mode, Reflection & Flashcard AI Explain */
+      let lastReflectionSessionId = null;
+      let zenModeActive = false;
+      const aiExplainCache = new Map();
+      let knownEarnedBadges = null;
+
+      function syncZenContext() {
+        const subj = normalizeSubject(timerState.activeSubject) || t("subject_general");
+        const pillEl = document.getElementById("zen-subject-pill");
+        const goalsEl = document.getElementById("zen-goals-summary");
+        const btnZen = document.getElementById("btn-zen-mode");
+        if (pillEl) pillEl.textContent = subj;
+        if (goalsEl) {
+          const total = timerState.tasks.length;
+          const done = timerState.tasks.filter((item) => item.done).length;
+          goalsEl.textContent = total > 0 ? t("checklist_progress", { done, total }) : "";
+        }
+        if (btnZen) {
+          btnZen.setAttribute("aria-pressed", String(zenModeActive));
+          btnZen.textContent = zenModeActive ? t("btn_zen_exit") : t("btn_zen_enter");
+        }
+      }
+
+      function toggleZenMode(forceState) {
+        const next = typeof forceState === "boolean" ? forceState : !zenModeActive;
+        zenModeActive = next;
+        document.body.classList.toggle("zen-mode", next);
+        syncZenContext();
+        if (next) {
+          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement && zenModeActive) {
+          zenModeActive = false;
+          document.body.classList.remove("zen-mode");
+          syncZenContext();
+        }
+      });
+
+      document.getElementById("btn-zen-mode").addEventListener("click", () => toggleZenMode());
+
+      function applyTimerPreset(focusMin, shortMin, longMin) {
+        appState.settings = sanitizeSettings({
+          ...appState.settings,
+          focusMin,
+          shortMin,
+          longMin
+        });
+        appState.settingsUpdatedAt = Date.now();
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+
+        const isIdleAtStart = !timerState.running && timerState.sessionStartTime === null && timerState.mode !== "stopwatch";
+        if (isIdleAtStart) {
+          syncTimerIfIdle();
+          showInlineFeedback("timer-feedback", t("preset_applied", { f: focusMin, s: shortMin }), "success");
+        } else {
+          showInlineFeedback("timer-feedback", t("preset_next_session", { f: focusMin, s: shortMin }), "info");
+        }
+        renderAll();
+      }
+
+      document.querySelectorAll(".preset-chip[data-preset-focus]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const f = Number(btn.dataset.presetFocus);
+          const s = Number(btn.dataset.presetShort);
+          const l = Number(btn.dataset.presetLong);
+          applyTimerPreset(f, s, l);
+        });
+      });
+
+      function showPostSessionReflection(sessionId) {
+        lastReflectionSessionId = sessionId;
+        const box = document.getElementById("post-session-reflection");
+        const noteInput = document.getElementById("reflection-note-input");
+        if (!box) return;
+        document.querySelectorAll(".rating-pill-btn[data-focus-rating]").forEach((b) => {
+          b.setAttribute("aria-pressed", "false");
+        });
+        if (noteInput) noteInput.value = "";
+        box.hidden = false;
+      }
+
+      function savePostSessionReflection(explicitRating, hideAfter) {
+        if (!lastReflectionSessionId) return;
+        const idx = appState.sessions.findIndex((s) => s.id === lastReflectionSessionId);
+        if (idx === -1) return;
+
+        const target = appState.sessions[idx];
+        const rating = Number.isInteger(explicitRating) && explicitRating >= 1 && explicitRating <= 5
+          ? explicitRating
+          : target.focusRating;
+        const noteEl = document.getElementById("reflection-note-input");
+        const note = noteEl ? noteEl.value.trim().slice(0, 120) : "";
+
+        appState.sessions[idx] = sanitizeSession({
+          ...target,
+          focusRating: rating,
+          reflectionNote: note,
+          updatedAt: Date.now()
+        });
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+
+        document.querySelectorAll(".rating-pill-btn[data-focus-rating]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(Number(b.dataset.focusRating) === rating));
+        });
+
+        renderLogView();
+        renderAnalysisView();
+
+        if (hideAfter) {
+          document.getElementById("post-session-reflection").hidden = true;
+          showInlineFeedback("timer-feedback", t("reflection_saved"), "success");
+        }
+      }
+
+      document.querySelectorAll(".rating-pill-btn[data-focus-rating]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = Number(btn.dataset.focusRating);
+          savePostSessionReflection(val, false);
+        });
+      });
+
+      document.getElementById("btn-reflection-save").addEventListener("click", () => {
+        savePostSessionReflection(null, true);
+      });
+
+      document.getElementById("reflection-note-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          savePostSessionReflection(null, true);
+        }
+      });
+
+      document.getElementById("btn-reflection-dismiss").addEventListener("click", () => {
+        document.getElementById("post-session-reflection").hidden = true;
+      });
+
+      async function requestAiExplanation(opts) {
+        const aiCfg = loadAiConfig();
+        const box = opts.targetBox;
+        if (!box) return;
+
+        if (!aiCfg.apiKey && !aiCfg.proxyUrl) {
+          box.hidden = false;
+          box.textContent = t("ai_explain_need_key");
+          return;
+        }
+
+        const cached = aiExplainCache.get(opts.cacheKey);
+        if (cached) {
+          box.hidden = false;
+          box.textContent = cached;
+          return;
+        }
+
+        if (opts.triggerBtn) opts.triggerBtn.disabled = true;
+        box.hidden = false;
+        box.textContent = t("ai_explain_loading");
+
+        try {
+          let answerText = "";
+          if (aiCfg.proxyUrl) {
+            const res = await fetch(aiCfg.proxyUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                mode: "explain",
+                language: getLang(),
+                subject: opts.subject || "",
+                sourceText: opts.promptText
+              })
+            });
+            if (!res.ok) throw new Error("Proxy HTTP " + res.status);
+            const data = await res.json();
+            answerText = String(data.explanation || data.text || "").trim();
+          } else {
+            const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(aiCfg.apiKey);
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ role: "user", parts: [{ text: opts.promptText }] }]
+              })
+            });
+            if (!res.ok) {
+              const errData = await res.json().catch(() => ({}));
+              throw new Error((errData.error && errData.error.message) || ("HTTP " + res.status));
+            }
+            const payload = await res.json();
+            const candidate = payload.candidates && payload.candidates[0];
+            answerText = candidate && candidate.content && candidate.content.parts
+              ? candidate.content.parts.map((p) => p.text || "").join("\n").trim()
+              : "";
+          }
+
+          if (!answerText) throw new Error(t("gen_empty_resp_err"));
+          aiExplainCache.set(opts.cacheKey, answerText);
+          box.textContent = answerText;
+        } catch (err) {
+          box.textContent = t("ai_explain_fail", { err: err && err.message ? err.message : t("gen_fail_fallback") });
+        } finally {
+          if (opts.triggerBtn) opts.triggerBtn.disabled = false;
+        }
+      }
+
+      document.getElementById("btn-fc-explain").addEventListener("click", () => {
+        if (!fcCurrentId) return;
+        const card = appState.flashcards.find((c) => c.id === fcCurrentId);
+        if (!card) return;
+        const aiLangName = LANG_AI_NAMES[getLang()] || "Indonesian";
+        const promptText = [
+          "You are a patient tutor. Explain this flashcard simply and clearly in " + aiLangName + ".",
+          "Include an intuitive explanation and 1 short concrete example or memory tip (under 150 words, plain text without markdown headings).",
+          "Subject: " + card.subject,
+          "Question: " + card.front,
+          "Answer: " + card.back
+        ].join("\n");
+
+        requestAiExplanation({
+          cacheKey: "fc:" + card.id + ":" + getLang(),
+          subject: card.subject,
+          promptText,
+          targetBox: document.getElementById("fc-ai-explain-box"),
+          triggerBtn: document.getElementById("btn-fc-explain")
+        });
+      });
+
+      function trackNewlyUnlockedBadges() {
+        const streak = computeStreakDays(appState.sessions);
+        const current = computeAchievementBadges(appState, streak);
+        if (!knownEarnedBadges) {
+          knownEarnedBadges = new Set(current.filter((b) => b.earned).map((b) => b.id));
+          return;
+        }
+        for (const b of current) {
+          if (b.earned && !knownEarnedBadges.has(b.id)) {
+            knownEarnedBadges.add(b.id);
+            showToast(t("badge_unlocked_toast", { name: t("badge_" + b.id + "_title") }), null, null);
+          }
+        }
+      }
+
       /* Visibility & Network Listeners */
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden && timerState.running) tickTimer();
@@ -7653,6 +8552,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
       /* ---------------- Boot ---------------- */
       applyTheme();
       applyLanguage();
+      knownEarnedBadges = new Set(computeAchievementBadges(appState, computeStreakDays(appState.sessions)).filter((b) => b.earned).map((b) => b.id));
       renderAll();
 
       if (timerState.running) {
