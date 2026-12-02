@@ -1118,11 +1118,150 @@
       transform: translateX(-50%);
       width: calc(100% - 32px);
       max-width: 548px;
-      z-index: 40;
+      z-index: 110;
       display: flex;
       flex-direction: column;
       gap: 8px;
       pointer-events: none;
+    }
+
+    .celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    @keyframes hypeCardPulse {
+      0% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+      30% { transform: scale(1.06); filter: drop-shadow(0 0 18px rgba(30, 64, 175, 0.45)); }
+      65% { transform: scale(1.02); filter: drop-shadow(0 0 12px rgba(15, 118, 110, 0.35)); }
+      100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+    }
+
+    .timer-card.is-celebrating .timer-ring-wrap {
+      animation: hypeCardPulse 1.1s ease-out;
+    }
+
+    .hype-banner {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), var(--break-soft));
+      color: var(--ink);
+      text-align: left;
+      animation: fadeSlideDown 0.25s ease-out;
+    }
+
+    .hype-banner-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hype-banner-title {
+      font-weight: 800;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .hype-banner-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .achievement-popup-region {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      z-index: 115;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .achievement-popup {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      color: var(--ink);
+      animation: fadeSlideDown 0.25s ease-out;
+    }
+
+    .achievement-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: rgba(245, 158, 11, 0.16);
+      color: #d97706;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .achievement-icon {
+      color: #fbbf24;
+    }
+
+    .achievement-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #d97706;
+    }
+
+    html[data-theme="dark"] .achievement-kicker {
+      color: #fbbf24;
+    }
+
+    .achievement-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .achievement-desc {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .timer-card.is-celebrating .timer-ring-wrap,
+      .hype-banner,
+      .achievement-popup {
+        animation: none;
+      }
     }
 
     .toast-item {
@@ -1682,7 +1821,8 @@
         grid-column: 1 / -1;
       }
 
-      .reflection-panel {
+      .reflection-panel,
+      .hype-banner {
         grid-column: 1 / -1;
       }
     }
@@ -1924,6 +2064,17 @@
                 <button type="button" class="btn btn-secondary" id="btn-finish-save">Selesai &amp; simpan</button>
                 <button type="button" class="btn" id="btn-extend-5" data-i18n="btn_extend_5">+5 mnt</button>
                 <button type="button" class="btn" id="btn-reset" data-i18n="btn_reset">Reset</button>
+              </div>
+              <div class="hype-banner" id="hype-banner" role="status" aria-live="polite" hidden>
+                <div class="hype-banner-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l2.6 5.26 5.8.84-4.2 4.1 1 5.78L12 15.2l-5.2 2.78 1-5.78-4.2-4.1 5.8-.84L12 2z"></path>
+                  </svg>
+                </div>
+                <div style="flex: 1; min-width: 0;">
+                  <div class="hype-banner-title" id="hype-banner-title">Sesi Fokus Tuntas! Mantap!</div>
+                  <div class="hype-banner-sub" id="hype-banner-sub"></div>
+                </div>
               </div>
               <div class="feedback-box" id="timer-feedback" role="status" aria-live="polite" style="width: 100%;"></div>
 
@@ -2732,6 +2883,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
     </div>
 
     <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <div class="achievement-popup-region" id="achievement-popup-region" aria-live="polite"></div>
+    <canvas class="celebration-canvas" id="celebration-canvas" aria-hidden="true"></canvas>
   </div>
 
   <script>
@@ -3658,7 +3811,10 @@ match /data/syncCodes/{codeHash}/{document=**} {
           heading_badges: "Lencana Pencapaian",
           badges_summary: "{earned}/{total} terbuka",
           analysis_focus_avg: "Rata-rata kualitas fokus: {avg}/5 ({count} sesi dinilai)",
-          badge_unlocked_toast: "Lencana baru terbuka: {name}!",
+          hype_focus_title: "Sesi Fokus Tuntas! Mantap!",
+          hype_focus_sub: "Hari ini: {today} | Streak: {streak} {unit}",
+          notif_badge_title: "Lencana Pencapaian Baru!",
+          btn_view_badges: "Lihat",
           badge_first_step_title: "Langkah Pertama",
           badge_first_step_desc: "Selesaikan sesi belajar pertamamu",
           badge_hours_5_title: "5 Jam Fokus",
@@ -4079,7 +4235,10 @@ match /data/syncCodes/{codeHash}/{document=**} {
           heading_badges: "Achievement Badges",
           badges_summary: "{earned}/{total} unlocked",
           analysis_focus_avg: "Average focus quality: {avg}/5 ({count} rated sessions)",
-          badge_unlocked_toast: "New badge unlocked: {name}!",
+          hype_focus_title: "Focus Session Crushed! Nice Work!",
+          hype_focus_sub: "Today: {today} | Streak: {streak} {unit}",
+          notif_badge_title: "New Achievement Unlocked!",
+          btn_view_badges: "View",
           badge_first_step_title: "First Step",
           badge_first_step_desc: "Complete your first study session",
           badge_hours_5_title: "5 Hours Focused",
@@ -4500,7 +4659,10 @@ match /data/syncCodes/{codeHash}/{document=**} {
           heading_badges: "Lencana Pencapaian",
           badges_summary: "{earned}/{total} dibuka",
           analysis_focus_avg: "Purata kualiti fokus: {avg}/5 ({count} sesi dinilai)",
-          badge_unlocked_toast: "Lencana baharu dibuka: {name}!",
+          hype_focus_title: "Sesi Fokus Selesai! Hebat!",
+          hype_focus_sub: "Hari ini: {today} | Rentetan: {streak} {unit}",
+          notif_badge_title: "Pencapaian Baharu Dibuka!",
+          btn_view_badges: "Lihat",
           badge_first_step_title: "Langkah Pertama",
           badge_first_step_desc: "Selesaikan sesi belajar pertama anda",
           badge_hours_5_title: "5 Jam Fokus",
@@ -4921,7 +5083,10 @@ match /data/syncCodes/{codeHash}/{document=**} {
           heading_badges: "実績バッジ",
           badges_summary: "{earned}/{total} 獲得",
           analysis_focus_avg: "平均集中度: {avg}/5 ({count}件の評価)",
-          badge_unlocked_toast: "新しいバッジ獲得: {name}!",
+          hype_focus_title: "集中セッション完了！お疲れさま！",
+          hype_focus_sub: "今日: {today} | 連続: {streak}{unit}",
+          notif_badge_title: "新しい実績を解除！",
+          btn_view_badges: "見る",
           badge_first_step_title: "はじめの一歩",
           badge_first_step_desc: "学習セッションを1回完了する",
           badge_hours_5_title: "5時間集中",
@@ -5634,30 +5799,61 @@ match /data/syncCodes/{codeHash}/{document=**} {
 
       /* ---------------- Sound, Vibration, Notification & Ambient Noise ---------------- */
 
-      function playCompletionChime() {
+      function playCompletionChime(kind) {
         if (!appState.settings.soundEnabled) return;
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
           const ctx = new AudioCtx();
           const now = ctx.currentTime;
-          const notes = [523.25, 659.25, 783.99];
-          notes.forEach((freq, idx) => {
+
+          let steps;
+          if (kind === "focus") {
+            /* Uplifting hype fanfare: C5 - E5 - G5 - B5 - C6 - E6 chord shimmer */
+            steps = [
+              { freq: 523.25, t: 0.00, dur: 0.24, type: "triangle", vol: 0.16 },
+              { freq: 659.25, t: 0.09, dur: 0.24, type: "triangle", vol: 0.16 },
+              { freq: 783.99, t: 0.18, dur: 0.26, type: "triangle", vol: 0.17 },
+              { freq: 987.77, t: 0.27, dur: 0.28, type: "sine", vol: 0.15 },
+              { freq: 1046.50, t: 0.36, dur: 0.65, type: "triangle", vol: 0.19 },
+              { freq: 1318.51, t: 0.38, dur: 0.65, type: "sine", vol: 0.15 },
+              { freq: 1567.98, t: 0.40, dur: 0.65, type: "sine", vol: 0.11 }
+            ];
+          } else if (kind === "achievement") {
+            /* Sparkling achievement chime */
+            steps = [
+              { freq: 783.99, t: 0.00, dur: 0.22, type: "sine", vol: 0.15 },
+              { freq: 987.77, t: 0.08, dur: 0.24, type: "sine", vol: 0.15 },
+              { freq: 1174.66, t: 0.16, dur: 0.28, type: "triangle", vol: 0.16 },
+              { freq: 1567.98, t: 0.24, dur: 0.60, type: "sine", vol: 0.18 }
+            ];
+          } else {
+            steps = [
+              { freq: 523.25, t: 0.00, dur: 0.36, type: "sine", vol: 0.16 },
+              { freq: 659.25, t: 0.14, dur: 0.36, type: "sine", vol: 0.16 },
+              { freq: 783.99, t: 0.28, dur: 0.40, type: "sine", vol: 0.17 }
+            ];
+          }
+
+          let maxEnd = 1.0;
+          steps.forEach((s) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.38);
+            osc.type = s.type;
+            osc.frequency.setValueAtTime(s.freq, now + s.t);
+            gain.gain.setValueAtTime(0.001, now + s.t);
+            gain.gain.exponentialRampToValueAtTime(s.vol, now + s.t + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + s.t + s.dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
-            osc.start(now + idx * 0.14);
-            osc.stop(now + idx * 0.14 + 0.4);
+            osc.start(now + s.t);
+            osc.stop(now + s.t + s.dur + 0.02);
+            maxEnd = Math.max(maxEnd, s.t + s.dur + 0.15);
           });
+
           setTimeout(() => {
             if (ctx && typeof ctx.close === "function") ctx.close().catch(() => {});
-          }, 1200);
+          }, Math.round(maxEnd * 1000) + 150);
         } catch (err) {
           /* Abaikan jika browser memblokir audio */
         }
@@ -6043,7 +6239,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           showInlineFeedback("timer-feedback", msg, "success");
 
           if (!isManualSave) {
-            playCompletionChime();
+            playCompletionChime("focus");
             triggerVibration();
             sendBrowserNotification(t("notif_focus_done_title"), t("notif_focus_done_body", { msg, next: getModeLabel(nextMode).toLowerCase() }));
           }
@@ -6051,7 +6247,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           if (isManualSave) {
             showInlineFeedback("timer-feedback", t("timer_break_done_info"), "info");
           } else {
-            playCompletionChime();
+            playCompletionChime("break");
             triggerVibration();
             sendBrowserNotification(t("notif_break_done_title"), t("notif_break_done_body"));
             showInlineFeedback("timer-feedback", t("timer_break_done_success"), "success");
@@ -6068,6 +6264,10 @@ match /data/syncCodes/{codeHash}/{document=**} {
 
         renderAll();
         if (savedSessionId) {
+          if (!isManualSave) {
+            triggerHypeCelebration();
+            showHypeBanner();
+          }
           showPostSessionReflection(savedSessionId);
           trackNewlyUnlockedBadges();
         }
@@ -6105,6 +6305,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
         if (!timerState.running && (timerState.mode === "focus" || timerState.mode === "stopwatch")) {
           const reflBox = document.getElementById("post-session-reflection");
           if (reflBox) reflBox.hidden = true;
+          const hypeBox = document.getElementById("hype-banner");
+          if (hypeBox) hypeBox.hidden = true;
         }
         if (timerState.mode === "stopwatch") {
           if (timerState.running) {
@@ -7933,8 +8135,9 @@ match /data/syncCodes/{codeHash}/{document=**} {
 
       document.getElementById("btn-test-alert").addEventListener("click", async () => {
         await requestNotificationPermissionIfNeeded();
-        playCompletionChime();
+        playCompletionChime("focus");
         triggerVibration();
+        triggerHypeCelebration();
         sendBrowserNotification(t("test_notif_title"), t("test_notif_body"));
         showInlineFeedback("settings-feedback", t("test_alert_ran"), "info");
       });
@@ -8575,6 +8778,221 @@ match /data/syncCodes/{codeHash}/{document=**} {
         });
       });
 
+      let hypeTimerId = null;
+      let confettiRafId = null;
+
+      function triggerHypeCelebration() {
+        const card = document.getElementById("timer-card");
+        if (card) {
+          card.classList.remove("is-celebrating");
+          void card.offsetWidth;
+          card.classList.add("is-celebrating");
+          clearTimeout(hypeTimerId);
+          hypeTimerId = setTimeout(() => card.classList.remove("is-celebrating"), 1700);
+        }
+
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
+
+        const canvas = document.getElementById("celebration-canvas");
+        if (!canvas || typeof canvas.getContext !== "function") return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        if (confettiRafId !== null) {
+          cancelAnimationFrame(confettiRafId);
+          confettiRafId = null;
+        }
+
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const colors = ["#1e40af", "#0f766e", "#f59e0b", "#ef4444", "#8b5cf6", "#10b981"];
+        const origins = [0.22 * w, 0.5 * w, 0.78 * w];
+        const particles = [];
+        for (let i = 0; i < 84; i++) {
+          const ox = origins[i % origins.length];
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.35;
+          const speed = 6 + Math.random() * 10;
+          particles.push({
+            x: ox,
+            y: h * 0.62,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3,
+            size: 6 + Math.random() * 6,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.25,
+            color: colors[i % colors.length],
+            alpha: 1
+          });
+        }
+
+        const startTs = performance.now();
+        function frame(nowTs) {
+          const elapsed = nowTs - startTs;
+          ctx.clearRect(0, 0, w, h);
+          let alive = 0;
+          for (const p of particles) {
+            p.vy += 0.28;
+            p.vx *= 0.99;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vr;
+            if (elapsed > 1700) {
+              p.alpha = Math.max(0, 1 - (elapsed - 1700) / 1000);
+            }
+            if (p.alpha > 0.02 && p.y < h + 40) {
+              alive += 1;
+              ctx.save();
+              ctx.globalAlpha = p.alpha;
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size * 0.32, p.size, p.size * 0.64);
+              ctx.restore();
+            }
+          }
+          if (alive > 0 && elapsed < 2800) {
+            confettiRafId = requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+            confettiRafId = null;
+          }
+        }
+        confettiRafId = requestAnimationFrame(frame);
+      }
+
+      function showHypeBanner() {
+        const banner = document.getElementById("hype-banner");
+        const titleEl = document.getElementById("hype-banner-title");
+        const subEl = document.getElementById("hype-banner-sub");
+        if (!banner || !titleEl || !subEl) return;
+
+        const todayKey = toLocalDateKey(Date.now());
+        const todaySec = appState.sessions
+          .filter((s) => toLocalDateKey(s.endedAt) === todayKey)
+          .reduce((acc, s) => acc + s.durationSec, 0);
+        const streak = computeStreakDays(appState.sessions);
+
+        titleEl.textContent = t("hype_focus_title");
+        subEl.textContent = t("hype_focus_sub", {
+          today: formatDuration(todaySec),
+          streak,
+          unit: t("unit_day")
+        });
+        banner.hidden = false;
+      }
+
+      function showAchievementPopup(badgeId) {
+        const region = document.getElementById("achievement-popup-region");
+        if (!region) return;
+
+        const title = t("badge_" + badgeId + "_title");
+        const desc = t("badge_" + badgeId + "_desc");
+
+        const card = document.createElement("div");
+        card.className = "achievement-popup";
+
+        const iconWrap = document.createElement("div");
+        iconWrap.className = "achievement-icon";
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("width", "20");
+        svg.setAttribute("height", "20");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2.2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        const path1 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path1.setAttribute("d", "M6 9H4.5a2.5 2.5 0 0 1 0-5H6");
+        const path2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path2.setAttribute("d", "M18 9h1.5a2.5 2.5 0 0 0 0-5H18");
+        const path3 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path3.setAttribute("d", "M4 22h16");
+        const path4 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path4.setAttribute("d", "M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22");
+        const path5 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path5.setAttribute("d", "M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22");
+        const path6 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path6.setAttribute("d", "M18 2H6v7a6 6 0 0 0 12 0V2Z");
+        svg.appendChild(path1);
+        svg.appendChild(path2);
+        svg.appendChild(path3);
+        svg.appendChild(path4);
+        svg.appendChild(path5);
+        svg.appendChild(path6);
+        iconWrap.appendChild(svg);
+
+        const body = document.createElement("div");
+        body.style.flex = "1";
+        body.style.minWidth = "0";
+        const kic = document.createElement("div");
+        kic.className = "achievement-kicker";
+        kic.textContent = t("notif_badge_title");
+        const nameEl = document.createElement("div");
+        nameEl.className = "achievement-name";
+        nameEl.textContent = title;
+        const descEl = document.createElement("div");
+        descEl.className = "achievement-desc";
+        descEl.textContent = desc;
+        body.appendChild(kic);
+        body.appendChild(nameEl);
+        body.appendChild(descEl);
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.alignItems = "center";
+        actions.style.gap = "6px";
+
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "btn btn-primary";
+        viewBtn.style.minHeight = "36px";
+        viewBtn.style.padding = "4px 10px";
+        viewBtn.style.fontSize = "0.78rem";
+        viewBtn.textContent = t("btn_view_badges");
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "icon-btn";
+        closeBtn.style.minWidth = "34px";
+        closeBtn.style.minHeight = "34px";
+        closeBtn.textContent = "x";
+
+        let autoHideId;
+        const removeCard = () => {
+          clearTimeout(autoHideId);
+          if (card.parentNode) card.parentNode.removeChild(card);
+        };
+
+        viewBtn.addEventListener("click", () => {
+          if (zenModeActive) toggleZenMode(false);
+          activateTab("analisis");
+          const badgesSec = document.getElementById("analysis-badges-card");
+          if (badgesSec) badgesSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          removeCard();
+        });
+        closeBtn.addEventListener("click", removeCard);
+
+        actions.appendChild(viewBtn);
+        actions.appendChild(closeBtn);
+        card.appendChild(iconWrap);
+        card.appendChild(body);
+        card.appendChild(actions);
+        region.appendChild(card);
+
+        autoHideId = setTimeout(removeCard, 9000);
+      }
+
       function trackNewlyUnlockedBadges() {
         const streak = computeStreakDays(appState.sessions);
         const current = computeAchievementBadges(appState, streak);
@@ -8582,11 +9000,20 @@ match /data/syncCodes/{codeHash}/{document=**} {
           knownEarnedBadges = new Set(current.filter((b) => b.earned).map((b) => b.id));
           return;
         }
+        let unlockedAny = false;
         for (const b of current) {
           if (b.earned && !knownEarnedBadges.has(b.id)) {
             knownEarnedBadges.add(b.id);
-            showToast(t("badge_unlocked_toast", { name: t("badge_" + b.id + "_title") }), null, null);
+            unlockedAny = true;
+            const title = t("badge_" + b.id + "_title");
+            const desc = t("badge_" + b.id + "_desc");
+            showAchievementPopup(b.id);
+            sendBrowserNotification(t("notif_badge_title"), title + ": " + desc);
           }
+        }
+        if (unlockedAny) {
+          playCompletionChime("achievement");
+          triggerHypeCelebration();
         }
       }
 
