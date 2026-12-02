@@ -580,6 +580,116 @@
       color: var(--danger);
     }
 
+    .subject-chip-edit {
+      min-width: 40px;
+      min-height: 44px;
+      border: none;
+      border-left: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .subject-chip-edit:hover {
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .subject-chip-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .subject-chip-badge[data-met="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .subject-builder-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .daily-calc-preview {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .active-subject-target-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .target-status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .target-status-pill[data-met="true"] {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .target-status-pill[data-met="false"] {
+      background-color: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid var(--warn);
+    }
+
+    .material-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .subject-card-needs-target {
+      border-color: var(--warn) !important;
+      box-shadow: 0 0 0 3px var(--warn-soft);
+    }
+
     /* Session checklist */
     .checklist-items {
       display: flex;
@@ -793,6 +903,26 @@
       font-size: 0.875rem;
       color: var(--accent);
       white-space: nowrap;
+    }
+
+    .log-subject-progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .log-subject-card {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-subject-card[data-met="true"] {
+      border-color: var(--accent);
     }
 
     /* Analytics */
@@ -2104,24 +2234,80 @@
           </div>
 
           <div class="layout-col">
-            <section class="card" data-i18n-aria="aria_subject_section" aria-label="Mata pelajaran atau topik sesi">
-              <label class="field-label" for="subject-input" data-i18n="label_subject_session">Mapel atau topik sesi ini</label>
-              <div class="input-row">
-                <input type="text" id="subject-input" class="text-input" maxlength="40" data-i18n-placeholder="ph_subject_input" placeholder="Contoh: Matematika, Biologi..." autocomplete="off">
-                <button type="button" class="icon-btn" id="btn-clear-subject" data-i18n-aria="aria_clear_subject" data-i18n-title="title_clear" aria-label="Kosongkan mapel" title="Kosongkan">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
+            <section class="card" id="subject-plan-card" data-i18n-aria="aria_subject_section" aria-label="Mata pelajaran, materi, dan target sesi">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <h2 class="section-heading" style="margin: 0;" data-i18n="heading_subject_plan">Mapel &amp; Target Sesi</h2>
+                <button type="button" class="btn btn-secondary" id="btn-toggle-subject-builder" style="min-height: 40px; padding: 6px 12px;" data-i18n="btn_add_subject_plan">+ Tambah Mapel</button>
               </div>
-              <div class="char-counter" id="subject-char-count">0/40 karakter</div>
 
-              <div style="margin-top: 12px;">
-                <div class="field-label" style="margin-bottom: 4px;" data-i18n="label_quick_subjects">Pilihan cepat mapel</div>
+              <div style="margin-top: 10px;">
+                <div class="field-label" style="margin-bottom: 6px;" data-i18n="label_pick_subject">Pilih mapel untuk sesi ini</div>
                 <div class="chips-wrap" id="quick-subjects-list"></div>
-                <p class="muted-text" id="quick-subjects-empty" data-i18n="empty_quick_subjects" hidden>Belum ada mapel tersimpan. Ketik di atas atau impor daftar mapel di tab Atur.</p>
+                <p class="muted-text" id="quick-subjects-empty" data-i18n="empty_quick_subjects" hidden>Belum ada mapel tersimpan. Buat mapel di bawah dengan materi dan target jam mingguanmu.</p>
               </div>
+
+              <div class="active-subject-target-box" id="active-subject-target-box" hidden>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <strong id="active-subject-title" style="font-size: 0.95rem;"></strong>
+                  <span class="target-status-pill" id="active-subject-status-pill" data-met="false"></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 0.8125rem;">
+                  <span id="active-subject-daily-text"></span>
+                  <span class="muted-text" id="active-subject-weekly-text"></span>
+                </div>
+                <div class="progress-track" style="height: 8px; margin: 0;">
+                  <div class="progress-fill" id="active-subject-progress-fill"></div>
+                </div>
+
+                <div id="active-materials-wrap" style="margin-top: 4px;">
+                  <div class="field-label" style="margin-bottom: 6px;" data-i18n="label_pick_material">Materi yang dipelajari sesi ini</div>
+                  <div class="chips-wrap" id="session-materials-list" style="margin-top: 0;"></div>
+                  <div class="input-row" style="margin-top: 8px;">
+                    <label class="sr-only" for="session-material-input" data-i18n="label_custom_material">Materi sesi ini</label>
+                    <input type="text" id="session-material-input" class="text-input" maxlength="60" data-i18n-placeholder="ph_session_material" placeholder="Atau tulis materi lain (misal: PGS Lingkaran)...">
+                    <button type="button" class="btn" id="btn-save-material-to-subject" data-i18n="btn_add">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <form id="subject-builder-form" class="subject-builder-box" hidden>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                  <strong id="subject-builder-title" style="font-size: 0.95rem;" data-i18n="builder_title_add">Tambah Mapel Baru</strong>
+                  <button type="button" class="icon-btn" id="btn-cancel-subject-builder" data-i18n-aria="btn_cancel" aria-label="Batal" style="min-width: 38px; min-height: 38px;">x</button>
+                </div>
+
+                <div>
+                  <label class="field-label" for="builder-subject-name" data-i18n="label_builder_subject">Subject / Nama Mapel</label>
+                  <input type="text" id="builder-subject-name" class="text-input" maxlength="40" data-i18n-placeholder="ph_builder_subject" placeholder="Misal: Persiapan Ujian Semester" autocomplete="off" required>
+                </div>
+
+                <div>
+                  <label class="field-label" for="builder-subject-materials" data-i18n="label_builder_materials">Materi di dalamnya (pisah koma atau baris baru)</label>
+                  <textarea id="builder-subject-materials" class="textarea-input" style="min-height: 76px;" data-i18n-placeholder="ph_builder_materials" placeholder="Contoh: PGS Lingkaran, Turunan Fungsi, Matriks"></textarea>
+                </div>
+
+                <div>
+                  <label class="field-label" for="builder-weekly-hours" data-i18n="label_builder_weekly_hours">Target waktu belajar per minggu (jam)</label>
+                  <div class="input-row">
+                    <input type="number" id="builder-weekly-hours" class="text-input" min="0.5" max="70" step="0.5" value="7" required>
+                  </div>
+                  <div class="chips-wrap" id="builder-hours-presets" style="margin-top: 8px;">
+                    <button type="button" class="chip-btn" data-weekly-hours="3">3j</button>
+                    <button type="button" class="chip-btn" data-weekly-hours="5">5j</button>
+                    <button type="button" class="chip-btn" data-weekly-hours="7" aria-pressed="true">7j</button>
+                    <button type="button" class="chip-btn" data-weekly-hours="10">10j</button>
+                    <button type="button" class="chip-btn" data-weekly-hours="14">14j</button>
+                  </div>
+                </div>
+
+                <div class="daily-calc-preview" id="builder-daily-preview">Target harian otomatis: 1 jam / hari</div>
+
+                <div class="row-wrap">
+                  <button type="submit" class="btn btn-primary" id="btn-save-subject-plan" style="flex: 1;" data-i18n="btn_save_subject_plan">Simpan &amp; Pilih Mapel</button>
+                </div>
+              </form>
+
+              <div class="feedback-box" id="subject-plan-feedback" role="status" aria-live="polite" style="margin-top: 10px;"></div>
             </section>
 
             <!-- Target kecil (Checklist) per sesi -->
@@ -2430,14 +2616,24 @@
 
       <!-- TAB 3: LOG -->
       <section id="panel-log" class="tab-panel reading-narrow" role="tabpanel" aria-labelledby="tab-btn-log" hidden>
+        <section class="card stack-sm" id="log-subject-progress-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <h2 class="section-heading" style="margin: 0;" data-i18n="heading_log_targets">Target Harian per Mapel (Hari Ini)</h2>
+            <span class="muted-text" id="log-targets-summary"></span>
+          </div>
+          <div class="log-subject-progress-list" id="log-subject-progress-list"></div>
+          <p class="muted-text" id="log-subject-progress-empty" data-i18n="log_targets_empty" hidden>Belum ada target mapel. Tambahkan mapel &amp; target jam mingguan di tab Timer atau Atur.</p>
+        </section>
+
         <section class="card">
           <div class="stack-sm">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <h2 class="section-heading" style="margin: 0;" data-i18n="heading_log">Catatan Sesi Belajar</h2>
+              <h2 class="section-heading" style="margin: 0;" data-i18n="heading_log">Catatan Sesi per Mapel</h2>
               <span class="muted-text" id="log-count-label">0 sesi</span>
             </div>
-            <label class="sr-only" for="log-filter-input" data-i18n="label_log_filter">Cari mapel di catatan</label>
-            <input type="search" id="log-filter-input" class="text-input" data-i18n-placeholder="ph_log_filter" placeholder="Filter berdasarkan nama mapel...">
+            <div class="chips-wrap" id="log-subject-filter-chips" style="margin-top: 0;"></div>
+            <label class="sr-only" for="log-filter-input" data-i18n="label_log_filter">Cari mapel atau materi di catatan</label>
+            <input type="search" id="log-filter-input" class="text-input" data-i18n-placeholder="ph_log_filter" placeholder="Filter mapel atau materi...">
           </div>
         </section>
 
@@ -2609,14 +2805,19 @@
               <form id="subject-target-form" class="stack-sm">
                 <div class="settings-grid">
                   <div>
-                    <label class="field-label" for="target-subject-name" data-i18n="label_subject_name">Nama mapel</label>
-                    <input type="text" id="target-subject-name" class="text-input" maxlength="40" data-i18n-placeholder="ph_target_subject" placeholder="Contoh: Matematika" required>
+                    <label class="field-label" for="target-subject-name" data-i18n="label_builder_subject">Subject / Nama Mapel</label>
+                    <input type="text" id="target-subject-name" class="text-input" maxlength="40" data-i18n-placeholder="ph_builder_subject" placeholder="Misal: Persiapan Ujian Semester" required>
                   </div>
                   <div>
-                    <label class="field-label" for="target-weekly-min" data-i18n="label_weekly_target_min">Target / minggu (menit)</label>
-                    <input type="number" id="target-weekly-min" class="text-input" min="10" max="4200" value="180" required>
+                    <label class="field-label" for="target-weekly-hours" data-i18n="label_builder_weekly_hours">Target waktu belajar per minggu (jam)</label>
+                    <input type="number" id="target-weekly-hours" class="text-input" min="0.5" max="70" step="0.5" value="7" required>
                   </div>
                 </div>
+                <div>
+                  <label class="field-label" for="target-subject-materials" data-i18n="label_builder_materials">Materi di dalamnya (pisah koma atau baris baru)</label>
+                  <textarea id="target-subject-materials" class="textarea-input" style="min-height: 68px;" data-i18n-placeholder="ph_builder_materials" placeholder="Contoh: PGS Lingkaran, Turunan Fungsi, Matriks"></textarea>
+                </div>
+                <div class="daily-calc-preview" id="target-daily-preview">Target harian otomatis: 1 jam / hari</div>
                 <button type="submit" class="btn btn-secondary" data-i18n="btn_save_target">Simpan Target Mapel</button>
               </form>
               <div id="subject-targets-list" class="stack-sm"></div>
@@ -2813,7 +3014,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           <section class="card stack-sm" id="guide-sec-start">
             <h3 class="section-heading" style="margin: 0;" data-i18n="gsec_start_title">1. Alur Belajar Harian (Mulai Cepat)</h3>
             <ol class="guide-list">
-              <li data-i18n-rich="g_start_1">{b}Pilih atau ketik mapel{/b} di tab {b}Timer{/b} (maksimal 40 karakter). Mapel yang pernah dipakai atau diimpor akan muncul sebagai tombol pilihan cepat.</li>
+              <li data-i18n-rich="g_start_1">{b}Tambah atau pilih mapel{/b} di tab {b}Timer{/b}: isi nama mapel, daftar materi di dalamnya, dan target jam belajar per minggu. Aplikasi otomatis menghitung target harianmu agar setiap sesi Pomodoro tercatat spesifik ke mapel tersebut.</li>
               <li data-i18n-rich="g_start_2">{b}Tulis 1 sampai 3 target kecil{/b} di bagian Target Kecil Sesi Ini agar belajarmu terarah.</li>
               <li data-i18n-rich="g_start_3">{b}Tekan Mulai{/b}. Kamu bisa berpindah tab atau menutup layar HP; hitungan waktu tetap akurat karena memakai timestamp akhir.</li>
               <li data-i18n-rich="g_start_4">{b}Selesai otomatis atau manual:{/b} jika ingin berhenti lebih awal dan tetap mencatat waktunya, tekan {b}Selesai & simpan{/b}.</li>
@@ -3022,6 +3223,35 @@ match /data/syncCodes/{codeHash}/{document=**} {
         return merged;
       }
 
+      function sanitizeMaterialsList(raw) {
+        const items = Array.isArray(raw) ? raw : String(raw || "").split(/[\n,;]+/);
+        const seen = new Set();
+        const result = [];
+        for (const item of items) {
+          if (typeof item !== "string") continue;
+          let s = item.trim()
+            .replace(/^\d+\s*[.):\-]\s*/, "")
+            .replace(/^[-•*·]+\s*/, "")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, 60)
+            .trim();
+          if (!s) continue;
+          const key = s.toLocaleLowerCase("id-ID");
+          if (seen.has(key)) continue;
+          seen.add(key);
+          result.push(s);
+          if (result.length >= 30) break;
+        }
+        return result;
+      }
+
+      function computeDailyTargetMinFromWeekly(weeklyMin) {
+        const w = Number(weeklyMin);
+        if (!Number.isFinite(w) || w <= 0) return 0;
+        return Math.max(1, Math.round(w / 7));
+      }
+
       function sanitizeSession(item) {
         if (!item || typeof item !== "object" || typeof item.id !== "string" || !item.id) {
           return null;
@@ -3030,6 +3260,9 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const endedAt = Number(item.endedAt) || Date.now();
         const startedAt = Number(item.startedAt) || Math.max(0, endedAt - durationSec * 1000);
         const subject = normalizeSubject(item.subject) || "Umum";
+        const material = typeof item.material === "string"
+          ? item.material.replace(/\s+/g, " ").trim().slice(0, 60)
+          : "";
         const tasksDone = typeof item.tasksDone === "string" ? item.tasksDone.slice(0, 120) : "";
         const rawRating = Number(item.focusRating);
         const focusRating = Number.isInteger(rawRating) && rawRating >= 1 && rawRating <= 5 ? rawRating : null;
@@ -3037,6 +3270,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
         return {
           id: item.id,
           subject,
+          material,
           durationSec,
           startedAt,
           endedAt,
@@ -3150,6 +3384,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
             merged[key] = {
               name: normalizeSubject(chosen.name || key),
               weeklyMin: Math.min(4200, Math.max(10, Math.round(Number(chosen.weeklyMin) || 10))),
+              materials: sanitizeMaterialsList(chosen.materials),
               updatedAt: Number(chosen.updatedAt) || 0
             };
           }
@@ -3337,6 +3572,57 @@ match /data/syncCodes/{codeHash}/{document=**} {
         return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
       }
 
+      function computeSubjectTodayAndWeekSec(sessions, subjectName, nowMs) {
+        const cleanKey = normalizeSubject(subjectName || "").toLocaleLowerCase("id-ID");
+        if (!cleanKey) return { todaySec: 0, weekSec: 0, todayMaterials: [] };
+        const now = Number(nowMs) || Date.now();
+        const todayKey = toLocalDateKey(now);
+        const weekKeys = new Set();
+        const base = new Date(now);
+        base.setHours(0, 0, 0, 0);
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(base);
+          d.setDate(base.getDate() - i);
+          weekKeys.add(toLocalDateKey(d.getTime()));
+        }
+        let todaySec = 0;
+        let weekSec = 0;
+        const matSet = new Set();
+        for (const ses of Array.isArray(sessions) ? sessions : []) {
+          if (!ses) continue;
+          const sk = normalizeSubject(ses.subject || "").toLocaleLowerCase("id-ID");
+          if (sk !== cleanKey) continue;
+          const dur = Math.max(0, Number(ses.durationSec) || 0);
+          const dk = toLocalDateKey(ses.endedAt);
+          if (dk === todayKey) {
+            todaySec += dur;
+            if (ses.material && typeof ses.material === "string") {
+              matSet.add(ses.material.trim());
+            }
+          }
+          if (weekKeys.has(dk)) {
+            weekSec += dur;
+          }
+        }
+        return { todaySec, weekSec, todayMaterials: Array.from(matSet) };
+      }
+
+      function getSubjectPlan(state, subjectName) {
+        const clean = normalizeSubject(subjectName || "");
+        if (!clean) return null;
+        const key = clean.toLocaleLowerCase("id-ID");
+        const targets = state && state.subjectTargets && typeof state.subjectTargets === "object" ? state.subjectTargets : {};
+        const entry = targets[key];
+        const weeklyMin = entry && entry.weeklyMin > 0 ? entry.weeklyMin : 0;
+        return {
+          key,
+          name: (entry && entry.name) || clean,
+          weeklyMin,
+          dailyMin: computeDailyTargetMinFromWeekly(weeklyMin),
+          materials: sanitizeMaterialsList(entry && entry.materials)
+        };
+      }
+
       function formatDateId(ts) {
         const loc = typeof getLocaleTag === "function" ? getLocaleTag() : "id-ID";
         return new Date(ts).toLocaleDateString(loc, {
@@ -3428,13 +3714,36 @@ match /data/syncCodes/{codeHash}/{document=**} {
           aria_timer_card: "Pengatur waktu belajar",
           btn_extend_5: "+5 mnt",
           btn_reset: "Reset",
-          aria_subject_section: "Mata pelajaran atau topik sesi",
-          label_subject_session: "Mapel atau topik sesi ini",
-          ph_subject_input: "Contoh: Matematika, Biologi...",
-          aria_clear_subject: "Kosongkan mapel",
-          title_clear: "Kosongkan",
-          label_quick_subjects: "Pilihan cepat mapel",
-          empty_quick_subjects: "Belum ada mapel tersimpan. Ketik di atas atau impor daftar mapel di tab Atur.",
+          aria_subject_section: "Mata pelajaran, materi, dan target sesi",
+          heading_subject_plan: "Mapel & Target Sesi",
+          btn_add_subject_plan: "+ Tambah Mapel",
+          label_pick_subject: "Pilih mapel untuk sesi ini",
+          empty_quick_subjects: "Belum ada mapel tersimpan. Buat mapel di bawah dengan materi dan target jam mingguanmu.",
+          label_pick_material: "Materi yang dipelajari sesi ini",
+          label_custom_material: "Materi sesi ini",
+          ph_session_material: "Atau tulis materi lain (misal: PGS Lingkaran)...",
+          builder_title_add: "Tambah Mapel Baru",
+          builder_title_edit: "Edit Mapel & Target",
+          label_builder_subject: "Subject / Nama Mapel",
+          ph_builder_subject: "Misal: Persiapan Ujian Semester",
+          label_builder_materials: "Materi di dalamnya (pisah koma atau baris baru)",
+          ph_builder_materials: "Contoh: PGS Lingkaran, Turunan Fungsi, Matriks",
+          label_builder_weekly_hours: "Target waktu belajar per minggu (jam)",
+          btn_save_subject_plan: "Simpan & Pilih Mapel",
+          daily_calc_preview: "Target harian otomatis: {daily}/hari ({min} mnt/hari, ~{pomo} sesi Pomodoro)",
+          daily_calc_invalid: "Masukkan target mingguan antara 0.5 sampai 70 jam.",
+          subject_plan_saved: "Mapel {name} disimpan ({hours} jam/minggu = {daily}/hari).",
+          subject_required_warn: "Pilih atau buat mapel dulu sebelum mulai sesi agar progres tercatat ke target mapelmu!",
+          aria_edit_subject: "Edit mapel {name}",
+          title_edit_subject: "Edit mapel",
+          target_status_met: "Target harian terpenuhi!",
+          target_status_rem: "Kurang {rem}",
+          target_today_ratio: "Hari ini: {done} / {target}",
+          target_week_ratio: "Minggu ini: {done} / {target} jam",
+          target_not_set_short: "Belum ada target mingguan",
+          material_added_to_subject: "Materi \"{mat}\" ditambahkan ke {name}.",
+          hype_subject_met: "Target harian {name} TERPENUHI! ({done} / {target})",
+          hype_subject_rem: "{name}: {done} / {target} hari ini (kurang {rem} lagi untuk target harian!)",
           aria_checklist_section: "Target kecil sesi belajar",
           heading_checklist: "Target Kecil Sesi Ini",
           label_add_task: "Tambah target kecil",
@@ -3526,9 +3835,14 @@ match /data/syncCodes/{codeHash}/{document=**} {
           label_q_exp: "Pembahasan (opsional)",
           ph_mq_exp: "Penjelasan singkat jawaban...",
           btn_save_q: "Simpan Soal",
-          heading_log: "Catatan Sesi Belajar",
-          label_log_filter: "Cari mapel di catatan",
-          ph_log_filter: "Filter berdasarkan nama mapel...",
+          heading_log_targets: "Target Harian per Mapel (Hari Ini)",
+          log_targets_summary: "{met}/{total} mapel terpenuhi",
+          log_targets_empty: "Belum ada target mapel. Tambahkan mapel & target jam mingguan di tab Timer atau Atur.",
+          log_focus_this_subject: "Mulai Pomodoro",
+          log_material_prefix: "Materi: {mat}",
+          heading_log: "Catatan Sesi per Mapel",
+          label_log_filter: "Cari mapel atau materi di catatan",
+          ph_log_filter: "Filter mapel atau materi...",
           btn_goto_timer: "Buka Timer",
           heading_today_progress: "Progres Hari Ini",
           aria_daily_progress: "Progres target belajar harian",
@@ -3559,9 +3873,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_save_settings: "Simpan pengaturan",
           btn_test_alert: "Tes bunyi & notif",
           heading_weekly_targets: "Target Mingguan per Mapel",
-          label_subject_name: "Nama mapel",
-          ph_target_subject: "Contoh: Matematika",
-          label_weekly_target_min: "Target / minggu (menit)",
           btn_save_target: "Simpan Target Mapel",
           heading_import_subjects: "Impor Mapel",
           desc_import_subjects: "Tempel daftar mapel sekaligus (satu per baris, atau dipisah koma/titik koma). Nomor urut serta awalan \"-\" atau \"•\" akan dibersihkan otomatis.",
@@ -3606,6 +3917,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           nav_atur: "Atur",
           guide_title: "Panduan Lengkap Timer Belajar",
           btn_close: "Tutup",
+          btn_cancel: "Batal",
           aria_guide_nav: "Bagian panduan",
           gnav_start: "Mulai Cepat",
           gnav_timer: "Timer & Suara",
@@ -3614,7 +3926,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           gnav_analisis: "Log & Analisis",
           gnav_sync: "Sinkron & PWA",
           gsec_start_title: "1. Alur Belajar Harian (Mulai Cepat)",
-          g_start_1: "{b}Pilih atau ketik mapel{/b} di tab {b}Timer{/b} (maksimal 40 karakter). Mapel yang pernah dipakai atau diimpor akan muncul sebagai tombol pilihan cepat.",
+          g_start_1: "{b}Tambah atau pilih mapel{/b} di tab {b}Timer{/b}: isi nama mapel, daftar materi di dalamnya, dan target jam belajar per minggu. Aplikasi otomatis menghitung target harianmu agar setiap sesi Pomodoro tercatat spesifik ke mapel tersebut.",
           g_start_2: "{b}Tulis 1 sampai 3 target kecil{/b} di bagian Target Kecil Sesi Ini agar belajarmu terarah.",
           g_start_3: "{b}Tekan Mulai{/b}. Kamu bisa berpindah tab atau menutup layar HP; hitungan waktu tetap akurat karena memakai timestamp akhir.",
           g_start_4: "{b}Selesai otomatis atau manual:{/b} jika ingin berhenti lebih awal dan tetap mencatat waktunya, tekan {b}Selesai & simpan{/b}.",
@@ -3651,7 +3963,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
           unit_min_full: "menit",
           unit_hour: "jam",
           unit_day: "hari",
-          unit_chars: "karakter",
           sync_status_tersinkron: "tersinkron",
           sync_status_menyimpan: "menyimpan",
           sync_status_offline: "offline",
@@ -3747,13 +4058,14 @@ match /data/syncCodes/{codeHash}/{document=**} {
           subject_7d_target: "{total} (7hr: {week}/{target} {unit})",
           quiz_history_det: "{date} | {correct}/{total} {word}",
           word_correct: "benar",
-          subject_target_row: "{name}: {min} menit/minggu",
+          subject_target_row: "{name}: {hours} jam/minggu ({daily}/hari){mats}",
+          subject_target_mats_suffix: " | {count} materi",
           aria_delete_target: "Hapus target {name}",
           settings_saved: "Pengaturan tersimpan.",
           test_notif_title: "Tes Timer Belajar",
           test_notif_body: "Bunyi, getar, dan notifikasi berfungsi.",
           test_alert_ran: "Tes bunyi dan notifikasi dijalankan.",
-          target_saved: "Target mingguan untuk {name} disimpan ({min} {unit}).",
+          target_saved: "{name} disimpan ({hours} jam/mgg = {daily}/hari).",
           test_need_key_warn: "Masukkan Gemini API Key atau URL Proxy terlebih dahulu sebelum mengetes.",
           test_testing: "Sedang menguji koneksi ke Gemini...",
           test_proxy_ok: "Koneksi ke Backend Proxy berhasil.",
@@ -3852,13 +4164,36 @@ match /data/syncCodes/{codeHash}/{document=**} {
           aria_timer_card: "Study timer",
           btn_extend_5: "+5 min",
           btn_reset: "Reset",
-          aria_subject_section: "Subject or session topic",
-          label_subject_session: "Subject or topic for this session",
-          ph_subject_input: "Example: Mathematics, Biology...",
-          aria_clear_subject: "Clear subject",
-          title_clear: "Clear",
-          label_quick_subjects: "Quick subject picks",
-          empty_quick_subjects: "No saved subjects yet. Type above or import a list in the Settings tab.",
+          aria_subject_section: "Subject, materials, and session target",
+          heading_subject_plan: "Subject & Session Target",
+          btn_add_subject_plan: "+ Add Subject",
+          label_pick_subject: "Pick a subject for this session",
+          empty_quick_subjects: "No saved subjects yet. Add one below with its materials and weekly hours target.",
+          label_pick_material: "Material for this session",
+          label_custom_material: "Session material",
+          ph_session_material: "Or enter another topic (e.g. Circle Tangent)...",
+          builder_title_add: "Add New Subject",
+          builder_title_edit: "Edit Subject & Target",
+          label_builder_subject: "Subject / Course Name",
+          ph_builder_subject: "e.g. Semester Exam Prep",
+          label_builder_materials: "Topics inside (comma or newline separated)",
+          ph_builder_materials: "e.g. Circle Tangents, Derivatives, Matrices",
+          label_builder_weekly_hours: "Weekly study time target (hours)",
+          btn_save_subject_plan: "Save & Select Subject",
+          daily_calc_preview: "Auto daily target: {daily}/day ({min} min/day, ~{pomo} Pomodoro sessions)",
+          daily_calc_invalid: "Enter a weekly target between 0.5 and 70 hours.",
+          subject_plan_saved: "Subject {name} saved ({hours} hr/wk = {daily}/day).",
+          subject_required_warn: "Select or create a subject before starting so your session counts toward its target!",
+          aria_edit_subject: "Edit subject {name}",
+          title_edit_subject: "Edit subject",
+          target_status_met: "Daily target met!",
+          target_status_rem: "{rem} left",
+          target_today_ratio: "Today: {done} / {target}",
+          target_week_ratio: "This week: {done} / {target} hr",
+          target_not_set_short: "No weekly target set yet",
+          material_added_to_subject: "Topic \"{mat}\" added to {name}.",
+          hype_subject_met: "{name} daily target MET! ({done} / {target})",
+          hype_subject_rem: "{name}: {done} / {target} today ({rem} left to hit daily target!)",
           aria_checklist_section: "Small session goals",
           heading_checklist: "Session Mini Goals",
           label_add_task: "Add mini goal",
@@ -3950,9 +4285,14 @@ match /data/syncCodes/{codeHash}/{document=**} {
           label_q_exp: "Explanation (optional)",
           ph_mq_exp: "Short explanation for the answer...",
           btn_save_q: "Save Question",
-          heading_log: "Study Session Log",
-          label_log_filter: "Search subject in log",
-          ph_log_filter: "Filter by subject name...",
+          heading_log_targets: "Daily Target per Subject (Today)",
+          log_targets_summary: "{met}/{total} subjects met",
+          log_targets_empty: "No subject targets yet. Add a subject with weekly hours in Timer or Settings.",
+          log_focus_this_subject: "Start Pomodoro",
+          log_material_prefix: "Topic: {mat}",
+          heading_log: "Session Log per Subject",
+          label_log_filter: "Search subject or topic in log",
+          ph_log_filter: "Filter by subject or topic...",
           btn_goto_timer: "Open Timer",
           heading_today_progress: "Today's Progress",
           aria_daily_progress: "Daily study target progress",
@@ -3983,9 +4323,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_save_settings: "Save settings",
           btn_test_alert: "Test sound & alert",
           heading_weekly_targets: "Weekly Target per Subject",
-          label_subject_name: "Subject name",
-          ph_target_subject: "Example: Mathematics",
-          label_weekly_target_min: "Target / week (minutes)",
           btn_save_target: "Save Subject Target",
           heading_import_subjects: "Import Subjects",
           desc_import_subjects: "Paste a list of subjects at once (one per line, or separated by commas/semicolons). Numbers and prefixes like \"-\" or \"•\" are removed automatically.",
@@ -4030,6 +4367,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           nav_atur: "Settings",
           guide_title: "Complete Study Timer Guide",
           btn_close: "Close",
+          btn_cancel: "Cancel",
           aria_guide_nav: "Guide sections",
           gnav_start: "Quick Start",
           gnav_timer: "Timer & Sound",
@@ -4038,7 +4376,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           gnav_analisis: "Log & Analytics",
           gnav_sync: "Sync & PWA",
           gsec_start_title: "1. Daily Study Flow (Quick Start)",
-          g_start_1: "{b}Select or type a subject{/b} in the {b}Timer{/b} tab (max 40 characters). Previously used or imported subjects appear as quick-pick chips.",
+          g_start_1: "{b}Add or pick a subject{/b} in the {b}Timer{/b} tab: enter the subject name, its topic materials, and weekly study hours. The app calculates your daily target automatically and logs each Pomodoro session to that specific subject.",
           g_start_2: "{b}Write 1 to 3 mini goals{/b} under Session Mini Goals to keep your study focused.",
           g_start_3: "{b}Press Start{/b}. You can switch tabs or lock your phone screen; timing stays accurate using end timestamps.",
           g_start_4: "{b}Automatic or manual finish:{/b} to stop early and still log your time, press {b}Finish & save{/b}.",
@@ -4075,7 +4413,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
           unit_min_full: "min",
           unit_hour: "hr",
           unit_day: "days",
-          unit_chars: "chars",
           sync_status_tersinkron: "synced",
           sync_status_menyimpan: "syncing",
           sync_status_offline: "offline",
@@ -4171,13 +4508,14 @@ match /data/syncCodes/{codeHash}/{document=**} {
           subject_7d_target: "{total} (7d: {week}/{target} {unit})",
           quiz_history_det: "{date} | {correct}/{total} {word}",
           word_correct: "correct",
-          subject_target_row: "{name}: {min} min/week",
+          subject_target_row: "{name}: {hours} hr/wk ({daily}/day){mats}",
+          subject_target_mats_suffix: " | {count} topics",
           aria_delete_target: "Delete target {name}",
           settings_saved: "Settings saved.",
           test_notif_title: "Study Timer Test",
           test_notif_body: "Sound, vibration, and notifications work.",
           test_alert_ran: "Sound and notification test triggered.",
-          target_saved: "Weekly target for {name} saved ({min} {unit}).",
+          target_saved: "{name} saved ({hours} hr/wk = {daily}/day).",
           test_need_key_warn: "Enter a Gemini API Key or Proxy URL before testing.",
           test_testing: "Testing connection to Gemini...",
           test_proxy_ok: "Connected to Backend Proxy successfully.",
@@ -4276,13 +4614,36 @@ match /data/syncCodes/{codeHash}/{document=**} {
           aria_timer_card: "Pemasa belajar",
           btn_extend_5: "+5 min",
           btn_reset: "Set semula",
-          aria_subject_section: "Subjek atau topik sesi",
-          label_subject_session: "Subjek atau topik sesi ini",
-          ph_subject_input: "Contoh: Matematik, Biologi...",
-          aria_clear_subject: "Kosongkan subjek",
-          title_clear: "Kosongkan",
-          label_quick_subjects: "Pilihan pantas subjek",
-          empty_quick_subjects: "Belum ada subjek disimpan. Taip di atas atau import senarai subjek di tab Tetapan.",
+          aria_subject_section: "Subjek, bahan dan sasaran sesi",
+          heading_subject_plan: "Subjek & Sasaran Sesi",
+          btn_add_subject_plan: "+ Tambah Subjek",
+          label_pick_subject: "Pilih subjek untuk sesi ini",
+          empty_quick_subjects: "Belum ada subjek disimpan. Tambah di bawah berserta bahan dan sasaran jam mingguan.",
+          label_pick_material: "Bahan yang dipelajari sesi ini",
+          label_custom_material: "Bahan sesi ini",
+          ph_session_material: "Atau tulis topik lain (cth: Tangen Bulatan)...",
+          builder_title_add: "Tambah Subjek Baharu",
+          builder_title_edit: "Sunting Subjek & Sasaran",
+          label_builder_subject: "Subjek / Nama Kursus",
+          ph_builder_subject: "Cth: Persiapan Peperiksaan Semester",
+          label_builder_materials: "Topik di dalamnya (pisah koma atau baris baharu)",
+          ph_builder_materials: "Cth: Tangen Bulatan, Pembezaan, Matriks",
+          label_builder_weekly_hours: "Sasaran masa belajar seminggu (jam)",
+          btn_save_subject_plan: "Simpan & Pilih Subjek",
+          daily_calc_preview: "Sasaran harian automatik: {daily}/hari ({min} min/hari, ~{pomo} sesi Pomodoro)",
+          daily_calc_invalid: "Masukkan sasaran mingguan antara 0.5 hingga 70 jam.",
+          subject_plan_saved: "Subjek {name} disimpan ({hours} jam/mgg = {daily}/hari).",
+          subject_required_warn: "Pilih atau cipta subjek dahulu sebelum bermula supaya sesi direkodkan ke sasaran subjek anda!",
+          aria_edit_subject: "Sunting subjek {name}",
+          title_edit_subject: "Sunting subjek",
+          target_status_met: "Sasaran harian tercapai!",
+          target_status_rem: "Kurang {rem}",
+          target_today_ratio: "Hari ini: {done} / {target}",
+          target_week_ratio: "Minggu ini: {done} / {target} jam",
+          target_not_set_short: "Belum ada sasaran mingguan",
+          material_added_to_subject: "Topik \"{mat}\" ditambah ke {name}.",
+          hype_subject_met: "Sasaran harian {name} TERCAPAI! ({done} / {target})",
+          hype_subject_rem: "{name}: {done} / {target} hari ini (kurang {rem} lagi untuk sasaran harian!)",
           aria_checklist_section: "Sasaran kecil sesi belajar",
           heading_checklist: "Sasaran Kecil Sesi Ini",
           label_add_task: "Tambah sasaran kecil",
@@ -4374,9 +4735,14 @@ match /data/syncCodes/{codeHash}/{document=**} {
           label_q_exp: "Huraian (pilihan)",
           ph_mq_exp: "Penjelasan ringkas jawapan...",
           btn_save_q: "Simpan Soalan",
-          heading_log: "Catatan Sesi Belajar",
-          label_log_filter: "Cari subjek dalam catatan",
-          ph_log_filter: "Tapis mengikut nama subjek...",
+          heading_log_targets: "Sasaran Harian per Subjek (Hari Ini)",
+          log_targets_summary: "{met}/{total} subjek tercapai",
+          log_targets_empty: "Belum ada sasaran subjek. Tambah subjek & sasaran jam mingguan di tab Pemasa atau Tetapan.",
+          log_focus_this_subject: "Mula Pomodoro",
+          log_material_prefix: "Bahan: {mat}",
+          heading_log: "Catatan Sesi per Subjek",
+          label_log_filter: "Cari subjek atau bahan dalam catatan",
+          ph_log_filter: "Tapis subjek atau bahan...",
           btn_goto_timer: "Buka Pemasa",
           heading_today_progress: "Kemajuan Hari Ini",
           aria_daily_progress: "Kemajuan sasaran belajar harian",
@@ -4407,9 +4773,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_save_settings: "Simpan tetapan",
           btn_test_alert: "Uji bunyi & notifikasi",
           heading_weekly_targets: "Sasaran Mingguan per Subjek",
-          label_subject_name: "Nama subjek",
-          ph_target_subject: "Contoh: Matematik",
-          label_weekly_target_min: "Sasaran / minggu (minit)",
           btn_save_target: "Simpan Sasaran Subjek",
           heading_import_subjects: "Import Subjek",
           desc_import_subjects: "Tampal senarai subjek sekaligus (satu setiap baris, atau dipisah koma/titik koma). Nombor turutan dan tanda \"-\" atau \"•\" dibersihkan secara automatik.",
@@ -4454,6 +4817,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           nav_atur: "Tetapan",
           guide_title: "Panduan Lengkap Pemasa Belajar",
           btn_close: "Tutup",
+          btn_cancel: "Batal",
           aria_guide_nav: "Bahagian panduan",
           gnav_start: "Mula Pantas",
           gnav_timer: "Pemasa & Bunyi",
@@ -4462,7 +4826,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           gnav_analisis: "Log & Analisis",
           gnav_sync: "Segerak & PWA",
           gsec_start_title: "1. Aliran Belajar Harian (Mula Pantas)",
-          g_start_1: "{b}Pilih atau taip subjek{/b} di tab {b}Pemasa{/b} (maksimum 40 aksara). Subjek yang pernah digunakan atau diimport akan muncul sebagai butang pilihan pantas.",
+          g_start_1: "{b}Tambah atau pilih subjek{/b} di tab {b}Pemasa{/b}: isi nama subjek, senarai topik di dalamnya, dan sasaran jam belajar seminggu. Aplikasi mengira sasaran harian anda secara automatik dan merekodkan setiap sesi Pomodoro khusus kepada subjek itu.",
           g_start_2: "{b}Tulis 1 hingga 3 sasaran kecil{/b} di bahagian Sasaran Kecil Sesi Ini supaya pembelajaran lebih terarah.",
           g_start_3: "{b}Tekan Mula{/b}. Anda boleh menukar tab atau menutup skrin telefon; kiraan masa kekal tepat menggunakan cap masa akhir.",
           g_start_4: "{b}Tamat automatik atau manual:{/b} jika ingin berhenti lebih awal dan tetap merekodkan masanya, tekan {b}Selesai & simpan{/b}.",
@@ -4499,7 +4863,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
           unit_min_full: "minit",
           unit_hour: "jam",
           unit_day: "hari",
-          unit_chars: "aksara",
           sync_status_tersinkron: "disegerak",
           sync_status_menyimpan: "menyimpan",
           sync_status_offline: "luar talian",
@@ -4595,13 +4958,14 @@ match /data/syncCodes/{codeHash}/{document=**} {
           subject_7d_target: "{total} (7h: {week}/{target} {unit})",
           quiz_history_det: "{date} | {correct}/{total} {word}",
           word_correct: "betul",
-          subject_target_row: "{name}: {min} minit/minggu",
+          subject_target_row: "{name}: {hours} jam/mgg ({daily}/hari){mats}",
+          subject_target_mats_suffix: " | {count} topik",
           aria_delete_target: "Padam sasaran {name}",
           settings_saved: "Tetapan disimpan.",
           test_notif_title: "Ujian Pemasa Belajar",
           test_notif_body: "Bunyi, getaran, dan pemberitahuan berfungsi.",
           test_alert_ran: "Ujian bunyi dan pemberitahuan dijalankan.",
-          target_saved: "Sasaran mingguan untuk {name} disimpan ({min} {unit}).",
+          target_saved: "{name} disimpan ({hours} jam/mgg = {daily}/hari).",
           test_need_key_warn: "Masukkan Gemini API Key atau URL Proksi dahulu sebelum menguji.",
           test_testing: "Sedang menguji sambungan ke Gemini...",
           test_proxy_ok: "Sambungan ke Proksi Backend berjaya.",
@@ -4700,13 +5064,36 @@ match /data/syncCodes/{codeHash}/{document=**} {
           aria_timer_card: "学習タイマー",
           btn_extend_5: "+5分",
           btn_reset: "リセット",
-          aria_subject_section: "科目または学習トピック",
-          label_subject_session: "今回の科目またはトピック",
-          ph_subject_input: "例: 数学、生物...",
-          aria_clear_subject: "科目をクリア",
-          title_clear: "クリア",
-          label_quick_subjects: "科目クイック選択",
-          empty_quick_subjects: "保存された科目はまだありません。上で入力するか「設定」タブで一括インポートしてください。",
+          aria_subject_section: "科目・学習範囲・セッション目標",
+          heading_subject_plan: "科目・目標設定",
+          btn_add_subject_plan: "+ 科目を追加",
+          label_pick_subject: "今回の科目を選択",
+          empty_quick_subjects: "保存された科目がありません。下から教材トピックと週間目標時間を設定してください。",
+          label_pick_material: "今回の学習単元・教材",
+          label_custom_material: "今回の学習単元",
+          ph_session_material: "または別の単元を入力 (例: 円の接線)...",
+          builder_title_add: "新しい科目を追加",
+          builder_title_edit: "科目と目標を編集",
+          label_builder_subject: "科目名 / 学習テーマ",
+          ph_builder_subject: "例: 期末試験対策",
+          label_builder_materials: "含まれる単元 (カンマまたは改行区切り)",
+          ph_builder_materials: "例: 円の接線, 微分積分, 行列",
+          label_builder_weekly_hours: "週間目標時間 (時間)",
+          btn_save_subject_plan: "保存して選択",
+          daily_calc_preview: "1日の自動目標: {daily}/日 ({min}分/日, ポモドーロ約{pomo}回)",
+          daily_calc_invalid: "週間目標は0.5〜70時間の範囲で入力してください。",
+          subject_plan_saved: "科目「{name}」を保存 ({hours}時間/週 = {daily}/日)。",
+          subject_required_warn: "開始前に科目を選択または作成してください。選択した科目の目標へ記録されます。",
+          aria_edit_subject: "科目 {name} を編集",
+          title_edit_subject: "科目を編集",
+          target_status_met: "今日の目標達成!",
+          target_status_rem: "残り {rem}",
+          target_today_ratio: "今日: {done} / {target}",
+          target_week_ratio: "今週: {done} / {target} 時間",
+          target_not_set_short: "週間目標が未設定です",
+          material_added_to_subject: "単元「{mat}」を「{name}」に追加しました。",
+          hype_subject_met: "「{name}」の1日目標を達成! ({done} / {target})",
+          hype_subject_rem: "{name}: 今日 {done} / {target} (1日目標まであと {rem}!)",
           aria_checklist_section: "セッションの小目標",
           heading_checklist: "今回のミニ目標",
           label_add_task: "ミニ目標を追加",
@@ -4798,9 +5185,14 @@ match /data/syncCodes/{codeHash}/{document=**} {
           label_q_exp: "解説 (任意)",
           ph_mq_exp: "正解の簡潔な理由...",
           btn_save_q: "問題を保存",
-          heading_log: "学習セッション記録",
-          label_log_filter: "記録内の科目を検索",
-          ph_log_filter: "科目名で絞り込み...",
+          heading_log_targets: "科目別の1日目標 (今日)",
+          log_targets_summary: "{met}/{total} 科目達成",
+          log_targets_empty: "科目目標がありません。タイマーまたは設定タブで科目と週間目標時間を追加してください。",
+          log_focus_this_subject: "ポモドーロ開始",
+          log_material_prefix: "単元: {mat}",
+          heading_log: "科目別セッション記録",
+          label_log_filter: "記録内の科目・単元を検索",
+          ph_log_filter: "科目や単元で絞り込み...",
           btn_goto_timer: "タイマーを開く",
           heading_today_progress: "今日の進捗",
           aria_daily_progress: "1日の学習目標進捗",
@@ -4831,9 +5223,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_save_settings: "設定を保存",
           btn_test_alert: "音と通知をテスト",
           heading_weekly_targets: "科目別の週間目標",
-          label_subject_name: "科目名",
-          ph_target_subject: "例: 数学",
-          label_weekly_target_min: "週間目標 (分)",
           btn_save_target: "目標を保存",
           heading_import_subjects: "科目の一括インポート",
           desc_import_subjects: "科目リストをまとめて貼り付けてください (改行・カンマ・セミコロン区切り)。先頭の番号や「-」「•」は自動で除去されます。",
@@ -4878,6 +5267,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           nav_atur: "設定",
           guide_title: "学習タイマー 完全ガイド",
           btn_close: "閉じる",
+          btn_cancel: "キャンセル",
           aria_guide_nav: "ガイド目次",
           gnav_start: "クイックスタート",
           gnav_timer: "タイマー & 音",
@@ -4886,7 +5276,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           gnav_analisis: "履歴 & 分析",
           gnav_sync: "同期 & PWA",
           gsec_start_title: "1. 毎日の学習フロー (クイックスタート)",
-          g_start_1: "{b}科目を選択または入力:{/b} {b}タイマー{/b}タブで入力します (最大40文字)。使用またはインポートした科目はクイック選択ボタンに表示されます。",
+          g_start_1: "{b}科目を追加または選択:{/b} {b}タイマー{/b}タブで科目名・単元リスト・週間目標時間を設定します。1日の目標が自動計算され、各ポモドーロがその科目専用の記録になります。",
           g_start_2: "{b}ミニ目標を1〜3個記入:{/b} 「今回のミニ目標」に書き出して集中する内容を明確にします。",
           g_start_3: "{b}開始を押す:{/b} タブを移動したりスマホ画面を閉じても、終了時刻タイムスタンプ方式により正確に計測されます。",
           g_start_4: "{b}自動または手動で完了:{/b} 途中で終了して時間を記録したい場合は {b}完了して保存{/b} を押してください。",
@@ -4923,7 +5313,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
           unit_min_full: "分",
           unit_hour: "時間",
           unit_day: "日",
-          unit_chars: "文字",
           sync_status_tersinkron: "同期済み",
           sync_status_menyimpan: "同期中",
           sync_status_offline: "オフライン",
@@ -5019,13 +5408,14 @@ match /data/syncCodes/{codeHash}/{document=**} {
           subject_7d_target: "{total} (7日: {week}/{target} {unit})",
           quiz_history_det: "{date} | {correct}/{total} {word}",
           word_correct: "問正解",
-          subject_target_row: "{name}: {min} 分/週",
+          subject_target_row: "{name}: {hours} 時間/週 ({daily}/日){mats}",
+          subject_target_mats_suffix: " | {count}単元",
           aria_delete_target: "目標 {name} を削除",
           settings_saved: "設定を保存しました。",
           test_notif_title: "学習タイマー テスト",
           test_notif_body: "効果音・バイブ・通知が正常に動作しています。",
           test_alert_ran: "音と通知のテストを実行しました。",
-          target_saved: "「{name}」の週間目標を保存しました ({min} {unit})。",
+          target_saved: "「{name}」を保存 ({hours} 時間/週 = {daily}/日)。",
           test_need_key_warn: "テスト前にGemini API KeyまたはProxy URLを入力してください。",
           test_testing: "Geminiへの接続をテスト中...",
           test_proxy_ok: "バックエンドProxyへの接続に成功しました。",
@@ -5249,6 +5639,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           sessionStartTime: null,
           completedFocusCount: 0,
           activeSubject: "",
+          activeMaterial: "",
           tasks: []
         };
         try {
@@ -5281,6 +5672,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
             sessionStartTime: parsed.sessionStartTime ? Number(parsed.sessionStartTime) : null,
             completedFocusCount: Math.max(0, Math.round(Number(parsed.completedFocusCount) || 0)),
             activeSubject: normalizeSubject(parsed.activeSubject || ""),
+            activeMaterial: typeof parsed.activeMaterial === "string" ? parsed.activeMaterial.trim().slice(0, 60) : "",
             tasks
           };
         } catch (err) {
@@ -6143,28 +6535,45 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const clean = normalizeSubject(subject);
         if (!clean) return;
         const key = clean.toLocaleLowerCase("id-ID");
+        const removedTarget = appState.subjectTargets && appState.subjectTargets[key]
+          ? { ...appState.subjectTargets[key] }
+          : null;
         appState.subjects = appState.subjects.filter((s) => s.toLocaleLowerCase("id-ID") !== key);
+        if (appState.subjectTargets && appState.subjectTargets[key]) {
+          delete appState.subjectTargets[key];
+        }
         if (!appState.deletedSubjectMap || typeof appState.deletedSubjectMap !== "object") {
           appState.deletedSubjectMap = {};
         }
         appState.deletedSubjectMap[key] = Date.now();
+        if (normalizeSubject(timerState.activeSubject).toLocaleLowerCase("id-ID") === key) {
+          timerState.activeSubject = "";
+          timerState.activeMaterial = "";
+          saveTimerState();
+        }
         appState.updatedAt = Date.now();
         pushStateToRemote();
-        renderSubjects();
+        renderAll();
 
         showToast(t("toast_subject_deleted", { name: clean }), t("undo"), () => {
           addSubjectToList(clean);
+          if (removedTarget) {
+            appState.subjectTargets[key] = { ...removedTarget, updatedAt: Date.now() };
+          }
           appState.updatedAt = Date.now();
           pushStateToRemote();
-          renderSubjects();
+          renderAll();
         });
       }
 
       function recordFocusSession(durationSec, startedAt, endedAt) {
-        const subjectInput = document.getElementById("subject-input");
-        const rawSubject = subjectInput ? subjectInput.value : timerState.activeSubject;
+        const rawSubject = timerState.activeSubject;
         const cleanSubject = normalizeSubject(rawSubject) || "Umum";
         if (cleanSubject !== "Umum") addSubjectToList(cleanSubject);
+
+        const matInput = document.getElementById("session-material-input");
+        const rawMaterial = matInput && matInput.value ? matInput.value : timerState.activeMaterial;
+        const cleanMaterial = String(rawMaterial || "").replace(/\s+/g, " ").trim().slice(0, 60);
 
         const doneTasks = timerState.tasks.filter((t) => t.done).length;
         const totalTasks = timerState.tasks.length;
@@ -6173,6 +6582,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const session = {
           id: generateId("ses"),
           subject: cleanSubject,
+          material: cleanMaterial,
           durationSec: Math.max(1, Math.round(durationSec)),
           startedAt,
           endedAt,
@@ -6304,7 +6714,23 @@ match /data/syncCodes/{codeHash}/{document=**} {
 
       function toggleStartPause() {
         showInlineFeedback("timer-feedback", "");
+        showInlineFeedback("subject-plan-feedback", "");
+        const planCard = document.getElementById("subject-plan-card");
+        if (planCard) planCard.classList.remove("subject-card-needs-target");
         if (!timerState.running && (timerState.mode === "focus" || timerState.mode === "stopwatch")) {
+          const activeSubj = normalizeSubject(timerState.activeSubject);
+          if (!activeSubj || activeSubj.toLocaleLowerCase("id-ID") === "umum") {
+            showInlineFeedback("timer-feedback", t("subject_required_warn"), "warn");
+            showInlineFeedback("subject-plan-feedback", t("subject_required_warn"), "warn");
+            if (planCard) {
+              planCard.classList.add("subject-card-needs-target");
+              planCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+            if (appState.subjects.length === 0 && typeof openSubjectBuilder === "function") {
+              openSubjectBuilder(null);
+            }
+            return;
+          }
           const reflBox = document.getElementById("post-session-reflection");
           if (reflBox) reflBox.hidden = true;
           const hypeBox = document.getElementById("hype-banner");
@@ -6476,29 +6902,130 @@ match /data/syncCodes/{codeHash}/{document=**} {
         updateDocumentTitle();
       }
 
+      let editingSubjectKey = "";
+      let userDismissedBuilder = false;
+
+      function formatWeeklyHoursNum(weeklyMin) {
+        const hrs = Math.round(((Number(weeklyMin) || 0) / 60) * 10) / 10;
+        return String(hrs).replace(/\.0$/, "");
+      }
+
+      function formatDailyCalcText(hoursRaw) {
+        const hours = Number(hoursRaw);
+        if (!Number.isFinite(hours) || hours < 0.5 || hours > 70) {
+          return t("daily_calc_invalid");
+        }
+        const weeklyMin = Math.min(4200, Math.max(10, Math.round(hours * 60)));
+        const dailyMin = computeDailyTargetMinFromWeekly(weeklyMin);
+        const focusMin = Math.max(1, (appState && appState.settings && appState.settings.focusMin) || 25);
+        const pomo = Math.max(0.5, Math.round((dailyMin / focusMin) * 10) / 10);
+        return t("daily_calc_preview", {
+          daily: formatDuration(dailyMin * 60),
+          min: dailyMin,
+          pomo: String(pomo).replace(/\.0$/, "")
+        });
+      }
+
+      function updateBuilderDailyPreview() {
+        const inp = document.getElementById("builder-weekly-hours");
+        const prev = document.getElementById("builder-daily-preview");
+        if (!inp || !prev) return;
+        prev.textContent = formatDailyCalcText(inp.value);
+        const valNum = Number(inp.value);
+        document.querySelectorAll("#builder-hours-presets .chip-btn").forEach((btn) => {
+          const pVal = Number(btn.dataset.weeklyHours);
+          btn.setAttribute("aria-pressed", String(Number.isFinite(valNum) && Math.abs(valNum - pVal) < 0.01));
+        });
+      }
+
+      function updateTargetFormDailyPreview() {
+        const inp = document.getElementById("target-weekly-hours");
+        const prev = document.getElementById("target-daily-preview");
+        if (!inp || !prev) return;
+        prev.textContent = formatDailyCalcText(inp.value);
+      }
+
+      function openSubjectBuilder(editSubjectName) {
+        const form = document.getElementById("subject-builder-form");
+        const titleEl = document.getElementById("subject-builder-title");
+        const nameInp = document.getElementById("builder-subject-name");
+        const matsInp = document.getElementById("builder-subject-materials");
+        const hoursInp = document.getElementById("builder-weekly-hours");
+        if (!form || !titleEl || !nameInp || !matsInp || !hoursInp) return;
+
+        const cleanName = normalizeSubject(editSubjectName);
+        if (cleanName) {
+          const plan = getSubjectPlan(appState, cleanName);
+          editingSubjectKey = cleanName.toLocaleLowerCase("id-ID");
+          titleEl.textContent = t("builder_title_edit");
+          nameInp.value = plan ? plan.name : cleanName;
+          matsInp.value = plan && plan.materials ? plan.materials.join(", ") : "";
+          hoursInp.value = plan && plan.weeklyMin > 0 ? formatWeeklyHoursNum(plan.weeklyMin) : "7";
+        } else {
+          editingSubjectKey = "";
+          titleEl.textContent = t("builder_title_add");
+          nameInp.value = "";
+          matsInp.value = "";
+          hoursInp.value = "7";
+        }
+        userDismissedBuilder = false;
+        form.hidden = false;
+        updateBuilderDailyPreview();
+        nameInp.focus();
+      }
+
+      function closeSubjectBuilder() {
+        const form = document.getElementById("subject-builder-form");
+        editingSubjectKey = "";
+        userDismissedBuilder = true;
+        if (form) form.hidden = true;
+      }
+
+      function selectActiveSubject(subj) {
+        const clean = normalizeSubject(subj);
+        const prevKey = normalizeSubject(timerState.activeSubject).toLocaleLowerCase("id-ID");
+        const nextKey = clean.toLocaleLowerCase("id-ID");
+        timerState.activeSubject = clean;
+        if (prevKey !== nextKey) {
+          timerState.activeMaterial = "";
+          const matInput = document.getElementById("session-material-input");
+          if (matInput) matInput.value = "";
+        }
+        const planCard = document.getElementById("subject-plan-card");
+        if (planCard) planCard.classList.remove("subject-card-needs-target");
+        saveTimerState();
+        renderSubjects();
+        syncZenContext();
+      }
+
       function renderSubjects() {
-        const input = document.getElementById("subject-input");
-        const counter = document.getElementById("subject-char-count");
         const listEl = document.getElementById("quick-subjects-list");
         const emptyEl = document.getElementById("quick-subjects-empty");
-
-        if (input.value !== timerState.activeSubject) {
-          input.value = timerState.activeSubject;
-        }
-        counter.textContent = input.value.length + "/" + MAX_SUBJECT_LEN + " " + t("unit_chars");
+        const targetBox = document.getElementById("active-subject-target-box");
+        const builderForm = document.getElementById("subject-builder-form");
+        if (!listEl || !emptyEl) return;
 
         const quickList = appState.subjects.slice(0, MAX_QUICK_SUBJECTS);
         listEl.replaceChildren();
 
         if (quickList.length === 0) {
           emptyEl.hidden = false;
+          if (targetBox) targetBox.hidden = true;
+          if (builderForm && builderForm.hidden && !userDismissedBuilder) {
+            openSubjectBuilder("");
+          }
+          updateBuilderDailyPreview();
           return;
         }
         emptyEl.hidden = true;
 
-        const currentKey = normalizeSubject(input.value).toLocaleLowerCase("id-ID");
+        const nowMs = Date.now();
+        const currentKey = normalizeSubject(timerState.activeSubject).toLocaleLowerCase("id-ID");
         for (const subj of quickList) {
-          const isSelected = currentKey !== "" && subj.toLocaleLowerCase("id-ID") === currentKey;
+          const subjKey = subj.toLocaleLowerCase("id-ID");
+          const isSelected = currentKey !== "" && subjKey === currentKey;
+          const plan = getSubjectPlan(appState, subj);
+          const stats = computeSubjectTodayAndWeekSec(appState.sessions, subj, nowMs);
 
           const group = document.createElement("div");
           group.className = "subject-chip-group";
@@ -6509,12 +7036,23 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn.className = "subject-chip-select";
           btn.textContent = subj;
           btn.setAttribute("aria-pressed", String(isSelected));
-          btn.addEventListener("click", () => {
-            timerState.activeSubject = subj;
-            input.value = subj;
-            saveTimerState();
-            renderSubjects();
-          });
+          if (plan && plan.dailyMin > 0) {
+            const dailyMet = stats.todaySec >= plan.dailyMin * 60;
+            const badge = document.createElement("span");
+            badge.className = "subject-chip-badge";
+            badge.dataset.met = String(dailyMet);
+            badge.textContent = dailyMet ? "✓" : Math.floor(stats.todaySec / 60) + "/" + plan.dailyMin + "m";
+            btn.appendChild(badge);
+          }
+          btn.addEventListener("click", () => selectActiveSubject(subj));
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "subject-chip-edit";
+          editBtn.setAttribute("aria-label", t("aria_edit_subject", { name: subj }));
+          editBtn.title = t("title_edit_subject");
+          editBtn.textContent = "✎";
+          editBtn.addEventListener("click", () => openSubjectBuilder(subj));
 
           const delBtn = document.createElement("button");
           delBtn.type = "button";
@@ -6525,9 +7063,90 @@ match /data/syncCodes/{codeHash}/{document=**} {
           delBtn.addEventListener("click", () => deleteQuickSubject(subj));
 
           group.appendChild(btn);
+          group.appendChild(editBtn);
           group.appendChild(delBtn);
           listEl.appendChild(group);
         }
+
+        const activeName = normalizeSubject(timerState.activeSubject);
+        const isGeneric = !activeName || activeName.toLocaleLowerCase("id-ID") === "umum";
+        if (!targetBox || isGeneric) {
+          if (targetBox) targetBox.hidden = true;
+          updateBuilderDailyPreview();
+          return;
+        }
+
+        targetBox.hidden = false;
+        const activePlan = getSubjectPlan(appState, activeName);
+        const activeStats = computeSubjectTodayAndWeekSec(appState.sessions, activeName, nowMs);
+
+        const titleEl = document.getElementById("active-subject-title");
+        const statusPill = document.getElementById("active-subject-status-pill");
+        const dailyText = document.getElementById("active-subject-daily-text");
+        const weeklyText = document.getElementById("active-subject-weekly-text");
+        const progFill = document.getElementById("active-subject-progress-fill");
+        const matsListEl = document.getElementById("session-materials-list");
+        const matInput = document.getElementById("session-material-input");
+
+        if (titleEl) titleEl.textContent = activePlan ? activePlan.name : activeName;
+        if (activePlan && activePlan.weeklyMin > 0) {
+          const dailySecTarget = activePlan.dailyMin * 60;
+          const isMet = activeStats.todaySec >= dailySecTarget;
+          const remSec = Math.max(60, dailySecTarget - activeStats.todaySec);
+          const pct = Math.min(100, Math.round((activeStats.todaySec / dailySecTarget) * 100));
+          const weekDoneHrs = String(Math.round((activeStats.weekSec / 3600) * 10) / 10).replace(/\.0$/, "");
+          const weekTargetHrs = formatWeeklyHoursNum(activePlan.weeklyMin);
+
+          if (statusPill) {
+            statusPill.hidden = false;
+            statusPill.dataset.met = String(isMet);
+            statusPill.textContent = isMet
+              ? t("target_status_met")
+              : t("target_status_rem", { rem: formatDuration(remSec) });
+          }
+          if (dailyText) {
+            dailyText.textContent = t("target_today_ratio", {
+              done: formatDuration(activeStats.todaySec),
+              target: formatDuration(dailySecTarget)
+            });
+          }
+          if (weeklyText) {
+            weeklyText.textContent = t("target_week_ratio", { done: weekDoneHrs, target: weekTargetHrs });
+          }
+          if (progFill) progFill.style.width = pct + "%";
+        } else {
+          if (statusPill) statusPill.hidden = true;
+          if (dailyText) dailyText.textContent = formatDuration(activeStats.todaySec);
+          if (weeklyText) weeklyText.textContent = t("target_not_set_short");
+          if (progFill) progFill.style.width = "0%";
+        }
+
+        if (matInput && document.activeElement !== matInput && matInput.value !== (timerState.activeMaterial || "")) {
+          matInput.value = timerState.activeMaterial || "";
+        }
+
+        if (matsListEl) {
+          matsListEl.replaceChildren();
+          const materials = activePlan && activePlan.materials ? activePlan.materials : [];
+          const activeMatKey = (timerState.activeMaterial || "").trim().toLocaleLowerCase("id-ID");
+          for (const mat of materials) {
+            const isMatSelected = activeMatKey !== "" && mat.toLocaleLowerCase("id-ID") === activeMatKey;
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "chip-btn";
+            chip.setAttribute("aria-pressed", String(isMatSelected));
+            chip.textContent = mat;
+            chip.addEventListener("click", () => {
+              timerState.activeMaterial = isMatSelected ? "" : mat;
+              if (matInput) matInput.value = timerState.activeMaterial;
+              saveTimerState();
+              renderSubjects();
+              syncZenContext();
+            });
+            matsListEl.appendChild(chip);
+          }
+        }
+        updateBuilderDailyPreview();
       }
 
       function renderChecklist() {
@@ -7395,7 +8014,189 @@ match /data/syncCodes/{codeHash}/{document=**} {
         });
       }
 
+      let logSubjectFilter = "";
+
+      function renderLogSubjectProgress(nowMs) {
+        const listEl = document.getElementById("log-subject-progress-list");
+        const emptyEl = document.getElementById("log-subject-progress-empty");
+        const summaryEl = document.getElementById("log-targets-summary");
+        if (!listEl || !emptyEl || !summaryEl) return;
+
+        listEl.replaceChildren();
+        const entries = Object.values(appState.subjectTargets || {}).filter((item) => item && item.weeklyMin > 0);
+        if (entries.length === 0) {
+          emptyEl.hidden = false;
+          summaryEl.textContent = "";
+          return;
+        }
+        emptyEl.hidden = true;
+
+        let metCount = 0;
+        for (const item of entries) {
+          const stats = computeSubjectTodayAndWeekSec(appState.sessions, item.name, nowMs);
+          const dailyMin = computeDailyTargetMinFromWeekly(item.weeklyMin);
+          const dailySecTarget = dailyMin * 60;
+          const isMet = dailySecTarget > 0 && stats.todaySec >= dailySecTarget;
+          if (isMet) metCount += 1;
+          const remSec = Math.max(60, dailySecTarget - stats.todaySec);
+          const pct = dailySecTarget > 0 ? Math.min(100, Math.round((stats.todaySec / dailySecTarget) * 100)) : 0;
+          const weekDoneHrs = String(Math.round((stats.weekSec / 3600) * 10) / 10).replace(/\.0$/, "");
+          const weekTargetHrs = formatWeeklyHoursNum(item.weeklyMin);
+
+          const card = document.createElement("div");
+          card.className = "log-subject-card";
+
+          const topRow = document.createElement("div");
+          topRow.style.display = "flex";
+          topRow.style.justifyContent = "space-between";
+          topRow.style.alignItems = "center";
+          topRow.style.gap = "8px";
+          topRow.style.flexWrap = "wrap";
+
+          const titleEl = document.createElement("strong");
+          titleEl.textContent = item.name;
+
+          const statusPill = document.createElement("span");
+          statusPill.className = "target-status-pill";
+          statusPill.dataset.met = String(isMet);
+          statusPill.textContent = isMet
+            ? t("target_status_met")
+            : t("target_status_rem", { rem: formatDuration(remSec) });
+
+          topRow.appendChild(titleEl);
+          topRow.appendChild(statusPill);
+          card.appendChild(topRow);
+
+          const ratioRow = document.createElement("div");
+          ratioRow.style.display = "flex";
+          ratioRow.style.justifyContent = "space-between";
+          ratioRow.style.alignItems = "baseline";
+          ratioRow.style.gap = "8px";
+          ratioRow.style.flexWrap = "wrap";
+          ratioRow.style.fontSize = "0.8125rem";
+
+          const dailySpan = document.createElement("span");
+          dailySpan.textContent = t("target_today_ratio", {
+            done: formatDuration(stats.todaySec),
+            target: formatDuration(dailySecTarget)
+          });
+          const weeklySpan = document.createElement("span");
+          weeklySpan.className = "muted-text";
+          weeklySpan.textContent = t("target_week_ratio", { done: weekDoneHrs, target: weekTargetHrs });
+          ratioRow.appendChild(dailySpan);
+          ratioRow.appendChild(weeklySpan);
+          card.appendChild(ratioRow);
+
+          const track = document.createElement("div");
+          track.className = "progress-track";
+          track.style.height = "8px";
+          track.style.margin = "0";
+          const fill = document.createElement("div");
+          fill.className = "progress-fill";
+          fill.style.width = pct + "%";
+          track.appendChild(fill);
+          card.appendChild(track);
+
+          const mats = sanitizeMaterialsList([...(item.materials || []), ...stats.todayMaterials]);
+          if (mats.length > 0) {
+            const matsWrap = document.createElement("div");
+            matsWrap.style.display = "flex";
+            matsWrap.style.flexWrap = "wrap";
+            matsWrap.style.gap = "6px";
+            for (const mat of mats) {
+              const pill = document.createElement("span");
+              pill.className = "material-tag-pill";
+              pill.textContent = mat;
+              matsWrap.appendChild(pill);
+            }
+            card.appendChild(matsWrap);
+          }
+
+          const actionRow = document.createElement("div");
+          actionRow.style.display = "flex";
+          actionRow.style.justifyContent = "space-between";
+          actionRow.style.alignItems = "center";
+          actionRow.style.gap = "8px";
+
+          const focusBtn = document.createElement("button");
+          focusBtn.type = "button";
+          focusBtn.className = "btn btn-secondary";
+          focusBtn.style.minHeight = "36px";
+          focusBtn.style.padding = "4px 12px";
+          focusBtn.style.fontSize = "0.8125rem";
+          focusBtn.textContent = t("log_focus_this_subject");
+          focusBtn.addEventListener("click", () => {
+            selectActiveSubject(item.name);
+            activateTab("timer");
+          });
+
+          const filterBtn = document.createElement("button");
+          filterBtn.type = "button";
+          filterBtn.className = "chip-btn";
+          const subjKey = item.name.toLocaleLowerCase("id-ID");
+          filterBtn.setAttribute("aria-pressed", String(logSubjectFilter === subjKey));
+          filterBtn.textContent = t("nav_log");
+          filterBtn.addEventListener("click", () => {
+            logSubjectFilter = logSubjectFilter === subjKey ? "" : subjKey;
+            renderLogView();
+          });
+
+          actionRow.appendChild(filterBtn);
+          actionRow.appendChild(focusBtn);
+          card.appendChild(actionRow);
+          listEl.appendChild(card);
+        }
+
+        summaryEl.textContent = t("log_targets_summary", { met: metCount, total: entries.length });
+      }
+
+      function renderLogSubjectFilterChips() {
+        const wrap = document.getElementById("log-subject-filter-chips");
+        if (!wrap) return;
+        wrap.replaceChildren();
+
+        const seen = new Map();
+        const addOpt = (name) => {
+          const clean = normalizeSubject(name);
+          if (!clean) return;
+          const k = clean.toLocaleLowerCase("id-ID");
+          if (!seen.has(k)) seen.set(k, clean);
+        };
+        Object.values(appState.subjectTargets || {}).forEach((tObj) => addOpt(tObj && tObj.name));
+        (appState.subjects || []).forEach(addOpt);
+        (appState.sessions || []).forEach((s) => addOpt(s && s.subject));
+
+        if (seen.size === 0) return;
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "chip-btn";
+        allBtn.textContent = t("all_subjects");
+        allBtn.setAttribute("aria-pressed", String(logSubjectFilter === ""));
+        allBtn.addEventListener("click", () => {
+          logSubjectFilter = "";
+          renderLogView();
+        });
+        wrap.appendChild(allBtn);
+
+        for (const [k, label] of seen.entries()) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-btn";
+          btn.textContent = label;
+          btn.setAttribute("aria-pressed", String(logSubjectFilter === k));
+          btn.addEventListener("click", () => {
+            logSubjectFilter = logSubjectFilter === k ? "" : k;
+            renderLogView();
+          });
+          wrap.appendChild(btn);
+        }
+      }
+
       function renderLogView() {
+        renderLogSubjectProgress(Date.now());
+        renderLogSubjectFilterChips();
+
         const container = document.getElementById("log-list-container");
         const emptyEl = document.getElementById("log-empty-state");
         const emptyText = document.getElementById("log-empty-text");
@@ -7403,16 +8204,20 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const filterVal = (document.getElementById("log-filter-input").value || "").trim().toLocaleLowerCase("id-ID");
 
         const filtered = appState.sessions.filter((s) => {
+          const subjKey = (s.subject || "").toLocaleLowerCase("id-ID");
+          if (logSubjectFilter && subjKey !== logSubjectFilter) return false;
           if (!filterVal) return true;
-          return s.subject.toLocaleLowerCase("id-ID").includes(filterVal);
+          const mat = (s.material || "").toLocaleLowerCase("id-ID");
+          const tasks = (s.tasksDone || "").toLocaleLowerCase("id-ID");
+          return subjKey.includes(filterVal) || mat.includes(filterVal) || tasks.includes(filterVal);
         });
 
-        countLabel.textContent = t("log_count", { count: appState.sessions.length });
+        countLabel.textContent = t("log_count", { count: filtered.length });
         container.replaceChildren();
 
         if (filtered.length === 0) {
           emptyEl.hidden = false;
-          emptyText.textContent = (appState.sessions.length > 0 && filterVal)
+          emptyText.textContent = (appState.sessions.length > 0 && (filterVal || logSubjectFilter))
             ? t("log_empty_filtered")
             : t("log_empty_none");
           return;
@@ -7426,16 +8231,30 @@ match /data/syncCodes/{codeHash}/{document=**} {
           const meta = document.createElement("div");
           meta.className = "log-meta";
 
+          const topLine = document.createElement("div");
+          topLine.style.display = "flex";
+          topLine.style.flexWrap = "wrap";
+          topLine.style.alignItems = "center";
+          topLine.style.gap = "6px";
+
           const subj = document.createElement("div");
           subj.className = "log-subject";
           subj.textContent = ses.subject;
+          topLine.appendChild(subj);
+
+          if (ses.material) {
+            const matPill = document.createElement("span");
+            matPill.className = "material-tag-pill";
+            matPill.textContent = t("log_material_prefix", { mat: ses.material });
+            topLine.appendChild(matPill);
+          }
 
           const details = document.createElement("div");
           details.className = "log-details";
           const taskSuffix = ses.tasksDone ? " | " + ses.tasksDone : "";
           details.textContent = formatDateId(ses.endedAt) + " | " + formatTimeId(ses.startedAt) + " - " + formatTimeId(ses.endedAt) + taskSuffix;
 
-          meta.appendChild(subj);
+          meta.appendChild(topLine);
           meta.appendChild(details);
 
           if ((Number.isInteger(ses.focusRating) && ses.focusRating >= 1 && ses.focusRating <= 5) || ses.reflectionNote) {
@@ -7777,7 +8596,15 @@ match /data/syncCodes/{codeHash}/{document=**} {
 
           const span = document.createElement("span");
           span.className = "checklist-text";
-          span.textContent = t("subject_target_row", { name: item.name, min: item.weeklyMin });
+          const dailyMin = computeDailyTargetMinFromWeekly(item.weeklyMin);
+          const matsCount = sanitizeMaterialsList(item.materials).length;
+          const matsSuffix = matsCount > 0 ? t("subject_target_mats_suffix", { count: matsCount }) : "";
+          span.textContent = t("subject_target_row", {
+            name: item.name,
+            hours: formatWeeklyHoursNum(item.weeklyMin),
+            daily: formatDuration(dailyMin * 60),
+            mats: matsSuffix
+          });
 
           const delBtn = document.createElement("button");
           delBtn.type = "button";
@@ -7813,6 +8640,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const aiCfg = loadAiConfig();
         document.getElementById("gemini-api-key").value = aiCfg.apiKey;
         document.getElementById("gemini-proxy-url").value = aiCfg.proxyUrl;
+        updateTargetFormDailyPreview();
         renderSubjectTargetsList();
       }
 
@@ -7881,27 +8709,115 @@ match /data/syncCodes/{codeHash}/{document=**} {
         pushStateToRemote();
       });
 
-      const subjectInput = document.getElementById("subject-input");
-      subjectInput.addEventListener("input", () => {
-        timerState.activeSubject = subjectInput.value.slice(0, MAX_SUBJECT_LEN);
-        saveTimerState();
-        document.getElementById("subject-char-count").textContent = subjectInput.value.length + "/" + MAX_SUBJECT_LEN + " karakter";
-        const currentKey = normalizeSubject(subjectInput.value).toLocaleLowerCase("id-ID");
-        document.querySelectorAll("#quick-subjects-list .subject-chip-group").forEach((group) => {
-          const btn = group.querySelector(".subject-chip-select");
-          if (!btn) return;
-          const isSelected = currentKey !== "" && btn.textContent.toLocaleLowerCase("id-ID") === currentKey;
-          group.dataset.active = String(isSelected);
-          btn.setAttribute("aria-pressed", String(isSelected));
+      document.getElementById("btn-toggle-subject-builder").addEventListener("click", () => {
+        const form = document.getElementById("subject-builder-form");
+        if (form && form.hidden) {
+          openSubjectBuilder("");
+        } else {
+          closeSubjectBuilder();
+        }
+      });
+
+      document.getElementById("btn-cancel-subject-builder").addEventListener("click", closeSubjectBuilder);
+
+      document.getElementById("builder-weekly-hours").addEventListener("input", updateBuilderDailyPreview);
+
+      document.querySelectorAll("#builder-hours-presets .chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const inp = document.getElementById("builder-weekly-hours");
+          if (inp) {
+            inp.value = btn.dataset.weeklyHours || "7";
+            updateBuilderDailyPreview();
+          }
         });
       });
 
-      document.getElementById("btn-clear-subject").addEventListener("click", () => {
-        subjectInput.value = "";
-        timerState.activeSubject = "";
+      document.getElementById("subject-builder-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = normalizeSubject(document.getElementById("builder-subject-name").value);
+        const hours = Number(document.getElementById("builder-weekly-hours").value);
+        if (!name || !Number.isFinite(hours) || hours < 0.5 || hours > 70) {
+          showInlineFeedback("subject-plan-feedback", t("daily_calc_invalid"), "warn");
+          return;
+        }
+        const weeklyMin = Math.min(4200, Math.max(10, Math.round(hours * 60)));
+        const materials = sanitizeMaterialsList(document.getElementById("builder-subject-materials").value);
+        const newKey = name.toLocaleLowerCase("id-ID");
+
+        if (editingSubjectKey && editingSubjectKey !== newKey) {
+          delete appState.subjectTargets[editingSubjectKey];
+          appState.subjects = appState.subjects.filter((s) => s.toLocaleLowerCase("id-ID") !== editingSubjectKey);
+        } else {
+          appState.subjects = appState.subjects.map((s) => (s.toLocaleLowerCase("id-ID") === newKey ? name : s));
+        }
+
+        appState.subjectTargets[newKey] = {
+          name,
+          weeklyMin,
+          materials,
+          updatedAt: Date.now()
+        };
+        addSubjectToList(name);
+        timerState.activeSubject = name;
+        if (timerState.activeMaterial && materials.length > 0) {
+          const matKey = timerState.activeMaterial.toLocaleLowerCase("id-ID");
+          if (!materials.some((m) => m.toLocaleLowerCase("id-ID") === matKey)) {
+            timerState.activeMaterial = "";
+          }
+        }
         saveTimerState();
-        renderSubjects();
-        subjectInput.focus();
+
+        const planCard = document.getElementById("subject-plan-card");
+        if (planCard) planCard.classList.remove("subject-card-needs-target");
+        closeSubjectBuilder();
+        userDismissedBuilder = false;
+
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+        renderAll();
+        syncZenContext();
+
+        const dailyMin = computeDailyTargetMinFromWeekly(weeklyMin);
+        showInlineFeedback("subject-plan-feedback", t("subject_plan_saved", {
+          name,
+          hours: formatWeeklyHoursNum(weeklyMin),
+          daily: formatDuration(dailyMin * 60)
+        }), "success");
+      });
+
+      document.getElementById("session-material-input").addEventListener("input", (e) => {
+        const val = String(e.target.value || "").trim().slice(0, 60);
+        timerState.activeMaterial = val;
+        saveTimerState();
+        const matKey = val.toLocaleLowerCase("id-ID");
+        document.querySelectorAll("#session-materials-list .chip-btn").forEach((chip) => {
+          const isMatch = matKey !== "" && chip.textContent.toLocaleLowerCase("id-ID") === matKey;
+          chip.setAttribute("aria-pressed", String(isMatch));
+        });
+        syncZenContext();
+      });
+
+      document.getElementById("btn-save-material-to-subject").addEventListener("click", () => {
+        const subj = normalizeSubject(timerState.activeSubject);
+        const inp = document.getElementById("session-material-input");
+        const mat = String((inp && inp.value) || "").trim().slice(0, 60);
+        if (!subj || !mat) return;
+        const key = subj.toLocaleLowerCase("id-ID");
+        const existing = appState.subjectTargets[key];
+        const nextMats = sanitizeMaterialsList([...(existing && existing.materials ? existing.materials : []), mat]);
+        appState.subjectTargets[key] = {
+          name: (existing && existing.name) || subj,
+          weeklyMin: (existing && existing.weeklyMin > 0) ? existing.weeklyMin : 420,
+          materials: nextMats,
+          updatedAt: Date.now()
+        };
+        timerState.activeMaterial = mat;
+        saveTimerState();
+        appState.updatedAt = Date.now();
+        pushStateToRemote();
+        renderAll();
+        syncZenContext();
+        showInlineFeedback("subject-plan-feedback", t("material_added_to_subject", { mat, name: subj }), "success");
       });
 
       /* Checklist form */
@@ -8157,19 +9073,37 @@ match /data/syncCodes/{codeHash}/{document=**} {
       });
 
       /* Target Mingguan per Mapel */
+      document.getElementById("target-weekly-hours").addEventListener("input", updateTargetFormDailyPreview);
+
       document.getElementById("subject-target-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const name = normalizeSubject(document.getElementById("target-subject-name").value);
-        const weeklyMin = Math.min(4200, Math.max(10, Math.round(Number(document.getElementById("target-weekly-min").value) || 0)));
-        if (!name) return;
+        const hours = Number(document.getElementById("target-weekly-hours").value);
+        if (!name || !Number.isFinite(hours) || hours < 0.5 || hours > 70) {
+          showInlineFeedback("subject-target-feedback", t("daily_calc_invalid"), "warn");
+          return;
+        }
+        const weeklyMin = Math.min(4200, Math.max(10, Math.round(hours * 60)));
         const key = name.toLocaleLowerCase("id-ID");
-        appState.subjectTargets[key] = { name, weeklyMin, updatedAt: Date.now() };
+        const existing = appState.subjectTargets[key];
+        const matsRaw = document.getElementById("target-subject-materials").value || "";
+        const materials = matsRaw.trim() !== ""
+          ? sanitizeMaterialsList(matsRaw)
+          : sanitizeMaterialsList(existing && existing.materials);
+
+        appState.subjectTargets[key] = { name, weeklyMin, materials, updatedAt: Date.now() };
         addSubjectToList(name);
         appState.updatedAt = Date.now();
         pushStateToRemote();
         document.getElementById("target-subject-name").value = "";
+        document.getElementById("target-subject-materials").value = "";
         renderAll();
-        showInlineFeedback("subject-target-feedback", t("target_saved", { name, min: weeklyMin, unit: t("unit_min") }), "success");
+        const dailyMin = computeDailyTargetMinFromWeekly(weeklyMin);
+        showInlineFeedback("subject-target-feedback", t("target_saved", {
+          name,
+          hours: formatWeeklyHoursNum(weeklyMin),
+          daily: formatDuration(dailyMin * 60)
+        }), "success");
       });
 
       /* Panduan Lengkap & Tes Koneksi AI */
@@ -8532,16 +9466,24 @@ match /data/syncCodes/{codeHash}/{document=**} {
 
       function syncZenContext() {
         const subj = normalizeSubject(timerState.activeSubject) || t("subject_general");
+        const mat = String(timerState.activeMaterial || "").trim();
         const pillEl = document.getElementById("zen-subject-pill");
         const goalsEl = document.getElementById("zen-goals-summary");
         const btnZen = document.getElementById("btn-zen-mode");
         const labelEl = document.getElementById("zen-btn-label");
         const iconEl = document.getElementById("zen-toggle-icon");
-        if (pillEl) pillEl.textContent = subj;
+        if (pillEl) pillEl.textContent = mat ? subj + " - " + mat : subj;
         if (goalsEl) {
+          const parts = [];
+          const plan = getSubjectPlan(appState, subj);
+          if (plan && plan.dailyMin > 0) {
+            const st = computeSubjectTodayAndWeekSec(appState.sessions, plan.name, Date.now());
+            parts.push(formatDuration(st.todaySec) + " / " + formatDuration(plan.dailyMin * 60));
+          }
           const total = timerState.tasks.length;
           const done = timerState.tasks.filter((item) => item.done).length;
-          goalsEl.textContent = total > 0 ? t("checklist_progress", { done, total }) : "";
+          if (total > 0) parts.push(t("checklist_progress", { done, total }));
+          goalsEl.textContent = parts.join(" | ");
         }
         const zenLabel = zenModeActive ? t("btn_zen_exit") : t("btn_zen_enter");
         if (labelEl) labelEl.textContent = zenLabel;
@@ -8885,18 +9827,41 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const subEl = document.getElementById("hype-banner-sub");
         if (!banner || !titleEl || !subEl) return;
 
-        const todayKey = toLocalDateKey(Date.now());
+        const nowMs = Date.now();
+        const todayKey = toLocalDateKey(nowMs);
         const todaySec = appState.sessions
           .filter((s) => toLocalDateKey(s.endedAt) === todayKey)
           .reduce((acc, s) => acc + s.durationSec, 0);
         const streak = computeStreakDays(appState.sessions);
 
         titleEl.textContent = t("hype_focus_title");
-        subEl.textContent = t("hype_focus_sub", {
-          today: formatDuration(todaySec),
-          streak,
-          unit: t("unit_day")
-        });
+
+        const subj = normalizeSubject(timerState.activeSubject) || (appState.sessions[0] && appState.sessions[0].subject) || "";
+        const plan = subj ? getSubjectPlan(appState, subj) : null;
+        if (plan && plan.dailyMin > 0) {
+          const stats = computeSubjectTodayAndWeekSec(appState.sessions, plan.name, nowMs);
+          const dailySecTarget = plan.dailyMin * 60;
+          if (stats.todaySec >= dailySecTarget) {
+            subEl.textContent = t("hype_subject_met", {
+              name: plan.name,
+              done: formatDuration(stats.todaySec),
+              target: formatDuration(dailySecTarget)
+            });
+          } else {
+            subEl.textContent = t("hype_subject_rem", {
+              name: plan.name,
+              done: formatDuration(stats.todaySec),
+              target: formatDuration(dailySecTarget),
+              rem: formatDuration(Math.max(60, dailySecTarget - stats.todaySec))
+            });
+          }
+        } else {
+          subEl.textContent = t("hype_focus_sub", {
+            today: formatDuration(todaySec),
+            streak,
+            unit: t("unit_day")
+          });
+        }
         banner.hidden = false;
       }
 
