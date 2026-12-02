@@ -272,6 +272,10 @@
       border-radius: var(--radius-md);
     }
 
+    .mode-switch.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .mode-switch.three-col {
       grid-template-columns: repeat(3, 1fr);
     }
@@ -2017,10 +2021,8 @@
       <section id="panel-timer" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-timer">
         <div class="layout-two-col">
           <div class="layout-col">
-            <div class="mode-switch" role="tablist" data-i18n-aria="aria_timer_mode" aria-label="Mode timer">
-              <button type="button" class="mode-btn" id="mode-btn-focus" role="tab" aria-selected="true" data-mode="focus" data-i18n="mode_focus_short">Fokus</button>
-              <button type="button" class="mode-btn" id="mode-btn-short" role="tab" aria-selected="false" data-mode="short" data-i18n="mode_short_short">Istirahat</button>
-              <button type="button" class="mode-btn" id="mode-btn-long" role="tab" aria-selected="false" data-mode="long" data-i18n="mode_long_short">Panjang</button>
+            <div class="mode-switch two-col" role="tablist" data-i18n-aria="aria_timer_mode" aria-label="Mode timer">
+              <button type="button" class="mode-btn" id="mode-btn-pomodoro" role="tab" aria-selected="true" data-mode="pomodoro" data-i18n="mode_pomodoro">Pomodoro</button>
               <button type="button" class="mode-btn" id="mode-btn-stopwatch" role="tab" aria-selected="false" data-mode="stopwatch" data-i18n="mode_stopwatch">Stopwatch</button>
             </div>
 
@@ -2097,7 +2099,7 @@
                 </div>
               </div>
 
-              <div class="kbd-hint" id="timer-kbd-hint" data-i18n="timer_kbd_hint">Shortcut: Space Mulai/Jeda | R Reset | F Layar Penuh | 1-4 Mode</div>
+              <div class="kbd-hint" id="timer-kbd-hint" data-i18n="timer_kbd_hint">Shortcut: Space Mulai/Jeda | R Reset | F Layar Penuh | 1-2 Mode</div>
             </section>
           </div>
 
@@ -2821,7 +2823,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           <section class="card stack-sm" id="guide-sec-timer">
             <h3 class="section-heading" style="margin: 0;" data-i18n="gsec_timer_title">2. Timer Pomodoro, Stopwatch &amp; Suara Fokus</h3>
             <ul class="guide-list">
-              <li data-i18n-rich="g_timer_1">{b}Fokus / Istirahat / Panjang:{/b} default 25, 5, dan 15 menit (istirahat panjang otomatis setiap 4 sesi fokus). Semua durasi bisa diubah di tab {b}Atur{/b}.</li>
+              <li data-i18n-rich="g_timer_1">{b}Pomodoro:{/b} default 25 menit fokus dan 5 menit istirahat; setiap 4 sesi fokus otomatis mendapat istirahat panjang 15 menit lalu lanjut siklus 4 sesi berikutnya. Durasi bisa diubah di tab {b}Atur{/b}.</li>
               <li data-i18n-rich="g_timer_2">{b}Stopwatch:{/b} menghitung waktu maju tanpa batas durasi; tekan {b}Selesai & simpan{/b} kapan saja untuk mencatatnya.</li>
               <li data-i18n-rich="g_timer_3">{b}Tombol +5 mnt:{/b} menambah 5 menit ekstra ke sesi countdown yang sedang berjalan.</li>
               <li data-i18n-rich="g_timer_4">{b}Suara Fokus (Offline):{/b} pilih {b}Ombak Pelan{/b}, {b}Hujan Jauh{/b}, atau {b}Pad Ambient{/b} untuk suara latar lembut yang dihasilkan langsung oleh browser tanpa internet.</li>
@@ -3417,9 +3419,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           aria_toggle_theme: "Ganti tema terang atau gelap",
           title_theme: "Ganti tema",
           aria_timer_mode: "Mode timer",
-          mode_focus_short: "Fokus",
-          mode_short_short: "Istirahat",
-          mode_long_short: "Panjang",
+          mode_pomodoro: "Pomodoro",
           mode_stopwatch: "Stopwatch",
           mode_name_focus: "Fokus",
           mode_name_short: "Istirahat Pendek",
@@ -3619,7 +3619,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           g_start_3: "{b}Tekan Mulai{/b}. Kamu bisa berpindah tab atau menutup layar HP; hitungan waktu tetap akurat karena memakai timestamp akhir.",
           g_start_4: "{b}Selesai otomatis atau manual:{/b} jika ingin berhenti lebih awal dan tetap mencatat waktunya, tekan {b}Selesai & simpan{/b}.",
           gsec_timer_title: "2. Timer Pomodoro, Stopwatch & Suara Fokus",
-          g_timer_1: "{b}Fokus / Istirahat / Panjang:{/b} default 25, 5, dan 15 menit (istirahat panjang otomatis setiap 4 sesi fokus). Semua durasi bisa diubah di tab {b}Atur{/b}.",
+          g_timer_1: "{b}Pomodoro:{/b} default 25 menit fokus dan 5 menit istirahat; setiap 4 sesi fokus otomatis mendapat istirahat panjang 15 menit lalu lanjut siklus 4 sesi berikutnya. Durasi bisa diubah di tab {b}Atur{/b}.",
           g_timer_2: "{b}Stopwatch:{/b} menghitung waktu maju tanpa batas durasi; tekan {b}Selesai & simpan{/b} kapan saja untuk mencatatnya.",
           g_timer_3: "{b}Tombol +5 mnt:{/b} menambah 5 menit ekstra ke sesi countdown yang sedang berjalan.",
           g_timer_4: "{b}Suara Fokus (Offline):{/b} pilih {b}Ombak Pelan{/b}, {b}Hujan Jauh{/b}, atau {b}Pad Ambient{/b} untuk suara latar lembut yang dihasilkan langsung oleh browser tanpa internet.",
@@ -3685,6 +3685,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_pause: "Jeda",
           timer_sw_cycle: "Hitung maju bebas",
           timer_cycle_pos: "Sesi ke-{pos} dari {every}",
+          timer_cycle_break: "Sesi {done}/{every} selesai",
+          timer_cycle_long_break: "{every}/{every} sesi tuntas! Siap siklus baru",
           btn_finish_save: "Selesai & simpan",
           btn_skip_break: "Lewati istirahat",
           checklist_progress: "{done}/{total} selesai",
@@ -3794,7 +3796,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           preset_applied: "Preset {f}/{s} mnt aktif.",
           preset_next_session: "Preset {f}/{s} mnt disimpan untuk sesi berikutnya.",
           subject_general: "Umum",
-          timer_kbd_hint: "Shortcut: Space Mulai/Jeda | R Reset | F Layar Penuh | 1-4 Mode",
+          timer_kbd_hint: "Shortcut: Space Mulai/Jeda | R Reset | F Layar Penuh | 1-2 Mode",
           reflection_title: "Bagaimana kualitas fokusmu barusan?",
           aria_close_reflection: "Tutup refleksi",
           aria_focus_rating: "Skala kualitas fokus",
@@ -3841,9 +3843,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           aria_toggle_theme: "Switch light or dark theme",
           title_theme: "Switch theme",
           aria_timer_mode: "Timer mode",
-          mode_focus_short: "Focus",
-          mode_short_short: "Break",
-          mode_long_short: "Long",
+          mode_pomodoro: "Pomodoro",
           mode_stopwatch: "Stopwatch",
           mode_name_focus: "Focus",
           mode_name_short: "Short Break",
@@ -4043,7 +4043,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           g_start_3: "{b}Press Start{/b}. You can switch tabs or lock your phone screen; timing stays accurate using end timestamps.",
           g_start_4: "{b}Automatic or manual finish:{/b} to stop early and still log your time, press {b}Finish & save{/b}.",
           gsec_timer_title: "2. Pomodoro Timer, Stopwatch & Focus Sound",
-          g_timer_1: "{b}Focus / Break / Long:{/b} defaults are 25, 5, and 15 minutes (long break triggers automatically every 4 focus sessions). All durations can be edited in {b}Settings{/b}.",
+          g_timer_1: "{b}Pomodoro:{/b} defaults are 25 min focus and 5 min break; every 4 focus sessions automatically unlock a 15 min long break before starting the next 4-session cycle. Durations can be edited in {b}Settings{/b}.",
           g_timer_2: "{b}Stopwatch:{/b} counts upward freely without a limit; press {b}Finish & save{/b} anytime to record the session.",
           g_timer_3: "{b}+5 min button:{/b} adds 5 extra minutes to the active countdown session.",
           g_timer_4: "{b}Focus Sound (Offline):{/b} choose {b}Soft Waves{/b}, {b}Distant Rain{/b}, or {b}Ambient Pad{/b} for soothing background audio synthesized offline right in your browser.",
@@ -4109,6 +4109,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_pause: "Pause",
           timer_sw_cycle: "Free count up",
           timer_cycle_pos: "Session {pos} of {every}",
+          timer_cycle_break: "Session {done}/{every} done",
+          timer_cycle_long_break: "{every}/{every} sessions done! Ready for next cycle",
           btn_finish_save: "Finish & save",
           btn_skip_break: "Skip break",
           checklist_progress: "{done}/{total} done",
@@ -4218,7 +4220,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           preset_applied: "Preset {f}/{s} min active.",
           preset_next_session: "Preset {f}/{s} min saved for next session.",
           subject_general: "General",
-          timer_kbd_hint: "Shortcuts: Space Start/Pause | R Reset | F Fullscreen | 1-4 Mode",
+          timer_kbd_hint: "Shortcuts: Space Start/Pause | R Reset | F Fullscreen | 1-2 Mode",
           reflection_title: "How was your focus just now?",
           aria_close_reflection: "Close reflection",
           aria_focus_rating: "Focus quality scale",
@@ -4265,9 +4267,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           aria_toggle_theme: "Tukar tema cerah atau gelap",
           title_theme: "Tukar tema",
           aria_timer_mode: "Mod pemasa",
-          mode_focus_short: "Fokus",
-          mode_short_short: "Rehat",
-          mode_long_short: "Panjang",
+          mode_pomodoro: "Pomodoro",
           mode_stopwatch: "Jam Randik",
           mode_name_focus: "Fokus",
           mode_name_short: "Rehat Pendek",
@@ -4467,7 +4467,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           g_start_3: "{b}Tekan Mula{/b}. Anda boleh menukar tab atau menutup skrin telefon; kiraan masa kekal tepat menggunakan cap masa akhir.",
           g_start_4: "{b}Tamat automatik atau manual:{/b} jika ingin berhenti lebih awal dan tetap merekodkan masanya, tekan {b}Selesai & simpan{/b}.",
           gsec_timer_title: "2. Pemasa Pomodoro, Jam Randik & Bunyi Fokus",
-          g_timer_1: "{b}Fokus / Rehat / Panjang:{/b} tetapan asal ialah 25, 5, dan 15 minit (rehat panjang automatik setiap 4 sesi fokus). Semua tempoh boleh diubah di tab {b}Tetapan{/b}.",
+          g_timer_1: "{b}Pomodoro:{/b} tetapan asal 25 minit fokus dan 5 minit rehat; setiap 4 sesi fokus automatik mendapat rehat panjang 15 minit sebelum menyambung kitaran 4 sesi seterusnya. Tempoh boleh diubah di tab {b}Tetapan{/b}.",
           g_timer_2: "{b}Jam Randik:{/b} mengira masa ke hadapan tanpa had; tekan {b}Selesai & simpan{/b} bila-bila masa untuk merekodkannya.",
           g_timer_3: "{b}Butang +5 min:{/b} menambah 5 minit tambahan kepada sesi kiraan undur yang sedang berjalan.",
           g_timer_4: "{b}Bunyi Fokus (Luar Talian):{/b} pilih {b}Ombak Tenang{/b}, {b}Hujan Jauh{/b}, atau {b}Pad Ambien{/b} untuk audio latar lembut yang dijana terus oleh pelayar tanpa internet.",
@@ -4533,6 +4533,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_pause: "Jeda",
           timer_sw_cycle: "Kiraan menaik bebas",
           timer_cycle_pos: "Sesi {pos} daripada {every}",
+          timer_cycle_break: "Sesi {done}/{every} selesai",
+          timer_cycle_long_break: "{every}/{every} sesi tamat! Sedia kitaran baharu",
           btn_finish_save: "Selesai & simpan",
           btn_skip_break: "Langkau rehat",
           checklist_progress: "{done}/{total} selesai",
@@ -4642,7 +4644,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           preset_applied: "Praset {f}/{s} min aktif.",
           preset_next_session: "Praset {f}/{s} min disimpan untuk sesi seterusnya.",
           subject_general: "Umum",
-          timer_kbd_hint: "Pintasan: Space Mula/Jeda | R Set semula | F Skrin Penuh | 1-4 Mod",
+          timer_kbd_hint: "Pintasan: Space Mula/Jeda | R Set semula | F Skrin Penuh | 1-2 Mod",
           reflection_title: "Bagaimana kualiti fokus anda tadi?",
           aria_close_reflection: "Tutup refleksi",
           aria_focus_rating: "Skala kualiti fokus",
@@ -4689,10 +4691,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
           aria_toggle_theme: "ライト・ダークテーマを切り替え",
           title_theme: "テーマ切り替え",
           aria_timer_mode: "タイマーモード",
-          mode_focus_short: "集中",
-          mode_short_short: "休憩",
-          mode_long_short: "長休憩",
-          mode_stopwatch: "計測",
+          mode_pomodoro: "ポモドーロ",
+          mode_stopwatch: "ストップウォッチ",
           mode_name_focus: "集中",
           mode_name_short: "短い休憩",
           mode_name_long: "長い休憩",
@@ -4891,7 +4891,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           g_start_3: "{b}開始を押す:{/b} タブを移動したりスマホ画面を閉じても、終了時刻タイムスタンプ方式により正確に計測されます。",
           g_start_4: "{b}自動または手動で完了:{/b} 途中で終了して時間を記録したい場合は {b}完了して保存{/b} を押してください。",
           gsec_timer_title: "2. ポモドーロタイマー・ストップウォッチ・環境音",
-          g_timer_1: "{b}集中 / 休憩 / 長休憩:{/b} 初期設定は25分・5分・15分です (集中4回ごとに自動で長休憩)。すべて{b}設定{/b}タブで変更できます。",
+          g_timer_1: "{b}ポモドーロ:{/b} 初期設定は集中25分・休憩5分で、集中4回ごとに自動で15分の長休憩に入り、次の4回サイクルへ進みます。各時間は{b}設定{/b}タブで変更できます。",
           g_timer_2: "{b}ストップウォッチ:{/b} 時間制限なしでカウントアップし、いつでも {b}完了して保存{/b} で記録できます。",
           g_timer_3: "{b}+5分ボタン:{/b} 実行中のカウントダウンに5分追加します。",
           g_timer_4: "{b}集中サウンド (オフライン):{/b} {b}穏やかな波{/b}・{b}遠い雨音{/b}・{b}アンビエント{/b} から選択できます。ブラウザ内で直接合成されるためネット不要です。",
@@ -4957,6 +4957,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_pause: "一時停止",
           timer_sw_cycle: "自由カウントアップ",
           timer_cycle_pos: "セッション {pos} / {every}",
+          timer_cycle_break: "セッション {done}/{every} 完了",
+          timer_cycle_long_break: "{every}/{every} セッション完了! 次のサイクルへ",
           btn_finish_save: "完了して保存",
           btn_skip_break: "休憩をスキップ",
           checklist_progress: "{done}/{total} 完了",
@@ -5066,7 +5068,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           preset_applied: "プリセット {f}/{s}分を適用しました。",
           preset_next_session: "プリセット {f}/{s}分を次回セッション用に保存しました。",
           subject_general: "一般",
-          timer_kbd_hint: "ショートカット: Space 開始/停止 | R リセット | F 全画面 | 1-4 モード",
+          timer_kbd_hint: "ショートカット: Space 開始/停止 | R リセット | F 全画面 | 1-2 モード",
           reflection_title: "今回の集中度はどうでしたか？",
           aria_close_reflection: "振り返りを閉じる",
           aria_focus_rating: "集中度スケール",
@@ -6379,15 +6381,19 @@ match /data/syncCodes/{codeHash}/{document=**} {
       }
 
       function switchMode(nextMode) {
-        if (!["focus", "short", "long", "stopwatch"].includes(nextMode)) return;
+        const mapped = nextMode === "pomodoro"
+          ? (timerState.mode === "stopwatch" ? "focus" : timerState.mode)
+          : nextMode;
+        if (!["focus", "short", "long", "stopwatch"].includes(mapped)) return;
+        if (mapped === timerState.mode) return;
         stopTickLoop();
-        timerState.mode = nextMode;
+        timerState.mode = mapped;
         timerState.running = false;
         timerState.endTime = null;
         timerState.swStartTime = null;
         timerState.swAccumulatedMs = 0;
         timerState.sessionStartTime = null;
-        const dur = getModeDurationMs(nextMode);
+        const dur = getModeDurationMs(mapped);
         timerState.remainingMs = dur;
         timerState.plannedMs = dur;
         saveTimerState();
@@ -6425,8 +6431,15 @@ match /data/syncCodes/{codeHash}/{document=**} {
         } else {
           digitsEl.textContent = formatClock(timerState.remainingMs);
           const every = appState.settings.longBreakEvery;
-          const currentPos = (timerState.completedFocusCount % every) + 1;
-          cycleEl.textContent = t("timer_cycle_pos", { pos: currentPos, every });
+          if (timerState.mode === "long") {
+            cycleEl.textContent = t("timer_cycle_long_break", { every });
+          } else if (timerState.mode === "short") {
+            const doneInCycle = timerState.completedFocusCount > 0 ? ((timerState.completedFocusCount - 1) % every) + 1 : 1;
+            cycleEl.textContent = t("timer_cycle_break", { done: doneInCycle, every });
+          } else {
+            const currentPos = (timerState.completedFocusCount % every) + 1;
+            cycleEl.textContent = t("timer_cycle_pos", { pos: currentPos, every });
+          }
 
           const totalMs = timerState.plannedMs || getModeDurationMs(timerState.mode);
           const fraction = totalMs > 0 ? Math.min(1, Math.max(0, timerState.remainingMs / totalMs)) : 0;
@@ -6445,8 +6458,9 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btnExtend.disabled = false;
         }
 
+        const activeTopMode = timerState.mode === "stopwatch" ? "stopwatch" : "pomodoro";
         document.querySelectorAll(".mode-btn[data-mode]").forEach((btn) => {
-          btn.setAttribute("aria-selected", String(btn.dataset.mode === timerState.mode));
+          btn.setAttribute("aria-selected", String(btn.dataset.mode === activeTopMode));
         });
 
         const presetsEl = document.getElementById("timer-presets");
@@ -8268,12 +8282,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
           e.preventDefault();
           toggleZenMode();
         } else if (e.key === "1") {
-          switchMode("focus");
+          switchMode("pomodoro");
         } else if (e.key === "2") {
-          switchMode("short");
-        } else if (e.key === "3") {
-          switchMode("long");
-        } else if (e.key === "4") {
           switchMode("stopwatch");
         }
       });
