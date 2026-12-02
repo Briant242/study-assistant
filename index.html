@@ -925,6 +925,140 @@
       border-color: var(--accent);
     }
 
+    /* Mapel & Material Mastery Dashboard */
+    .mastery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .mastery-pill[data-level="strong"] {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .mastery-pill[data-level="medium"] {
+      background-color: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .mastery-pill[data-level="weak"] {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .mapel-materials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .mapel-materials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .material-mastery-card {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .material-mastery-card[data-level="weak"] {
+      border-color: var(--danger);
+    }
+
+    .material-mastery-card[data-level="medium"] {
+      border-color: var(--warn);
+    }
+
+    .material-mastery-card[data-level="strong"] {
+      border-color: var(--accent);
+    }
+
+    .mastery-sub-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .mastery-metric-chip {
+      padding: 7px 6px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .mastery-metric-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .mastery-metric-val {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .mastery-metric-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .mapel-reminder-card {
+      border-left: 4px solid var(--warn);
+      background-color: var(--surface);
+    }
+
+    .mapel-reminder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mapel-reminder-row {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mapel-reminder-row[data-level="weak"] {
+      border-color: var(--danger);
+      background-color: color-mix(in srgb, var(--danger-soft) 35%, var(--bg));
+    }
+
+    .material-mini-pct {
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-left: 4px;
+      opacity: 0.85;
+    }
+
     /* Analytics */
     .progress-track {
       width: 100%;
@@ -1194,7 +1328,7 @@
       align-items: center;
     }
 
-    /* Bottom Navigation (5 tabs) */
+    /* Bottom Navigation (6 tabs) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1207,7 +1341,7 @@
       background-color: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       z-index: 30;
     }
 
@@ -1221,7 +1355,7 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
       padding: 6px 2px;
@@ -2268,6 +2402,9 @@
                     <button type="button" class="btn" id="btn-save-material-to-subject" data-i18n="btn_add">+</button>
                   </div>
                 </div>
+                <div style="display: flex; justify-content: flex-end; margin-top: 4px;">
+                  <button type="button" class="btn btn-secondary" id="btn-open-mapel-stats" style="min-height: 36px; padding: 4px 12px; font-size: 0.8125rem;" data-i18n="btn_open_mapel_stats">Lihat Statistik Penguasaan</button>
+                </div>
               </div>
 
               <form id="subject-builder-form" class="subject-builder-box" hidden>
@@ -2346,7 +2483,75 @@
         </div>
       </section>
 
-      <!-- TAB 2: LATIHAN (Flashcard + Mock Test + Generator) -->
+      <!-- TAB 2: STATISTIK PER MAPEL & PENGUASAAN MATERI -->
+      <section id="panel-mapel" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-mapel" hidden>
+        <section class="card stack-sm">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <h2 class="section-heading" style="margin: 0;" data-i18n="heading_mapel_stats">Statistik &amp; Penguasaan per Mapel</h2>
+            <button type="button" class="btn btn-secondary" id="btn-mapel-goto-timer" style="min-height: 40px; padding: 6px 12px;" data-i18n="btn_add_subject_plan">+ Tambah Mapel</button>
+          </div>
+          <div class="chips-wrap" id="mapel-subject-chips" style="margin-top: 2px;"></div>
+          <div class="empty-state" id="mapel-empty-state" hidden>
+            <p class="muted-text" data-i18n="mapel_empty_desc">Belum ada mapel tersimpan. Buat mapel di menu Timer beserta materi dan target jam mingguan agar penguasaan per materi terlacak otomatis.</p>
+            <button type="button" class="btn btn-primary" id="btn-mapel-empty-add" data-i18n="btn_goto_timer">Buka Timer</button>
+          </div>
+        </section>
+
+        <div id="mapel-dashboard-wrap" class="stack-md" hidden>
+          <section class="card stack-sm" id="mapel-overview-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <div>
+                <h2 class="section-heading" id="mapel-overview-title" style="margin: 0;"></h2>
+                <p class="muted-text" id="mapel-overview-target" style="margin-top: 2px;"></p>
+              </div>
+              <span class="mastery-pill" id="mapel-overview-pill" data-level="weak">0%</span>
+            </div>
+            <div class="progress-track" style="height: 10px; margin: 2px 0;">
+              <div class="progress-fill" id="mapel-overview-progress-fill"></div>
+            </div>
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-label" data-i18n="metric_study_hours">Jam Belajar</div>
+                <div class="stat-value" id="mapel-stat-hours">0 mnt</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label" data-i18n="metric_flashcards">Flashcard</div>
+                <div class="stat-value" id="mapel-stat-fc">0/0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label" data-i18n="metric_mock_test">Mock Test</div>
+                <div class="stat-value" id="mapel-stat-quiz">-</div>
+              </div>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-primary" id="btn-mapel-focus" style="flex: 1;" data-i18n="log_focus_this_subject">Mulai Pomodoro</button>
+              <button type="button" class="btn btn-secondary" id="btn-mapel-fc" data-i18n="subtab_fc">Flashcard</button>
+              <button type="button" class="btn btn-secondary" id="btn-mapel-quiz" data-i18n="subtab_quiz">Mock Test</button>
+              <button type="button" class="btn" id="btn-mapel-gen" data-i18n="btn_mapel_gen_ai">+ Buat Soal/Kartu</button>
+            </div>
+          </section>
+
+          <section class="card stack-sm mapel-reminder-card" id="mapel-reminders-card" hidden>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 class="section-heading" style="margin: 0;" data-i18n="heading_mapel_reminders">Reminder: Materi Perlu Ditingkatkan</h2>
+              <span class="muted-text" id="mapel-reminders-count"></span>
+            </div>
+            <p class="muted-text" data-i18n="desc_mapel_reminders">Materi dengan penguasaan di bawah 75% otomatis muncul di sini lengkap dengan bagian yang masih kurang.</p>
+            <div class="mapel-reminder-list" id="mapel-reminders-list"></div>
+          </section>
+
+          <section class="card stack-sm" id="mapel-materials-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 class="section-heading" style="margin: 0;" data-i18n="heading_materials_mastery">Penguasaan per Materi</h2>
+              <span class="muted-text" id="mapel-materials-summary"></span>
+            </div>
+            <div class="mapel-materials-grid" id="mapel-materials-grid"></div>
+            <p class="muted-text" id="mapel-materials-empty" data-i18n="mapel_no_materials" hidden>Belum ada rincian materi di mapel ini. Tambahkan materi pada mapel di tab Timer atau saat membuat Flashcard/Mock Test.</p>
+          </section>
+        </div>
+      </section>
+
+      <!-- TAB 3: LATIHAN (Flashcard + Mock Test + Generator) -->
       <section id="panel-latihan" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-latihan" hidden>
         <div class="mode-switch three-col" role="tablist" data-i18n-aria="aria_practice_mode" aria-label="Mode latihan">
           <button type="button" class="mode-btn" id="subtab-btn-fc" role="tab" aria-selected="true" data-subtab="fc" data-i18n="subtab_fc">Flashcard</button>
@@ -2366,6 +2571,10 @@
                 <label class="sr-only" for="fc-filter-subject" data-i18n="label_fc_filter">Pilih mapel flashcard</label>
                 <select id="fc-filter-subject" class="select-input"></select>
                 <button type="button" class="btn btn-secondary" id="btn-fc-practice-all" style="white-space: nowrap;">Latih Semua</button>
+              </div>
+              <div>
+                <label class="sr-only" for="fc-filter-material" data-i18n="label_fc_filter_material">Pilih materi flashcard</label>
+                <select id="fc-filter-material" class="select-input"></select>
               </div>
             </section>
 
@@ -2409,6 +2618,10 @@
               <div>
                 <label class="field-label" for="quiz-subject-select" data-i18n="label_subject">Mapel</label>
                 <select id="quiz-subject-select" class="select-input"></select>
+              </div>
+              <div>
+                <label class="field-label" for="quiz-material-select" data-i18n="label_material_filter">Materi</label>
+                <select id="quiz-material-select" class="select-input"></select>
               </div>
               <div>
                 <label class="field-label" for="quiz-timer-select" data-i18n="label_time_limit">Batas waktu</label>
@@ -2468,10 +2681,17 @@
                   <button type="button" class="mode-btn" id="gen-mode-keyword" role="tab" aria-selected="false" data-gen-mode="keyword" data-i18n="gen_tab_keyword">Cari Keyword</button>
                 </div>
 
+                <datalist id="latihan-subjects-datalist"></datalist>
+                <datalist id="latihan-materials-datalist"></datalist>
+
                 <div class="settings-grid">
                   <div>
                     <label class="field-label" for="gen-subject" data-i18n="label_subject">Mapel</label>
-                    <input type="text" id="gen-subject" class="text-input" maxlength="40" data-i18n-placeholder="ph_gen_subject" placeholder="Contoh: Biologi">
+                    <input type="text" id="gen-subject" class="text-input" maxlength="40" list="latihan-subjects-datalist" data-i18n-placeholder="ph_gen_subject" placeholder="Contoh: Biologi">
+                  </div>
+                  <div>
+                    <label class="field-label" for="gen-material" data-i18n="label_material">Materi (opsional)</label>
+                    <input type="text" id="gen-material" class="text-input" maxlength="60" list="latihan-materials-datalist" data-i18n-placeholder="ph_session_material" placeholder="Atau tulis materi lain (misal: PGS Lingkaran)...">
                   </div>
                   <div>
                     <label class="field-label" for="gen-kind" data-i18n="label_output_kind">Jenis output</label>
@@ -2481,15 +2701,15 @@
                       <option value="questions" data-i18n="opt_q_only">Mock Test saja</option>
                     </select>
                   </div>
-                </div>
-                <div>
-                  <label class="field-label" for="gen-count" data-i18n="label_gen_count">Jumlah per jenis</label>
-                  <select id="gen-count" class="select-input">
-                    <option value="3" data-i18n="opt_3_items">3 item</option>
-                    <option value="5" selected data-i18n="opt_5_items">5 item</option>
-                    <option value="8" data-i18n="opt_8_items">8 item</option>
-                    <option value="10" data-i18n="opt_10_items">10 item</option>
-                  </select>
+                  <div>
+                    <label class="field-label" for="gen-count" data-i18n="label_gen_count">Jumlah per jenis</label>
+                    <select id="gen-count" class="select-input">
+                      <option value="3" data-i18n="opt_3_items">3 item</option>
+                      <option value="5" selected data-i18n="opt_5_items">5 item</option>
+                      <option value="8" data-i18n="opt_8_items">8 item</option>
+                      <option value="10" data-i18n="opt_10_items">10 item</option>
+                    </select>
+                  </div>
                 </div>
 
                 <!-- Sumber 1: Upload File -->
@@ -2537,9 +2757,15 @@
               <section class="card stack-sm">
                 <h2 class="section-heading" style="margin: 0;" data-i18n="heading_manual_fc">Tambah Flashcard Manual</h2>
                 <form id="manual-fc-form" class="stack-sm">
-                  <div>
-                    <label class="field-label" for="mfc-subject" data-i18n="label_subject">Mapel</label>
-                    <input type="text" id="mfc-subject" class="text-input" maxlength="40" data-i18n-placeholder="ph_mfc_subject" placeholder="Contoh: Sejarah" required>
+                  <div class="settings-grid">
+                    <div>
+                      <label class="field-label" for="mfc-subject" data-i18n="label_subject">Mapel</label>
+                      <input type="text" id="mfc-subject" class="text-input" maxlength="40" list="latihan-subjects-datalist" data-i18n-placeholder="ph_mfc_subject" placeholder="Contoh: Sejarah" required>
+                    </div>
+                    <div>
+                      <label class="field-label" for="mfc-material" data-i18n="label_material">Materi (opsional)</label>
+                      <input type="text" id="mfc-material" class="text-input" maxlength="60" list="latihan-materials-datalist" data-i18n-placeholder="ph_session_material" placeholder="Atau tulis materi lain (misal: PGS Lingkaran)...">
+                    </div>
                   </div>
                   <div>
                     <label class="field-label" for="mfc-front" data-i18n="label_fc_front">Pertanyaan (Depan)</label>
@@ -2554,7 +2780,10 @@
                 <details class="details-guide">
                   <summary data-i18n="summary_bulk_fc">Impor cepat banyak flashcard (format Pertanyaan | Jawaban)</summary>
                   <div class="stack-sm" style="margin-top: 10px;">
-                    <input type="text" id="bulk-fc-subject" class="text-input" maxlength="40" data-i18n-placeholder="ph_bulk_fc_subject" placeholder="Mapel untuk semua kartu">
+                    <div class="settings-grid">
+                      <input type="text" id="bulk-fc-subject" class="text-input" maxlength="40" list="latihan-subjects-datalist" data-i18n-placeholder="ph_bulk_fc_subject" placeholder="Mapel untuk semua kartu">
+                      <input type="text" id="bulk-fc-material" class="text-input" maxlength="60" list="latihan-materials-datalist" data-i18n-placeholder="ph_session_material" placeholder="Atau tulis materi lain (misal: PGS Lingkaran)...">
+                    </div>
                     <textarea id="bulk-fc-text" class="textarea-input" data-i18n-placeholder="ph_bulk_fc_text" placeholder="Apa rumus hukum Newton II? | F = m x a&#10;Ibukota Jepang | Tokyo"></textarea>
                     <button type="button" class="btn btn-primary" id="btn-bulk-fc-import" data-i18n="btn_bulk_fc">Impor Flashcard</button>
                   </div>
@@ -2566,9 +2795,15 @@
               <section class="card stack-sm">
                 <h2 class="section-heading" style="margin: 0;" data-i18n="heading_manual_q">Tambah Soal Mock Test Manual</h2>
                 <form id="manual-q-form" class="stack-sm">
-                  <div>
-                    <label class="field-label" for="mq-subject" data-i18n="label_subject">Mapel</label>
-                    <input type="text" id="mq-subject" class="text-input" maxlength="40" data-i18n-placeholder="ph_mq_subject" placeholder="Contoh: Matematika" required>
+                  <div class="settings-grid">
+                    <div>
+                      <label class="field-label" for="mq-subject" data-i18n="label_subject">Mapel</label>
+                      <input type="text" id="mq-subject" class="text-input" maxlength="40" list="latihan-subjects-datalist" data-i18n-placeholder="ph_mq_subject" placeholder="Contoh: Matematika" required>
+                    </div>
+                    <div>
+                      <label class="field-label" for="mq-material" data-i18n="label_material">Materi (opsional)</label>
+                      <input type="text" id="mq-material" class="text-input" maxlength="60" list="latihan-materials-datalist" data-i18n-placeholder="ph_session_material" placeholder="Atau tulis materi lain (misal: PGS Lingkaran)...">
+                    </div>
                   </div>
                   <div>
                     <label class="field-label" for="mq-stem" data-i18n="label_q_stem">Pertanyaan</label>
@@ -2740,108 +2975,33 @@
       <section id="panel-atur" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-atur" hidden>
         <div class="layout-two-col">
           <div class="layout-col">
-            <!-- Pengaturan Timer & Bahasa -->
-            <section class="card">
-              <h2 class="section-heading" data-i18n="heading_settings">Pengaturan Timer</h2>
-              <form id="settings-form" class="stack-sm">
-                <div>
-                  <label class="field-label" for="set-language" data-i18n="label_app_language">Bahasa Aplikasi</label>
-                  <select id="set-language" class="select-input">
-                    <option value="id">Bahasa Indonesia</option>
-                    <option value="en">English</option>
-                    <option value="ms">Bahasa Melayu</option>
-                    <option value="ja">日本語</option>
-                  </select>
-                </div>
-                <div class="settings-grid">
-                  <div>
-                    <label class="field-label" for="set-focus-min" data-i18n="label_focus_min">Fokus (menit)</label>
-                    <input type="number" id="set-focus-min" class="text-input" min="1" max="180" required>
-                  </div>
-                  <div>
-                    <label class="field-label" for="set-short-min" data-i18n="label_short_min">Istirahat pendek (menit)</label>
-                    <input type="number" id="set-short-min" class="text-input" min="1" max="60" required>
-                  </div>
-                  <div>
-                    <label class="field-label" for="set-long-min" data-i18n="label_long_min">Istirahat panjang (menit)</label>
-                    <input type="number" id="set-long-min" class="text-input" min="1" max="90" required>
-                  </div>
-                  <div>
-                    <label class="field-label" for="set-long-every" data-i18n="label_long_every">Sesi sebelum istirahat panjang</label>
-                    <input type="number" id="set-long-every" class="text-input" min="1" max="12" required>
-                  </div>
-                </div>
-                <div>
-                  <label class="field-label" for="set-daily-target" data-i18n="label_daily_target">Target harian (menit)</label>
-                  <input type="number" id="set-daily-target" class="text-input" min="5" max="720" required>
-                </div>
-
-                <div style="margin-top: 6px;">
-                  <label class="toggle-row" for="set-sound">
-                    <span data-i18n="label_sound">Bunyi saat sesi selesai</span>
-                    <input type="checkbox" id="set-sound" class="toggle-check">
-                  </label>
-                  <label class="toggle-row" for="set-vibrate">
-                    <span data-i18n="label_vibrate">Getar saat sesi selesai</span>
-                    <input type="checkbox" id="set-vibrate" class="toggle-check">
-                  </label>
-                  <label class="toggle-row" for="set-notify">
-                    <span data-i18n="label_notify">Notifikasi browser</span>
-                    <input type="checkbox" id="set-notify" class="toggle-check">
-                  </label>
-                </div>
-
-                <div class="row-wrap">
-                  <button type="submit" class="btn btn-primary" style="flex: 1;" data-i18n="btn_save_settings">Simpan pengaturan</button>
-                  <button type="button" class="btn" id="btn-test-alert" data-i18n="btn_test_alert">Tes bunyi &amp; notif</button>
-                </div>
-                <div class="feedback-box" id="settings-feedback" role="status" aria-live="polite"></div>
-              </form>
-            </section>
-
-            <!-- Target Mingguan per Mapel -->
-            <section class="card stack-sm">
-              <h2 class="section-heading" style="margin: 0;" data-i18n="heading_weekly_targets">Target Mingguan per Mapel</h2>
-              <form id="subject-target-form" class="stack-sm">
-                <div class="settings-grid">
-                  <div>
-                    <label class="field-label" for="target-subject-name" data-i18n="label_builder_subject">Subject / Nama Mapel</label>
-                    <input type="text" id="target-subject-name" class="text-input" maxlength="40" data-i18n-placeholder="ph_builder_subject" placeholder="Misal: Persiapan Ujian Semester" required>
-                  </div>
-                  <div>
-                    <label class="field-label" for="target-weekly-hours" data-i18n="label_builder_weekly_hours">Target waktu belajar per minggu (jam)</label>
-                    <input type="number" id="target-weekly-hours" class="text-input" min="0.5" max="70" step="0.5" value="7" required>
-                  </div>
-                </div>
-                <div>
-                  <label class="field-label" for="target-subject-materials" data-i18n="label_builder_materials">Materi di dalamnya (pisah koma atau baris baru)</label>
-                  <textarea id="target-subject-materials" class="textarea-input" style="min-height: 68px;" data-i18n-placeholder="ph_builder_materials" placeholder="Contoh: PGS Lingkaran, Turunan Fungsi, Matriks"></textarea>
-                </div>
-                <div class="daily-calc-preview" id="target-daily-preview">Target harian otomatis: 1 jam / hari</div>
-                <button type="submit" class="btn btn-secondary" data-i18n="btn_save_target">Simpan Target Mapel</button>
-              </form>
-              <div id="subject-targets-list" class="stack-sm"></div>
-              <div class="feedback-box" id="subject-target-feedback" role="status" aria-live="polite"></div>
-            </section>
-
-            <!-- Impor Mapel -->
-            <section class="card">
-              <h2 class="section-heading" data-i18n="heading_import_subjects">Impor Mapel</h2>
-              <p class="muted-text" style="margin-bottom: 10px;" data-i18n="desc_import_subjects">Tempel daftar mapel sekaligus (satu per baris, atau dipisah koma/titik koma). Nomor urut serta awalan "-" atau "•" akan dibersihkan otomatis.</p>
-              <div class="stack-sm">
-                <label class="sr-only" for="import-subjects-text" data-i18n="label_import_subjects">Daftar mapel yang akan diimpor</label>
-                <textarea id="import-subjects-text" class="textarea-input" data-i18n-placeholder="ph_import_subjects" placeholder="1. Matematika&#10;2. Fisika Dasar&#10;- Bahasa Inggris&#10;• Pemrograman Web"></textarea>
-                <button type="button" class="btn btn-primary" id="btn-import-subjects" data-i18n="btn_import_subjects">Impor ke daftar mapel</button>
-                <div class="feedback-box" id="import-feedback" role="status" aria-live="polite"></div>
+            <!-- Konfigurasi Gemini API (BYOK Aman) -->
+            <section class="card stack-sm" id="ai-config-card">
+              <h2 class="section-heading" style="margin: 0;" data-i18n="heading_ai_config">Konfigurasi Gemini API (Flashcard &amp; Mock Test)</h2>
+              <p class="muted-text" data-i18n="desc_ai_config">API key disimpan hanya di browser perangkatmu (localStorage) dan tidak pernah dikirim ke server lain atau disimpan di repository publik. Untuk produksi multi-user tanpa input key per user, kamu juga bisa mengisi URL Backend Proxy (misal Cloudflare Worker).</p>
+              <div>
+                <label class="field-label" for="gemini-api-key" data-i18n="label_gemini_key">Gemini API Key pribadi (opsional)</label>
+                <input type="password" id="gemini-api-key" class="text-input" placeholder="AIza..." autocomplete="off">
               </div>
+              <div>
+                <label class="field-label" for="gemini-proxy-url" data-i18n="label_proxy_url">URL Backend Proxy kustom (opsional)</label>
+                <input type="url" id="gemini-proxy-url" class="text-input" placeholder="https://worker-kamu.workers.dev/generate">
+              </div>
+              <div class="row-wrap">
+                <button type="button" class="btn btn-primary" id="btn-save-ai-config" style="flex: 1;" data-i18n="btn_save_ai_config">Simpan Konfigurasi AI</button>
+                <button type="button" class="btn btn-secondary" id="btn-test-ai-config" data-i18n="btn_test_connection">Tes Koneksi</button>
+                <button type="button" class="btn" id="btn-ai-open-guide" data-i18n="btn_view_guide">Lihat Panduan</button>
+                <button type="button" class="btn btn-danger" id="btn-clear-ai-config" data-i18n="btn_delete">Hapus</button>
+              </div>
+              <div class="feedback-box" id="ai-config-feedback" role="status" aria-live="polite"></div>
             </section>
           </div>
 
           <div class="layout-col">
-            <!-- Sinkronisasi Antar Perangkat -->
+            <!-- Login Akun & Sinkronisasi Antar Perangkat -->
             <section class="card" id="cloud-sync-card">
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-                <h2 class="section-heading" style="margin: 0;" data-i18n="heading_sync">Sinkronisasi Antar Perangkat</h2>
+                <h2 class="section-heading" style="margin: 0;" data-i18n="heading_sync">Login Akun &amp; Sinkronisasi</h2>
                 <button type="button" class="btn" id="btn-sync-open-guide" style="min-height: 40px; padding: 6px 12px; font-size: 0.85rem;" data-i18n="btn_setup_guide">Panduan Setup</button>
               </div>
               <p class="muted-text" id="sync-backend-desc" style="margin-bottom: 12px;">Memeriksa capability penyimpanan...</p>
@@ -2903,41 +3063,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
               </details>
               <div class="feedback-box" id="sync-feedback" role="status" aria-live="polite" style="margin-top: 10px;"></div>
             </section>
-
-            <!-- Konfigurasi Gemini API (BYOK Aman) -->
-            <section class="card stack-sm" id="ai-config-card">
-              <h2 class="section-heading" style="margin: 0;" data-i18n="heading_ai_config">Konfigurasi Gemini API (Flashcard &amp; Mock Test)</h2>
-              <p class="muted-text" data-i18n="desc_ai_config">API key disimpan hanya di browser perangkatmu (localStorage) dan tidak pernah dikirim ke server lain atau disimpan di repository publik. Untuk produksi multi-user tanpa input key per user, kamu juga bisa mengisi URL Backend Proxy (misal Cloudflare Worker).</p>
-              <div>
-                <label class="field-label" for="gemini-api-key" data-i18n="label_gemini_key">Gemini API Key pribadi (opsional)</label>
-                <input type="password" id="gemini-api-key" class="text-input" placeholder="AIza..." autocomplete="off">
-              </div>
-              <div>
-                <label class="field-label" for="gemini-proxy-url" data-i18n="label_proxy_url">URL Backend Proxy kustom (opsional)</label>
-                <input type="url" id="gemini-proxy-url" class="text-input" placeholder="https://worker-kamu.workers.dev/generate">
-              </div>
-              <div class="row-wrap">
-                <button type="button" class="btn btn-primary" id="btn-save-ai-config" style="flex: 1;" data-i18n="btn_save_ai_config">Simpan Konfigurasi AI</button>
-                <button type="button" class="btn btn-secondary" id="btn-test-ai-config" data-i18n="btn_test_connection">Tes Koneksi</button>
-                <button type="button" class="btn" id="btn-ai-open-guide" data-i18n="btn_view_guide">Lihat Panduan</button>
-                <button type="button" class="btn btn-danger" id="btn-clear-ai-config" data-i18n="btn_delete">Hapus</button>
-              </div>
-              <div class="feedback-box" id="ai-config-feedback" role="status" aria-live="polite"></div>
-            </section>
-
-            <!-- Ekspor & Cadangan Data -->
-            <section class="card">
-              <h2 class="section-heading" data-i18n="heading_export">Ekspor &amp; Cadangan Data</h2>
-              <div class="stack-sm">
-                <button type="button" class="btn btn-secondary" id="btn-export-csv" data-i18n="btn_export_csv">Ekspor log ke CSV</button>
-                <div class="row-wrap">
-                  <button type="button" class="btn" id="btn-export-json" style="flex: 1;" data-i18n="btn_export_json">Ekspor backup JSON</button>
-                  <button type="button" class="btn" id="btn-trigger-import-json" style="flex: 1;" data-i18n="btn_import_json">Impor backup JSON</button>
-                  <input type="file" id="import-json-file" accept=".json,application/json" hidden>
-                </div>
-                <div class="feedback-box" id="data-feedback" role="status" aria-live="polite"></div>
-              </div>
-            </section>
           </div>
         </div>
       </section>
@@ -2952,6 +3077,13 @@ match /data/syncCodes/{codeHash}/{document=**} {
           <path d="M9 2h6"></path>
         </svg>
         <span data-i18n="nav_timer">Timer</span>
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-mapel" role="tab" aria-selected="false" aria-controls="panel-mapel" data-tab="mapel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+          <path d="M8 7h8M8 11h5"></path>
+        </svg>
+        <span data-i18n="nav_mapel">Mapel</span>
       </button>
       <button type="button" class="nav-tab" id="tab-btn-latihan" role="tab" aria-selected="false" aria-controls="panel-latihan" data-tab="latihan">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3287,9 +3419,13 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const back = String(item.back || "").trim().slice(0, 600);
         if (!front || !back) return null;
         const subject = normalizeSubject(item.subject) || "Umum";
+        const material = typeof item.material === "string"
+          ? item.material.replace(/\s+/g, " ").trim().slice(0, 60)
+          : "";
         return {
           id: item.id,
           subject,
+          material,
           front,
           back,
           intervalDays: Math.max(0, Number(item.intervalDays) || 0),
@@ -3306,9 +3442,13 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const opts = Array.isArray(item.options) ? item.options.map((o) => String(o || "").trim().slice(0, 200)) : [];
         if (!stem || opts.length < 2 || opts.some((o) => !o)) return null;
         const correctIdx = Math.min(opts.length - 1, Math.max(0, Math.round(Number(item.correctIndex) || 0)));
+        const material = typeof item.material === "string"
+          ? item.material.replace(/\s+/g, " ").trim().slice(0, 60)
+          : "";
         return {
           id: item.id,
           subject: normalizeSubject(item.subject) || "Umum",
+          material,
           stem,
           options: opts.slice(0, 4),
           correctIndex: correctIdx,
@@ -3321,9 +3461,32 @@ match /data/syncCodes/{codeHash}/{document=**} {
         if (!item || typeof item !== "object" || typeof item.id !== "string" || !item.id) return null;
         const total = Math.max(1, Math.round(Number(item.total) || 1));
         const correct = Math.min(total, Math.max(0, Math.round(Number(item.correct) || 0)));
+        const material = typeof item.material === "string"
+          ? item.material.replace(/\s+/g, " ").trim().slice(0, 60)
+          : "";
+        const rawBreakdown = Array.isArray(item.materialBreakdown) ? item.materialBreakdown : [];
+        const materialBreakdown = [];
+        for (const br of rawBreakdown) {
+          if (!br || typeof br !== "object") continue;
+          const bMat = typeof br.material === "string"
+            ? br.material.replace(/\s+/g, " ").trim().slice(0, 60)
+            : "";
+          if (!bMat) continue;
+          const bTotal = Math.max(1, Math.round(Number(br.total) || 1));
+          const bCorrect = Math.min(bTotal, Math.max(0, Math.round(Number(br.correct) || 0)));
+          materialBreakdown.push({
+            subject: normalizeSubject(br.subject || item.subject) || "Umum",
+            material: bMat,
+            correct: bCorrect,
+            total: bTotal,
+            scorePct: Math.round((bCorrect / bTotal) * 100)
+          });
+        }
         return {
           id: item.id,
           subject: normalizeSubject(item.subject) || "Semua Mapel",
+          material,
+          materialBreakdown,
           correct,
           total,
           scorePct: Math.round((correct / total) * 100),
@@ -3507,9 +3670,12 @@ match /data/syncCodes/{codeHash}/{document=**} {
         };
       }
 
-      function parseBulkFlashcards(rawText, subjectName) {
+      function parseBulkFlashcards(rawText, subjectName, materialName) {
         const lines = String(rawText || "").split(/\r?\n/);
         const subj = normalizeSubject(subjectName) || "Umum";
+        const mat = typeof materialName === "string"
+          ? materialName.replace(/\s+/g, " ").trim().slice(0, 60)
+          : "";
         const cards = [];
         for (const line of lines) {
           const trimmed = line.trim();
@@ -3522,6 +3688,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           cards.push({
             id: generateId("fc"),
             subject: subj,
+            material: mat,
             front,
             back,
             intervalDays: 0,
@@ -3669,6 +3836,174 @@ match /data/syncCodes/{codeHash}/{document=**} {
           { id: "quiz_3", earned: quizResults.length >= 3 },
           { id: "quiz_high", earned: quizResults.some((r) => (Number(r && r.scorePct) || 0) >= 80) }
         ];
+      }
+
+      function computeMaterialMastery(state, subjectName, materialName, nowMs) {
+        const src = state && typeof state === "object" ? state : {};
+        const cleanSubj = normalizeSubject(subjectName);
+        const subjKey = cleanSubj.toLocaleLowerCase("id-ID");
+        const cleanMat = String(materialName || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        const matKey = cleanMat.toLocaleLowerCase("id-ID");
+        const plan = cleanSubj ? getSubjectPlan(src, cleanSubj) : null;
+        const totalMats = Math.max(1, (plan && Array.isArray(plan.materials) ? plan.materials.length : 0));
+
+        const sessions = Array.isArray(src.sessions) ? src.sessions : [];
+        const studySec = sessions
+          .filter((s) => s && normalizeSubject(s.subject).toLocaleLowerCase("id-ID") === subjKey &&
+            String(s.material || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("id-ID") === matKey)
+          .reduce((acc, s) => acc + (Number(s.durationSec) || 0), 0);
+        const studyTargetMin = (plan && plan.weeklyMin > 0)
+          ? Math.max(20, Math.round(plan.weeklyMin / totalMats))
+          : 30;
+        const studyMin = Math.round(studySec / 60);
+        const studyPct = Math.min(100, Math.round((studySec / (studyTargetMin * 60)) * 100));
+
+        const flashcards = Array.isArray(src.flashcards) ? src.flashcards : [];
+        const matCards = flashcards.filter((c) => c &&
+          normalizeSubject(c.subject).toLocaleLowerCase("id-ID") === subjKey &&
+          String(c.material || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("id-ID") === matKey);
+        const fcTotal = matCards.length;
+        let fcMastered = 0;
+        let fcScoreSum = 0;
+        for (const c of matCards) {
+          const reps = Number(c.reps) || 0;
+          const iv = Number(c.intervalDays) || 0;
+          if (reps >= 2 || iv >= 6) fcMastered += 1;
+          if (reps >= 3 || iv >= 6) fcScoreSum += 100;
+          else if (reps === 2) fcScoreSum += 80;
+          else if (reps === 1) fcScoreSum += 55;
+          else if (iv > 0) fcScoreSum += 25;
+          else fcScoreSum += 15;
+        }
+        const fcPct = fcTotal === 0 ? 0 : Math.round(fcScoreSum / fcTotal);
+
+        const quizResults = Array.isArray(src.quizResults) ? src.quizResults : [];
+        const matQuizAttempts = [];
+        for (const qr of quizResults) {
+          if (!qr) continue;
+          const qrSubjKey = normalizeSubject(qr.subject).toLocaleLowerCase("id-ID");
+          if (Array.isArray(qr.materialBreakdown) && qr.materialBreakdown.length > 0) {
+            for (const br of qr.materialBreakdown) {
+              if (!br) continue;
+              const brSubjKey = br.subject ? normalizeSubject(br.subject).toLocaleLowerCase("id-ID") : qrSubjKey;
+              const brMatKey = String(br.material || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("id-ID");
+              if (brSubjKey === subjKey && brMatKey === matKey && (Number(br.total) || 0) > 0) {
+                matQuizAttempts.push({
+                  scorePct: Math.round((Number(br.correct) / Math.max(1, Number(br.total))) * 100),
+                  finishedAt: Number(qr.finishedAt) || 0
+                });
+              }
+            }
+          } else if (qrSubjKey === subjKey && String(qr.material || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("id-ID") === matKey) {
+            matQuizAttempts.push({
+              scorePct: Number(qr.scorePct) || 0,
+              finishedAt: Number(qr.finishedAt) || 0
+            });
+          }
+        }
+        matQuizAttempts.sort((a, b) => b.finishedAt - a.finishedAt);
+        const quizAttempts = matQuizAttempts.length;
+        const quizLatestPct = quizAttempts > 0 ? matQuizAttempts[0].scorePct : 0;
+        const quizAvgPct = quizAttempts > 0
+          ? Math.round(matQuizAttempts.reduce((acc, a) => acc + a.scorePct, 0) / quizAttempts)
+          : 0;
+        const quizPct = quizAttempts > 0 ? Math.min(100, Math.max(0, Math.round(quizLatestPct * 0.7 + quizAvgPct * 0.3))) : 0;
+
+        const masteryPct = Math.round(studyPct * 0.34 + fcPct * 0.33 + quizPct * 0.33);
+        const level = masteryPct >= 75 ? "strong" : masteryPct >= 45 ? "medium" : "weak";
+
+        const weakAreas = [
+          { area: "study", pct: studyPct, missingData: studySec === 0 },
+          { area: "flashcard", pct: fcPct, missingData: fcTotal === 0 },
+          { area: "quiz", pct: quizPct, missingData: quizAttempts === 0 }
+        ].filter((w) => w.pct < 70).sort((a, b) => a.pct - b.pct);
+
+        return {
+          subject: (plan && plan.name) || cleanSubj,
+          material: cleanMat,
+          masteryPct,
+          level,
+          studySec,
+          studyMin,
+          studyTargetMin,
+          studyPct,
+          fcTotal,
+          fcMastered,
+          fcPct,
+          quizAttempts,
+          quizLatestPct,
+          quizAvgPct,
+          quizPct,
+          weakAreas
+        };
+      }
+
+      function computeSubjectMasteryOverview(state, subjectName, nowMs) {
+        const src = state && typeof state === "object" ? state : {};
+        const cleanSubj = normalizeSubject(subjectName);
+        if (!cleanSubj) return null;
+        const subjKey = cleanSubj.toLocaleLowerCase("id-ID");
+        const plan = getSubjectPlan(src, cleanSubj);
+
+        const matMap = new Map();
+        const addMat = (rawMat) => {
+          const clean = String(rawMat || "").replace(/\s+/g, " ").trim().slice(0, 60);
+          if (!clean) return;
+          const k = clean.toLocaleLowerCase("id-ID");
+          if (!matMap.has(k)) matMap.set(k, clean);
+        };
+        if (plan && Array.isArray(plan.materials)) plan.materials.forEach(addMat);
+        (src.sessions || []).forEach((s) => {
+          if (s && normalizeSubject(s.subject).toLocaleLowerCase("id-ID") === subjKey && s.material) addMat(s.material);
+        });
+        (src.flashcards || []).forEach((c) => {
+          if (c && normalizeSubject(c.subject).toLocaleLowerCase("id-ID") === subjKey && c.material) addMat(c.material);
+        });
+        (src.questions || []).forEach((q) => {
+          if (q && normalizeSubject(q.subject).toLocaleLowerCase("id-ID") === subjKey && q.material) addMat(q.material);
+        });
+
+        const materials = Array.from(matMap.values()).map((mat) => computeMaterialMastery(src, cleanSubj, mat, nowMs));
+
+        const totalStudySec = (src.sessions || [])
+          .filter((s) => s && normalizeSubject(s.subject).toLocaleLowerCase("id-ID") === subjKey)
+          .reduce((acc, s) => acc + (Number(s.durationSec) || 0), 0);
+        const subjCards = (src.flashcards || []).filter((c) => c && normalizeSubject(c.subject).toLocaleLowerCase("id-ID") === subjKey);
+        const fcMastered = subjCards.filter((c) => (Number(c.reps) || 0) >= 2 || (Number(c.intervalDays) || 0) >= 6).length;
+        const subjQuestions = (src.questions || []).filter((q) => q && normalizeSubject(q.subject).toLocaleLowerCase("id-ID") === subjKey);
+        const subjQuizResults = (src.quizResults || []).filter((r) => r && normalizeSubject(r.subject).toLocaleLowerCase("id-ID") === subjKey);
+        const avgQuizPct = subjQuizResults.length > 0
+          ? Math.round(subjQuizResults.reduce((acc, r) => acc + (Number(r.scorePct) || 0), 0) / subjQuizResults.length)
+          : null;
+
+        let overallMasteryPct = 0;
+        if (materials.length > 0) {
+          overallMasteryPct = Math.round(materials.reduce((acc, m) => acc + m.masteryPct, 0) / materials.length);
+        } else {
+          const studyGoalSec = (plan && plan.weeklyMin > 0 ? plan.weeklyMin : 60) * 60;
+          const studyPart = Math.min(100, Math.round((totalStudySec / studyGoalSec) * 100));
+          const fcPart = subjCards.length > 0 ? Math.round((fcMastered / subjCards.length) * 100) : 0;
+          const quizPart = avgQuizPct !== null ? avgQuizPct : 0;
+          overallMasteryPct = Math.round(studyPart * 0.34 + fcPart * 0.33 + quizPart * 0.33);
+        }
+
+        const level = overallMasteryPct >= 75 ? "strong" : overallMasteryPct >= 45 ? "medium" : "weak";
+        const reminders = materials.filter((m) => m.masteryPct < 75).sort((a, b) => a.masteryPct - b.masteryPct);
+
+        return {
+          subject: (plan && plan.name) || cleanSubj,
+          plan,
+          masteryPct: overallMasteryPct,
+          level,
+          totalStudySec,
+          fcTotal: subjCards.length,
+          fcMastered,
+          questionTotal: subjQuestions.length,
+          quizAttemptCount: subjQuizResults.length,
+          avgQuizPct,
+          materials,
+          reminders
+        };
       }
 
       /* ---------------- App State & Storage ---------------- */
@@ -3879,7 +4214,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           label_import_subjects: "Daftar mapel yang akan diimpor",
           ph_import_subjects: "1. Matematika\n2. Fisika Dasar\n- Bahasa Inggris\n• Pemrograman Web",
           btn_import_subjects: "Impor ke daftar mapel",
-          heading_sync: "Sinkronisasi Antar Perangkat",
+          heading_sync: "Login Akun & Sinkronisasi",
           btn_setup_guide: "Panduan Setup",
           btn_google_signin: "Masuk dengan Google",
           btn_sync_now: "Sinkron sekarang",
@@ -3911,7 +4246,36 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_import_json: "Impor backup JSON",
           aria_main_nav: "Navigasi utama",
           nav_timer: "Timer",
+          nav_mapel: "Mapel",
           nav_latihan: "Latihan",
+          heading_mapel_stats: "Statistik & Penguasaan per Mapel",
+          mapel_empty_desc: "Belum ada mapel tersimpan. Buat mapel di menu Timer beserta materi dan target jam mingguan agar penguasaan per materi terlacak otomatis.",
+          metric_study_hours: "Jam Belajar",
+          metric_flashcards: "Flashcard",
+          metric_mock_test: "Mock Test",
+          btn_mapel_gen_ai: "+ Buat Soal/Kartu",
+          heading_mapel_reminders: "Reminder: Materi Perlu Ditingkatkan",
+          desc_mapel_reminders: "Materi dengan penguasaan di bawah 75% otomatis muncul di sini lengkap dengan bagian yang masih kurang.",
+          mapel_reminders_count: "{count} perlu ditingkatkan",
+          heading_materials_mastery: "Penguasaan per Materi",
+          mapel_materials_summary: "{strong}/{total} dikuasai",
+          mapel_no_materials: "Belum ada rincian materi di mapel ini. Tambahkan materi pada mapel di tab Timer atau saat membuat Flashcard/Mock Test.",
+          mastery_level_strong: "Dikuasai ({pct}%)",
+          mastery_level_medium: "Perlu Latihan ({pct}%)",
+          mastery_level_weak: "Kurang ({pct}%)",
+          btn_open_mapel_stats: "Lihat Statistik Penguasaan",
+          label_fc_filter_material: "Pilih materi flashcard",
+          label_material_filter: "Materi",
+          all_materials: "Semua Materi",
+          label_material: "Materi (opsional)",
+          mapel_weak_study: "Jam belajar ({pct}%)",
+          mapel_weak_flashcard: "Flashcard ({pct}%)",
+          mapel_weak_quiz: "Mock Test ({pct}%)",
+          mapel_reminder_line: "Tingkatkan: {areas}",
+          mapel_study_sub: "{done}/{target} mnt",
+          mapel_fc_sub: "{mastered}/{total} hafal",
+          mapel_quiz_sub: "{count}x tes",
+          mapel_quiz_none: "Belum tes",
           nav_log: "Log",
           nav_analisis: "Analisis",
           nav_atur: "Atur",
@@ -4329,7 +4693,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           label_import_subjects: "Subject list to import",
           ph_import_subjects: "1. Mathematics\n2. Basic Physics\n- English\n• Web Programming",
           btn_import_subjects: "Import to subject list",
-          heading_sync: "Cross-Device Sync",
+          heading_sync: "Account Login & Sync",
           btn_setup_guide: "Setup Guide",
           btn_google_signin: "Sign in with Google",
           btn_sync_now: "Sync now",
@@ -4361,7 +4725,36 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_import_json: "Import JSON backup",
           aria_main_nav: "Main navigation",
           nav_timer: "Timer",
+          nav_mapel: "Subjects",
           nav_latihan: "Practice",
+          heading_mapel_stats: "Subject Stats & Mastery",
+          mapel_empty_desc: "No subjects saved yet. Create a subject in the Timer tab with its topics and weekly hour target to track mastery automatically.",
+          metric_study_hours: "Study Hours",
+          metric_flashcards: "Flashcards",
+          metric_mock_test: "Mock Test",
+          btn_mapel_gen_ai: "+ Generate Deck/Quiz",
+          heading_mapel_reminders: "Reminder: Topics Needing Focus",
+          desc_mapel_reminders: "Topics below 75% mastery automatically appear here with the exact areas needing improvement.",
+          mapel_reminders_count: "{count} need improvement",
+          heading_materials_mastery: "Mastery by Topic",
+          mapel_materials_summary: "{strong}/{total} mastered",
+          mapel_no_materials: "No topics listed in this subject yet. Add topics in the Timer tab or when creating Flashcards/Mock Tests.",
+          mastery_level_strong: "Mastered ({pct}%)",
+          mastery_level_medium: "Developing ({pct}%)",
+          mastery_level_weak: "Needs Work ({pct}%)",
+          btn_open_mapel_stats: "View Mastery Stats",
+          label_fc_filter_material: "Choose flashcard topic",
+          label_material_filter: "Topic",
+          all_materials: "All Topics",
+          label_material: "Topic (optional)",
+          mapel_weak_study: "Study hours ({pct}%)",
+          mapel_weak_flashcard: "Flashcards ({pct}%)",
+          mapel_weak_quiz: "Mock Test ({pct}%)",
+          mapel_reminder_line: "Improve: {areas}",
+          mapel_study_sub: "{done}/{target} min",
+          mapel_fc_sub: "{mastered}/{total} mastered",
+          mapel_quiz_sub: "{count} tries",
+          mapel_quiz_none: "No tests",
           nav_log: "Log",
           nav_analisis: "Analytics",
           nav_atur: "Settings",
@@ -4779,7 +5172,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           label_import_subjects: "Senarai subjek untuk diimport",
           ph_import_subjects: "1. Matematik\n2. Fizik Asas\n- Bahasa Inggeris\n• Pengaturcaraan Web",
           btn_import_subjects: "Import ke senarai subjek",
-          heading_sync: "Penyegerakan Merentas Peranti",
+          heading_sync: "Log Masuk Akaun & Segerak",
           btn_setup_guide: "Panduan Tetapan",
           btn_google_signin: "Log masuk dengan Google",
           btn_sync_now: "Segerak sekarang",
@@ -4811,7 +5204,36 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_import_json: "Import sandaran JSON",
           aria_main_nav: "Navigasi utama",
           nav_timer: "Pemasa",
+          nav_mapel: "Subjek",
           nav_latihan: "Latihan",
+          heading_mapel_stats: "Statistik & Penguasaan Subjek",
+          mapel_empty_desc: "Tiada subjek disimpan lagi. Cipta subjek di tab Pemasa bersama topik dan sasaran jam mingguan supaya penguasaan dijejak automatik.",
+          metric_study_hours: "Jam Belajar",
+          metric_flashcards: "Kad Imbas",
+          metric_mock_test: "Ujian Olok",
+          btn_mapel_gen_ai: "+ Cipta Kad/Soalan",
+          heading_mapel_reminders: "Peringatan: Topik Perlu Ditingkatkan",
+          desc_mapel_reminders: "Topik di bawah 75% penguasaan dipaparkan automatik di sini bersama bahagian yang masih lemah.",
+          mapel_reminders_count: "{count} perlu diperbaiki",
+          heading_materials_mastery: "Penguasaan Mengikut Topik",
+          mapel_materials_summary: "{strong}/{total} dikuasai",
+          mapel_no_materials: "Tiada topik dalam subjek ini lagi. Tambah topik di tab Pemasa atau semasa mencipta Kad Imbas/Ujian Olok.",
+          mastery_level_strong: "Dikuasai ({pct}%)",
+          mastery_level_medium: "Perlu Latihan ({pct}%)",
+          mastery_level_weak: "Lemah ({pct}%)",
+          btn_open_mapel_stats: "Lihat Statistik Penguasaan",
+          label_fc_filter_material: "Pilih topik kad imbas",
+          label_material_filter: "Topik",
+          all_materials: "Semua Topik",
+          label_material: "Topik (pilihan)",
+          mapel_weak_study: "Jam belajar ({pct}%)",
+          mapel_weak_flashcard: "Kad imbas ({pct}%)",
+          mapel_weak_quiz: "Ujian olok ({pct}%)",
+          mapel_reminder_line: "Tingkatkan: {areas}",
+          mapel_study_sub: "{done}/{target} min",
+          mapel_fc_sub: "{mastered}/{total} hafal",
+          mapel_quiz_sub: "{count} ujian",
+          mapel_quiz_none: "Belum diuji",
           nav_log: "Log",
           nav_analisis: "Analisis",
           nav_atur: "Tetapan",
@@ -5229,7 +5651,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           label_import_subjects: "インポートする科目リスト",
           ph_import_subjects: "1. 数学\n2. 基礎物理\n- 英語\n• Webプログラミング",
           btn_import_subjects: "科目リストに追加",
-          heading_sync: "デバイス間同期",
+          heading_sync: "アカウントログイン & 同期",
           btn_setup_guide: "設定ガイド",
           btn_google_signin: "Googleでログイン",
           btn_sync_now: "今すぐ同期",
@@ -5261,7 +5683,36 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn_import_json: "JSONバックアップ取込",
           aria_main_nav: "メインナビゲーション",
           nav_timer: "タイマー",
+          nav_mapel: "科目",
           nav_latihan: "演習",
+          heading_mapel_stats: "科目別統計 & 習熟度",
+          mapel_empty_desc: "科目がまだありません。タイマーで科目・単元・週間目標時間を作成すると、単元別の習熟度が自動追跡されます。",
+          metric_study_hours: "学習時間",
+          metric_flashcards: "単語カード",
+          metric_mock_test: "模擬試験",
+          btn_mapel_gen_ai: "+ 問題・カード作成",
+          heading_mapel_reminders: "リマインダー: 強化が必要な単元",
+          desc_mapel_reminders: "習熟度75%未満の単元と不足している項目がここに自動表示されます。",
+          mapel_reminders_count: "{count}件 要強化",
+          heading_materials_mastery: "単元別習熟度",
+          mapel_materials_summary: "{strong}/{total} 習得済み",
+          mapel_no_materials: "この科目にはまだ単元がありません。タイマーや問題作成時に単元を追加してください。",
+          mastery_level_strong: "習得済み ({pct}%)",
+          mastery_level_medium: "要練習 ({pct}%)",
+          mastery_level_weak: "要強化 ({pct}%)",
+          btn_open_mapel_stats: "習熟度統計を見る",
+          label_fc_filter_material: "単語カードの単元を選択",
+          label_material_filter: "単元",
+          all_materials: "すべての単元",
+          label_material: "単元 (任意)",
+          mapel_weak_study: "学習時間 ({pct}%)",
+          mapel_weak_flashcard: "カード ({pct}%)",
+          mapel_weak_quiz: "模試 ({pct}%)",
+          mapel_reminder_line: "強化ポイント: {areas}",
+          mapel_study_sub: "{done}/{target} 分",
+          mapel_fc_sub: "{mastered}/{total} 習得",
+          mapel_quiz_sub: "{count}回",
+          mapel_quiz_none: "未受験",
           nav_log: "履歴",
           nav_analisis: "分析",
           nav_atur: "設定",
@@ -5579,7 +6030,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           el.title = t(el.dataset.i18nTitle);
         });
 
-        ["header-lang-select", "set-language", "guide-lang-select"].forEach((id) => {
+        ["header-lang-select", "guide-lang-select"].forEach((id) => {
           const sel = document.getElementById(id);
           if (sel) sel.value = lang;
         });
@@ -6938,13 +7389,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
         });
       }
 
-      function updateTargetFormDailyPreview() {
-        const inp = document.getElementById("target-weekly-hours");
-        const prev = document.getElementById("target-daily-preview");
-        if (!inp || !prev) return;
-        prev.textContent = formatDailyCalcText(inp.value);
-      }
-
       function openSubjectBuilder(editSubjectName) {
         const form = document.getElementById("subject-builder-form");
         const titleEl = document.getElementById("subject-builder-title");
@@ -7131,11 +7575,17 @@ match /data/syncCodes/{codeHash}/{document=**} {
           const activeMatKey = (timerState.activeMaterial || "").trim().toLocaleLowerCase("id-ID");
           for (const mat of materials) {
             const isMatSelected = activeMatKey !== "" && mat.toLocaleLowerCase("id-ID") === activeMatKey;
+            const matStats = computeMaterialMastery(appState, activeName, mat, nowMs);
             const chip = document.createElement("button");
             chip.type = "button";
             chip.className = "chip-btn";
+            chip.dataset.material = mat;
             chip.setAttribute("aria-pressed", String(isMatSelected));
             chip.textContent = mat;
+            const pctSpan = document.createElement("span");
+            pctSpan.className = "material-mini-pct";
+            pctSpan.textContent = matStats.masteryPct + "%";
+            chip.appendChild(pctSpan);
             chip.addEventListener("click", () => {
               timerState.activeMaterial = isMatSelected ? "" : mat;
               if (matInput) matInput.value = timerState.activeMaterial;
@@ -7217,7 +7667,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
       function getUniqueLatihanSubjects(items) {
         const seen = new Set();
         const res = [];
-        for (const s of [...appState.subjects, ...items.map((i) => i.subject)]) {
+        const targetNames = Object.values(appState.subjectTargets || {}).map((tObj) => tObj && tObj.name);
+        for (const s of [...appState.subjects, ...targetNames, ...items.map((i) => i.subject)]) {
           const clean = normalizeSubject(s);
           if (!clean) continue;
           const k = clean.toLocaleLowerCase("id-ID");
@@ -7230,6 +7681,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
       }
 
       function populateSubjectSelect(selectEl, items) {
+        if (!selectEl) return;
         const prevVal = selectEl.value;
         selectEl.replaceChildren();
         const allOpt = document.createElement("option");
@@ -7248,12 +7700,71 @@ match /data/syncCodes/{codeHash}/{document=**} {
         }
       }
 
+      function populateMaterialSelect(selectEl, chosenSubject, items) {
+        if (!selectEl) return;
+        const prevVal = selectEl.value;
+        selectEl.replaceChildren();
+        const allOpt = document.createElement("option");
+        allOpt.value = "__ALL__";
+        allOpt.textContent = t("all_materials");
+        selectEl.appendChild(allOpt);
+
+        const seen = new Map();
+        const addMat = (raw) => {
+          const clean = String(raw || "").replace(/\s+/g, " ").trim().slice(0, 60);
+          if (!clean) return;
+          const k = clean.toLocaleLowerCase("id-ID");
+          if (!seen.has(k)) seen.set(k, clean);
+        };
+
+        const isAll = !chosenSubject || chosenSubject === "__ALL__";
+        const subjKey = isAll ? "" : normalizeSubject(chosenSubject).toLocaleLowerCase("id-ID");
+        if (isAll) {
+          Object.values(appState.subjectTargets || {}).forEach((tObj) => {
+            if (tObj && Array.isArray(tObj.materials)) tObj.materials.forEach(addMat);
+          });
+        } else {
+          const plan = getSubjectPlan(appState, chosenSubject);
+          if (plan && Array.isArray(plan.materials)) plan.materials.forEach(addMat);
+        }
+
+        for (const item of items || []) {
+          if (!item || !item.material) continue;
+          if (isAll || normalizeSubject(item.subject).toLocaleLowerCase("id-ID") === subjKey) {
+            addMat(item.material);
+          }
+        }
+
+        for (const mat of seen.values()) {
+          const opt = document.createElement("option");
+          opt.value = mat;
+          opt.textContent = mat;
+          selectEl.appendChild(opt);
+        }
+
+        if (Array.from(selectEl.options).some((o) => o.value === prevVal)) {
+          selectEl.value = prevVal;
+        } else {
+          selectEl.value = "__ALL__";
+        }
+      }
+
       function renderFlashcardView() {
         const filterSel = document.getElementById("fc-filter-subject");
+        const matSel = document.getElementById("fc-filter-material");
         populateSubjectSelect(filterSel, appState.flashcards);
 
         const chosen = filterSel.value;
-        const pool = appState.flashcards.filter((c) => chosen === "__ALL__" || c.subject === chosen);
+        populateMaterialSelect(matSel, chosen, appState.flashcards);
+        const chosenMat = matSel ? matSel.value : "__ALL__";
+        const chosenSubjKey = normalizeSubject(chosen).toLocaleLowerCase("id-ID");
+        const chosenMatKey = String(chosenMat || "").trim().toLocaleLowerCase("id-ID");
+
+        const pool = appState.flashcards.filter((c) => {
+          if (chosen !== "__ALL__" && normalizeSubject(c.subject).toLocaleLowerCase("id-ID") !== chosenSubjKey) return false;
+          if (chosenMat !== "__ALL__" && String(c.material || "").trim().toLocaleLowerCase("id-ID") !== chosenMatKey) return false;
+          return true;
+        });
         const now = Date.now();
         const dueCards = pool.filter((c) => (c.dueAt || 0) <= now);
         const activeDeck = fcPracticeAll ? pool : dueCards;
@@ -7296,7 +7807,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
         cardBtn.dataset.flipped = String(fcFlipped);
         sideTag.textContent = fcFlipped ? t("fc_side_answer") : t("fc_side_question");
         cardText.textContent = fcFlipped ? card.back : card.front;
-        subjTag.textContent = card.subject;
+        subjTag.textContent = card.material ? card.subject + " - " + card.material : card.subject;
         intervalInfo.textContent = card.intervalDays > 0 ? t("fc_last_interval", { days: card.intervalDays }) : t("fc_new_card");
 
         const explainBox = document.getElementById("fc-ai-explain-box");
@@ -7324,15 +7835,26 @@ match /data/syncCodes/{codeHash}/{document=**} {
         fcFlipped = false;
         pushStateToRemote();
         renderFlashcardView();
+        renderMapelView();
         renderAnalysisView();
         trackNewlyUnlockedBadges();
       }
 
       function renderQuizSetupView() {
         const sel = document.getElementById("quiz-subject-select");
+        const matSel = document.getElementById("quiz-material-select");
         populateSubjectSelect(sel, appState.questions);
         const chosen = sel.value;
-        const pool = appState.questions.filter((q) => chosen === "__ALL__" || q.subject === chosen);
+        populateMaterialSelect(matSel, chosen, appState.questions);
+        const chosenMat = matSel ? matSel.value : "__ALL__";
+        const chosenSubjKey = normalizeSubject(chosen).toLocaleLowerCase("id-ID");
+        const chosenMatKey = String(chosenMat || "").trim().toLocaleLowerCase("id-ID");
+
+        const pool = appState.questions.filter((q) => {
+          if (chosen !== "__ALL__" && normalizeSubject(q.subject).toLocaleLowerCase("id-ID") !== chosenSubjKey) return false;
+          if (chosenMat !== "__ALL__" && String(q.material || "").trim().toLocaleLowerCase("id-ID") !== chosenMatKey) return false;
+          return true;
+        });
         document.getElementById("quiz-pool-info").textContent = t("quiz_pool_info", { count: pool.length });
       }
 
@@ -7345,8 +7867,17 @@ match /data/syncCodes/{codeHash}/{document=**} {
 
       function startMockTest() {
         const chosen = document.getElementById("quiz-subject-select").value;
+        const matSel = document.getElementById("quiz-material-select");
+        const chosenMat = matSel ? matSel.value : "__ALL__";
         const limitMin = Number(document.getElementById("quiz-timer-select").value) || 0;
-        const pool = appState.questions.filter((q) => chosen === "__ALL__" || q.subject === chosen);
+        const chosenSubjKey = normalizeSubject(chosen).toLocaleLowerCase("id-ID");
+        const chosenMatKey = String(chosenMat || "").trim().toLocaleLowerCase("id-ID");
+
+        const pool = appState.questions.filter((q) => {
+          if (chosen !== "__ALL__" && normalizeSubject(q.subject).toLocaleLowerCase("id-ID") !== chosenSubjKey) return false;
+          if (chosenMat !== "__ALL__" && String(q.material || "").trim().toLocaleLowerCase("id-ID") !== chosenMatKey) return false;
+          return true;
+        });
 
         if (pool.length === 0) {
           showInlineFeedback("quiz-setup-feedback", t("quiz_empty_warn"), "warn");
@@ -7366,6 +7897,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const now = Date.now();
         activeQuiz = {
           subjectLabel: chosen === "__ALL__" ? t("all_subjects") : chosen,
+          materialFilter: chosenMat,
           questions: shuffled.slice(0, 20),
           answers: new Array(Math.min(20, shuffled.length)).fill(null),
           currentIndex: 0,
@@ -7399,7 +7931,8 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const total = activeQuiz.questions.length;
 
         document.getElementById("quiz-progress-text").textContent = t("quiz_progress", { cur: activeQuiz.currentIndex + 1, total });
-        document.getElementById("quiz-question-subject").textContent = t("quiz_q_subject", { subject: q.subject });
+        const qLabel = q.material ? q.subject + " - " + q.material : q.subject;
+        document.getElementById("quiz-question-subject").textContent = t("quiz_q_subject", { subject: qLabel });
         document.getElementById("quiz-question-stem").textContent = q.stem;
 
         if (activeQuiz.endTime) {
@@ -7523,6 +8056,22 @@ match /data/syncCodes/{codeHash}/{document=**} {
           reviewList.appendChild(item);
         });
 
+        const matBreakMap = new Map();
+        activeQuiz.questions.forEach((q, idx) => {
+          const mat = String((q && q.material) || "").replace(/\s+/g, " ").trim().slice(0, 60);
+          if (!mat) return;
+          const sName = normalizeSubject(q.subject) || "Umum";
+          const bkKey = sName.toLocaleLowerCase("id-ID") + "||" + mat.toLocaleLowerCase("id-ID");
+          const prev = matBreakMap.get(bkKey) || { subject: sName, material: mat, correct: 0, total: 0 };
+          prev.total += 1;
+          if (activeQuiz.answers[idx] === q.correctIndex) prev.correct += 1;
+          matBreakMap.set(bkKey, prev);
+        });
+        const materialBreakdown = Array.from(matBreakMap.values()).map((b) => ({
+          ...b,
+          scorePct: Math.round((b.correct / Math.max(1, b.total)) * 100)
+        }));
+
         const total = activeQuiz.questions.length;
         const pct = Math.round((correctCount / total) * 100);
         const durationSec = Math.max(1, Math.round((Date.now() - activeQuiz.startedAt) / 1000));
@@ -7530,18 +8079,22 @@ match /data/syncCodes/{codeHash}/{document=**} {
         document.getElementById("quiz-score-big").textContent = pct + "%";
         document.getElementById("quiz-score-detail").textContent = t("quiz_score_detail", { correct: correctCount, total, dur: formatDuration(durationSec) });
 
-        const resultRecord = {
+        const resultRecord = sanitizeQuizResult({
           id: generateId("qr"),
           subject: activeQuiz.subjectLabel,
+          material: activeQuiz.materialFilter && activeQuiz.materialFilter !== "__ALL__" ? activeQuiz.materialFilter : "",
+          materialBreakdown,
           correct: correctCount,
           total,
-          scorePct: pct,
           durationSec,
           finishedAt: Date.now()
-        };
-        appState.quizResults = [resultRecord, ...appState.quizResults];
+        });
+        if (resultRecord) {
+          appState.quizResults = [resultRecord, ...appState.quizResults];
+        }
         appState.updatedAt = Date.now();
         pushStateToRemote();
+        renderMapelView();
         renderAnalysisView();
         trackNewlyUnlockedBadges();
 
@@ -7749,6 +8302,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
         }
 
         const subject = normalizeSubject(document.getElementById("gen-subject").value) || "Umum";
+        const material = String((document.getElementById("gen-material") && document.getElementById("gen-material").value) || "").replace(/\s+/g, " ").trim().slice(0, 60);
         const kind = document.getElementById("gen-kind").value;
         const count = Number(document.getElementById("gen-count").value) || 5;
         const extraNote = document.getElementById("gen-extra-note").value.trim();
@@ -7792,7 +8346,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const aiLangName = LANG_AI_NAMES[getLang()] || "Indonesian";
         const baseTaskLines = [
           "You are a study assistant. Write all generated content (questions, answers, options, explanations) in " + aiLangName + ".",
-          "Subject/topic: \"" + subject + "\".",
+          "Subject: \"" + subject + "\"" + (material ? (", Focus material/topic: \"" + material + "\".") : "."),
           kind !== "questions" ? "Create exact " + count + " flashcards (front: short question, back: accurate answer)." : "The flashcards array must be empty [].",
           kind !== "flashcards" ? "Create exact " + count + " multiple-choice questions (stem: question, options: array of 4 strings, correctIndex: integer 0 to 3, explanation: concise explanation)." : "The questions array must be empty [].",
           extraNote ? ("Extra instructions: " + extraNote) : ""
@@ -7800,7 +8354,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
 
         let parts = [];
         let useSearchGrounding = false;
-        let proxyPayload = { subject, kind, count, sourceMode: genSourceMode, extraNote, language: getLang() };
+        let proxyPayload = { subject, material, kind, count, sourceMode: genSourceMode, extraNote, language: getLang() };
 
         try {
           if (genSourceMode === "file") {
@@ -7929,6 +8483,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
               const clean = sanitizeFlashcard({
                 id: generateId("fc"),
                 subject,
+                material,
                 front: c.front,
                 back: c.back,
                 intervalDays: 0,
@@ -7949,6 +8504,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
               const clean = sanitizeQuestion({
                 id: generateId("q"),
                 subject,
+                material,
                 stem: q.stem,
                 options: q.options,
                 correctIndex: q.correctIndex,
@@ -7962,13 +8518,13 @@ match /data/syncCodes/{codeHash}/{document=**} {
             }
           }
 
-          if (subject !== "Umum") addSubjectToList(subject);
+          if (subject !== "Umum") ensureSubjectMaterialRegistered(subject, material);
           appState.updatedAt = Date.now();
           pushStateToRemote();
           renderAll();
           if (groundingMeta) renderGroundingSources(groundingMeta);
 
-          showInlineFeedback("gen-feedback", t("gen_success", { fc: addedFc, q: addedQ, subject }), "success");
+          showInlineFeedback("gen-feedback", t("gen_success", { fc: addedFc, q: addedQ, subject: material ? subject + " - " + material : subject }), "success");
         } catch (err) {
           showInlineFeedback("gen-feedback", t("gen_fail", { err: err && err.message ? err.message : t("gen_fail_fallback") }), "error");
         } finally {
@@ -7989,6 +8545,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
         });
         if (target === "fc") renderFlashcardView();
         if (target === "quiz") renderQuizSetupView();
+        if (target === "gen") syncLatihanDatalists();
       }
 
       /* ---------------- Log & Analytics Rendering ---------------- */
@@ -8584,70 +9141,441 @@ match /data/syncCodes/{codeHash}/{document=**} {
         }
       }
 
-      function renderSubjectTargetsList() {
-        const container = document.getElementById("subject-targets-list");
-        container.replaceChildren();
-        const entries = Object.entries(appState.subjectTargets || {});
-        if (entries.length === 0) return;
+      let selectedMapelSubject = "";
 
-        for (const [key, item] of entries) {
-          const row = document.createElement("div");
-          row.className = "checklist-row";
+      function ensureSubjectMaterialRegistered(subjectName, materialName) {
+        const cleanSubj = normalizeSubject(subjectName);
+        if (!cleanSubj || cleanSubj.toLocaleLowerCase("id-ID") === "umum") return;
+        addSubjectToList(cleanSubj);
+        const cleanMat = String(materialName || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        if (!cleanMat) return;
+        const key = cleanSubj.toLocaleLowerCase("id-ID");
+        const existing = appState.subjectTargets[key];
+        const nextMats = sanitizeMaterialsList([...(existing && existing.materials ? existing.materials : []), cleanMat]);
+        appState.subjectTargets[key] = {
+          name: (existing && existing.name) || cleanSubj,
+          weeklyMin: (existing && existing.weeklyMin > 0) ? existing.weeklyMin : 420,
+          materials: nextMats,
+          updatedAt: Date.now()
+        };
+      }
 
-          const span = document.createElement("span");
-          span.className = "checklist-text";
-          const dailyMin = computeDailyTargetMinFromWeekly(item.weeklyMin);
-          const matsCount = sanitizeMaterialsList(item.materials).length;
-          const matsSuffix = matsCount > 0 ? t("subject_target_mats_suffix", { count: matsCount }) : "";
-          span.textContent = t("subject_target_row", {
-            name: item.name,
-            hours: formatWeeklyHoursNum(item.weeklyMin),
-            daily: formatDuration(dailyMin * 60),
-            mats: matsSuffix
+      function syncLatihanMaterialsDatalist(subjectName) {
+        const matDl = document.getElementById("latihan-materials-datalist");
+        if (!matDl) return;
+        matDl.replaceChildren();
+        const mats = new Map();
+        const addMat = (raw) => {
+          const clean = String(raw || "").replace(/\s+/g, " ").trim().slice(0, 60);
+          if (!clean) return;
+          const k = clean.toLocaleLowerCase("id-ID");
+          if (!mats.has(k)) mats.set(k, clean);
+        };
+        const cleanSubj = normalizeSubject(subjectName);
+        if (cleanSubj) {
+          const plan = getSubjectPlan(appState, cleanSubj);
+          if (plan && plan.materials) plan.materials.forEach(addMat);
+          const sKey = cleanSubj.toLocaleLowerCase("id-ID");
+          (appState.flashcards || []).forEach((c) => {
+            if (c && normalizeSubject(c.subject).toLocaleLowerCase("id-ID") === sKey && c.material) addMat(c.material);
           });
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "icon-btn";
-          delBtn.setAttribute("aria-label", t("aria_delete_target", { name: item.name }));
-          delBtn.textContent = "x";
-          delBtn.addEventListener("click", () => {
-            delete appState.subjectTargets[key];
-            appState.updatedAt = Date.now();
-            pushStateToRemote();
-            renderAll();
+          (appState.questions || []).forEach((q) => {
+            if (q && normalizeSubject(q.subject).toLocaleLowerCase("id-ID") === sKey && q.material) addMat(q.material);
           });
+        } else {
+          Object.values(appState.subjectTargets || {}).forEach((tObj) => {
+            if (tObj && Array.isArray(tObj.materials)) tObj.materials.forEach(addMat);
+          });
+        }
+        for (const m of mats.values()) {
+          const opt = document.createElement("option");
+          opt.value = m;
+          matDl.appendChild(opt);
+        }
+      }
 
-          row.appendChild(span);
-          row.appendChild(delBtn);
-          container.appendChild(row);
+      function syncLatihanDatalists() {
+        const subjDl = document.getElementById("latihan-subjects-datalist");
+        if (subjDl) {
+          subjDl.replaceChildren();
+          for (const s of getUniqueLatihanSubjects([...(appState.flashcards || []), ...(appState.questions || [])])) {
+            const opt = document.createElement("option");
+            opt.value = s;
+            subjDl.appendChild(opt);
+          }
+        }
+        const activeSubj = normalizeSubject((document.getElementById("gen-subject") && document.getElementById("gen-subject").value) || selectedMapelSubject || timerState.activeSubject);
+        syncLatihanMaterialsDatalist(activeSubj);
+      }
+
+      function jumpToTimerMaterial(subject, material) {
+        const cleanSubj = normalizeSubject(subject);
+        if (!cleanSubj) return;
+        selectActiveSubject(cleanSubj);
+        const cleanMat = String(material || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        if (cleanMat) {
+          timerState.activeMaterial = cleanMat;
+          const matInp = document.getElementById("session-material-input");
+          if (matInp) matInp.value = cleanMat;
+          saveTimerState();
+          renderSubjects();
+          syncZenContext();
+        }
+        activateTab("timer");
+      }
+
+      function jumpToLatihan(subtab, subject, material) {
+        const cleanSubj = normalizeSubject(subject);
+        const cleanMat = String(material || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        activateTab("latihan");
+        activateLatihanSubtab(subtab || "fc");
+
+        if (subtab === "fc") {
+          renderFlashcardView();
+          const fSubj = document.getElementById("fc-filter-subject");
+          const fMat = document.getElementById("fc-filter-material");
+          if (fSubj && cleanSubj) {
+            const optMatch = Array.from(fSubj.options).find((o) => o.value.toLocaleLowerCase("id-ID") === cleanSubj.toLocaleLowerCase("id-ID"));
+            if (optMatch) fSubj.value = optMatch.value;
+          }
+          renderFlashcardView();
+          if (fMat && cleanMat) {
+            const matOpt = Array.from(fMat.options).find((o) => o.value.toLocaleLowerCase("id-ID") === cleanMat.toLocaleLowerCase("id-ID"));
+            if (matOpt) fMat.value = matOpt.value;
+          }
+          fcCurrentId = null;
+          fcFlipped = false;
+          renderFlashcardView();
+        } else if (subtab === "quiz") {
+          renderQuizSetupView();
+          const qSubj = document.getElementById("quiz-subject-select");
+          const qMat = document.getElementById("quiz-material-select");
+          if (qSubj && cleanSubj) {
+            const optMatch = Array.from(qSubj.options).find((o) => o.value.toLocaleLowerCase("id-ID") === cleanSubj.toLocaleLowerCase("id-ID"));
+            if (optMatch) qSubj.value = optMatch.value;
+          }
+          renderQuizSetupView();
+          if (qMat && cleanMat) {
+            const matOpt = Array.from(qMat.options).find((o) => o.value.toLocaleLowerCase("id-ID") === cleanMat.toLocaleLowerCase("id-ID"));
+            if (matOpt) qMat.value = matOpt.value;
+          }
+          renderQuizSetupView();
+        } else if (subtab === "gen") {
+          if (cleanSubj) {
+            ["gen-subject", "mfc-subject", "bulk-fc-subject", "mq-subject"].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.value = cleanSubj;
+            });
+          }
+          if (cleanMat) {
+            ["gen-material", "mfc-material", "bulk-fc-material", "mq-material"].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.value = cleanMat;
+            });
+          }
+          syncLatihanMaterialsDatalist(cleanSubj);
+        }
+      }
+
+      function formatMasteryLabel(pct, level) {
+        if (level === "strong") return t("mastery_level_strong", { pct });
+        if (level === "medium") return t("mastery_level_medium", { pct });
+        return t("mastery_level_weak", { pct });
+      }
+
+      function renderMapelView() {
+        const chipsEl = document.getElementById("mapel-subject-chips");
+        const emptyEl = document.getElementById("mapel-empty-state");
+        const wrapEl = document.getElementById("mapel-dashboard-wrap");
+        if (!chipsEl || !emptyEl || !wrapEl) return;
+
+        const nowMs = Date.now();
+        const subjMap = new Map();
+        const addSubj = (raw) => {
+          const clean = normalizeSubject(raw);
+          if (!clean || clean.toLocaleLowerCase("id-ID") === "umum") return;
+          const k = clean.toLocaleLowerCase("id-ID");
+          if (!subjMap.has(k)) subjMap.set(k, clean);
+        };
+        (appState.subjects || []).forEach(addSubj);
+        Object.values(appState.subjectTargets || {}).forEach((item) => addSubj(item && item.name));
+
+        const subjectList = Array.from(subjMap.values());
+        chipsEl.replaceChildren();
+
+        if (subjectList.length === 0) {
+          emptyEl.hidden = false;
+          wrapEl.hidden = true;
+          selectedMapelSubject = "";
+          return;
+        }
+        emptyEl.hidden = true;
+        wrapEl.hidden = false;
+
+        const selKey = normalizeSubject(selectedMapelSubject).toLocaleLowerCase("id-ID");
+        if (!selKey || !subjMap.has(selKey)) {
+          const activeKey = normalizeSubject(timerState.activeSubject).toLocaleLowerCase("id-ID");
+          selectedMapelSubject = subjMap.has(activeKey) ? subjMap.get(activeKey) : subjectList[0];
+        }
+        const activeSelKey = selectedMapelSubject.toLocaleLowerCase("id-ID");
+
+        for (const subj of subjectList) {
+          const ov = computeSubjectMasteryOverview(appState, subj, nowMs);
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip-btn";
+          chip.setAttribute("aria-pressed", String(subj.toLocaleLowerCase("id-ID") === activeSelKey));
+          chip.textContent = subj + " (" + (ov ? ov.masteryPct : 0) + "%)";
+          chip.addEventListener("click", () => {
+            selectedMapelSubject = subj;
+            renderMapelView();
+          });
+          chipsEl.appendChild(chip);
+        }
+
+        const overview = computeSubjectMasteryOverview(appState, selectedMapelSubject, nowMs);
+        if (!overview) return;
+
+        document.getElementById("mapel-overview-title").textContent = overview.subject;
+        const targetEl = document.getElementById("mapel-overview-target");
+        if (overview.plan && overview.plan.weeklyMin > 0) {
+          const dailyMin = computeDailyTargetMinFromWeekly(overview.plan.weeklyMin);
+          targetEl.textContent = t("subject_plan_saved", {
+            name: overview.subject,
+            hours: formatWeeklyHoursNum(overview.plan.weeklyMin),
+            daily: formatDuration(dailyMin * 60)
+          });
+        } else {
+          targetEl.textContent = t("target_not_set_short");
+        }
+
+        const pillEl = document.getElementById("mapel-overview-pill");
+        pillEl.dataset.level = overview.level;
+        pillEl.textContent = formatMasteryLabel(overview.masteryPct, overview.level);
+        document.getElementById("mapel-overview-progress-fill").style.width = overview.masteryPct + "%";
+
+        document.getElementById("mapel-stat-hours").textContent = formatDuration(overview.totalStudySec);
+        document.getElementById("mapel-stat-fc").textContent = overview.fcMastered + "/" + overview.fcTotal;
+        document.getElementById("mapel-stat-quiz").textContent = overview.avgQuizPct !== null ? overview.avgQuizPct + "%" : "-";
+
+        const remCard = document.getElementById("mapel-reminders-card");
+        const remList = document.getElementById("mapel-reminders-list");
+        const remCountEl = document.getElementById("mapel-reminders-count");
+        remList.replaceChildren();
+
+        if (overview.reminders.length > 0) {
+          remCard.hidden = false;
+          remCountEl.textContent = t("mapel_reminders_count", { count: overview.reminders.length });
+          for (const rem of overview.reminders) {
+            const row = document.createElement("div");
+            row.className = "mapel-reminder-row";
+            row.dataset.level = rem.level;
+
+            const top = document.createElement("div");
+            top.style.display = "flex";
+            top.style.justifyContent = "space-between";
+            top.style.alignItems = "center";
+            top.style.gap = "8px";
+            top.style.flexWrap = "wrap";
+
+            const nameEl = document.createElement("strong");
+            nameEl.textContent = rem.material;
+            const mPill = document.createElement("span");
+            mPill.className = "mastery-pill";
+            mPill.dataset.level = rem.level;
+            mPill.textContent = formatMasteryLabel(rem.masteryPct, rem.level);
+            top.appendChild(nameEl);
+            top.appendChild(mPill);
+            row.appendChild(top);
+
+            const areaLabels = rem.weakAreas.map((w) => {
+              if (w.area === "study") return t("mapel_weak_study", { pct: w.pct });
+              if (w.area === "flashcard") return t("mapel_weak_flashcard", { pct: w.pct });
+              return t("mapel_weak_quiz", { pct: w.pct });
+            });
+            const reasonEl = document.createElement("div");
+            reasonEl.className = "muted-text";
+            reasonEl.textContent = t("mapel_reminder_line", { areas: areaLabels.join(", ") });
+            row.appendChild(reasonEl);
+
+            const btns = document.createElement("div");
+            btns.className = "row-wrap";
+
+            const pBtn = document.createElement("button");
+            pBtn.type = "button";
+            pBtn.className = "btn btn-primary";
+            pBtn.style.minHeight = "36px";
+            pBtn.style.padding = "4px 10px";
+            pBtn.style.fontSize = "0.8rem";
+            pBtn.textContent = t("log_focus_this_subject");
+            pBtn.addEventListener("click", () => jumpToTimerMaterial(overview.subject, rem.material));
+
+            const fcBtn = document.createElement("button");
+            fcBtn.type = "button";
+            fcBtn.className = "btn btn-secondary";
+            fcBtn.style.minHeight = "36px";
+            fcBtn.style.padding = "4px 10px";
+            fcBtn.style.fontSize = "0.8rem";
+            fcBtn.textContent = t("subtab_fc");
+            fcBtn.addEventListener("click", () => jumpToLatihan("fc", overview.subject, rem.material));
+
+            const qBtn = document.createElement("button");
+            qBtn.type = "button";
+            qBtn.className = "btn";
+            qBtn.style.minHeight = "36px";
+            qBtn.style.padding = "4px 10px";
+            qBtn.style.fontSize = "0.8rem";
+            qBtn.textContent = t("subtab_quiz");
+            qBtn.addEventListener("click", () => jumpToLatihan("quiz", overview.subject, rem.material));
+
+            const gBtn = document.createElement("button");
+            gBtn.type = "button";
+            gBtn.className = "btn";
+            gBtn.style.minHeight = "36px";
+            gBtn.style.padding = "4px 10px";
+            gBtn.style.fontSize = "0.8rem";
+            gBtn.textContent = t("btn_mapel_gen_ai");
+            gBtn.addEventListener("click", () => jumpToLatihan("gen", overview.subject, rem.material));
+
+            btns.appendChild(pBtn);
+            btns.appendChild(fcBtn);
+            btns.appendChild(qBtn);
+            btns.appendChild(gBtn);
+            row.appendChild(btns);
+            remList.appendChild(row);
+          }
+        } else {
+          remCard.hidden = true;
+          remCountEl.textContent = "";
+        }
+
+        const matGrid = document.getElementById("mapel-materials-grid");
+        const matEmpty = document.getElementById("mapel-materials-empty");
+        const matSummary = document.getElementById("mapel-materials-summary");
+        matGrid.replaceChildren();
+
+        if (overview.materials.length === 0) {
+          matEmpty.hidden = false;
+          matSummary.textContent = "";
+          return;
+        }
+        matEmpty.hidden = true;
+        const strongCount = overview.materials.filter((m) => m.level === "strong").length;
+        matSummary.textContent = t("mapel_materials_summary", { strong: strongCount, total: overview.materials.length });
+
+        for (const m of overview.materials) {
+          const card = document.createElement("div");
+          card.className = "material-mastery-card";
+          card.dataset.level = m.level;
+
+          const head = document.createElement("div");
+          head.style.display = "flex";
+          head.style.justifyContent = "space-between";
+          head.style.alignItems = "center";
+          head.style.gap = "8px";
+          head.style.flexWrap = "wrap";
+
+          const mTitle = document.createElement("strong");
+          mTitle.style.overflowWrap = "anywhere";
+          mTitle.textContent = m.material;
+
+          const mPill = document.createElement("span");
+          mPill.className = "mastery-pill";
+          mPill.dataset.level = m.level;
+          mPill.textContent = formatMasteryLabel(m.masteryPct, m.level);
+
+          head.appendChild(mTitle);
+          head.appendChild(mPill);
+          card.appendChild(head);
+
+          const track = document.createElement("div");
+          track.className = "progress-track";
+          track.style.height = "8px";
+          track.style.margin = "0";
+          const fill = document.createElement("div");
+          fill.className = "progress-fill";
+          fill.style.width = m.masteryPct + "%";
+          track.appendChild(fill);
+          card.appendChild(track);
+
+          const metrics = document.createElement("div");
+          metrics.className = "mastery-sub-metrics";
+
+          const mkChip = (labelKey, valStr, subStr) => {
+            const box = document.createElement("div");
+            box.className = "mastery-metric-chip";
+            const lb = document.createElement("div");
+            lb.className = "mastery-metric-label";
+            lb.textContent = t(labelKey);
+            const vl = document.createElement("div");
+            vl.className = "mastery-metric-val";
+            vl.textContent = valStr;
+            const sb = document.createElement("div");
+            sb.className = "mastery-metric-sub";
+            sb.textContent = subStr;
+            box.appendChild(lb);
+            box.appendChild(vl);
+            box.appendChild(sb);
+            return box;
+          };
+
+          metrics.appendChild(mkChip("metric_study_hours", m.studyPct + "%", t("mapel_study_sub", { done: m.studyMin, target: m.studyTargetMin })));
+          metrics.appendChild(mkChip("metric_flashcards", m.fcPct + "%", t("mapel_fc_sub", { mastered: m.fcMastered, total: m.fcTotal })));
+          metrics.appendChild(mkChip("metric_mock_test", m.quizPct + "%", m.quizAttempts > 0 ? t("mapel_quiz_sub", { count: m.quizAttempts }) : t("mapel_quiz_none")));
+          card.appendChild(metrics);
+
+          const actions = document.createElement("div");
+          actions.className = "row-wrap";
+
+          const bPom = document.createElement("button");
+          bPom.type = "button";
+          bPom.className = "btn btn-primary";
+          bPom.style.minHeight = "36px";
+          bPom.style.padding = "4px 10px";
+          bPom.style.fontSize = "0.78rem";
+          bPom.style.flex = "1";
+          bPom.textContent = t("mode_pomodoro");
+          bPom.addEventListener("click", () => jumpToTimerMaterial(overview.subject, m.material));
+
+          const bFc = document.createElement("button");
+          bFc.type = "button";
+          bFc.className = "btn btn-secondary";
+          bFc.style.minHeight = "36px";
+          bFc.style.padding = "4px 10px";
+          bFc.style.fontSize = "0.78rem";
+          bFc.textContent = t("subtab_fc");
+          bFc.addEventListener("click", () => jumpToLatihan("fc", overview.subject, m.material));
+
+          const bQz = document.createElement("button");
+          bQz.type = "button";
+          bQz.className = "btn";
+          bQz.style.minHeight = "36px";
+          bQz.style.padding = "4px 10px";
+          bQz.style.fontSize = "0.78rem";
+          bQz.textContent = t("subtab_quiz");
+          bQz.addEventListener("click", () => jumpToLatihan("quiz", overview.subject, m.material));
+
+          actions.appendChild(bPom);
+          actions.appendChild(bFc);
+          actions.appendChild(bQz);
+          card.appendChild(actions);
+
+          matGrid.appendChild(card);
         }
       }
 
       function renderSettingsView() {
-        const s = appState.settings;
-        const langSel = document.getElementById("set-language");
-        if (langSel) langSel.value = s.lang || "id";
-        document.getElementById("set-focus-min").value = String(s.focusMin);
-        document.getElementById("set-short-min").value = String(s.shortMin);
-        document.getElementById("set-long-min").value = String(s.longMin);
-        document.getElementById("set-long-every").value = String(s.longBreakEvery);
-        document.getElementById("set-daily-target").value = String(s.dailyTargetMin);
-        document.getElementById("set-sound").checked = Boolean(s.soundEnabled);
-        document.getElementById("set-vibrate").checked = Boolean(s.vibrateEnabled);
-        document.getElementById("set-notify").checked = Boolean(s.notifyEnabled);
-
         const aiCfg = loadAiConfig();
         document.getElementById("gemini-api-key").value = aiCfg.apiKey;
         document.getElementById("gemini-proxy-url").value = aiCfg.proxyUrl;
-        updateTargetFormDailyPreview();
-        renderSubjectTargetsList();
       }
 
       function renderAll() {
         renderTimerView();
         renderSubjects();
         renderChecklist();
+        renderMapelView();
+        syncLatihanDatalists();
         renderFlashcardView();
         renderQuizSetupView();
         renderLogView();
@@ -8658,19 +9586,23 @@ match /data/syncCodes/{codeHash}/{document=**} {
       /* ---------------- Tab Navigation ---------------- */
 
       function activateTab(tabName) {
-        const validTabs = ["timer", "latihan", "log", "analisis", "atur"];
+        const validTabs = ["timer", "mapel", "latihan", "log", "analisis", "atur"];
         const target = validTabs.includes(tabName) ? tabName : "timer";
 
         validTabs.forEach((name) => {
           const panel = document.getElementById("panel-" + name);
           const btn = document.getElementById("tab-btn-" + name);
           const isMatch = name === target;
-          panel.classList.toggle("active", isMatch);
-          panel.hidden = !isMatch;
-          btn.setAttribute("aria-selected", String(isMatch));
+          if (panel) {
+            panel.classList.toggle("active", isMatch);
+            panel.hidden = !isMatch;
+          }
+          if (btn) btn.setAttribute("aria-selected", String(isMatch));
         });
 
+        if (target === "mapel") renderMapelView();
         if (target === "latihan") {
+          syncLatihanDatalists();
           renderFlashcardView();
           renderQuizSetupView();
         }
@@ -8791,7 +9723,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
         saveTimerState();
         const matKey = val.toLocaleLowerCase("id-ID");
         document.querySelectorAll("#session-materials-list .chip-btn").forEach((chip) => {
-          const isMatch = matKey !== "" && chip.textContent.toLocaleLowerCase("id-ID") === matKey;
+          const isMatch = matKey !== "" && (chip.dataset.material || "").toLocaleLowerCase("id-ID") === matKey;
           chip.setAttribute("aria-pressed", String(isMatch));
         });
         syncZenContext();
@@ -8844,8 +9776,43 @@ match /data/syncCodes/{codeHash}/{document=**} {
         }
       });
 
+      /* Mapel Dashboard Events */
+      document.getElementById("btn-mapel-goto-timer").addEventListener("click", () => {
+        activateTab("timer");
+        openSubjectBuilder("");
+      });
+      document.getElementById("btn-mapel-empty-add").addEventListener("click", () => {
+        activateTab("timer");
+        openSubjectBuilder("");
+      });
+      document.getElementById("btn-open-mapel-stats").addEventListener("click", () => {
+        const activeSubj = normalizeSubject(timerState.activeSubject);
+        if (activeSubj) selectedMapelSubject = activeSubj;
+        activateTab("mapel");
+      });
+      document.getElementById("btn-mapel-focus").addEventListener("click", () => {
+        if (selectedMapelSubject) jumpToTimerMaterial(selectedMapelSubject, "");
+      });
+      document.getElementById("btn-mapel-fc").addEventListener("click", () => {
+        if (selectedMapelSubject) jumpToLatihan("fc", selectedMapelSubject, "");
+      });
+      document.getElementById("btn-mapel-quiz").addEventListener("click", () => {
+        if (selectedMapelSubject) jumpToLatihan("quiz", selectedMapelSubject, "");
+      });
+      document.getElementById("btn-mapel-gen").addEventListener("click", () => {
+        if (selectedMapelSubject) jumpToLatihan("gen", selectedMapelSubject, "");
+      });
+
       /* Latihan Events */
       document.getElementById("fc-filter-subject").addEventListener("change", () => {
+        fcCurrentId = null;
+        fcFlipped = false;
+        const matSel = document.getElementById("fc-filter-material");
+        if (matSel) matSel.value = "__ALL__";
+        renderFlashcardView();
+      });
+
+      document.getElementById("fc-filter-material").addEventListener("change", () => {
         fcCurrentId = null;
         fcFlipped = false;
         renderFlashcardView();
@@ -8876,12 +9843,26 @@ match /data/syncCodes/{codeHash}/{document=**} {
         fcCurrentId = null;
         fcFlipped = false;
         pushStateToRemote();
-        renderFlashcardView();
+        renderAll();
       });
 
       document.getElementById("btn-fc-goto-create").addEventListener("click", () => activateLatihanSubtab("gen"));
       document.getElementById("btn-quiz-goto-create").addEventListener("click", () => activateLatihanSubtab("gen"));
-      document.getElementById("quiz-subject-select").addEventListener("change", renderQuizSetupView);
+      document.getElementById("quiz-subject-select").addEventListener("change", () => {
+        const matSel = document.getElementById("quiz-material-select");
+        if (matSel) matSel.value = "__ALL__";
+        renderQuizSetupView();
+      });
+      document.getElementById("quiz-material-select").addEventListener("change", renderQuizSetupView);
+
+      ["gen-subject", "mfc-subject", "bulk-fc-subject", "mq-subject"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", () => syncLatihanMaterialsDatalist(el.value));
+          el.addEventListener("focus", () => syncLatihanMaterialsDatalist(el.value));
+        }
+      });
+
       document.getElementById("btn-quiz-start").addEventListener("click", startMockTest);
       document.getElementById("btn-quiz-prev").addEventListener("click", () => {
         if (activeQuiz && activeQuiz.currentIndex > 0) {
@@ -8953,11 +9934,13 @@ match /data/syncCodes/{codeHash}/{document=**} {
       document.getElementById("manual-fc-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const subj = normalizeSubject(document.getElementById("mfc-subject").value) || "Umum";
+        const mat = String(document.getElementById("mfc-material").value || "").replace(/\s+/g, " ").trim().slice(0, 60);
         const front = document.getElementById("mfc-front").value.trim();
         const back = document.getElementById("mfc-back").value.trim();
         const card = sanitizeFlashcard({
           id: generateId("fc"),
           subject: subj,
+          material: mat,
           front,
           back,
           intervalDays: 0,
@@ -8968,26 +9951,27 @@ match /data/syncCodes/{codeHash}/{document=**} {
         });
         if (!card) return;
         appState.flashcards.push(card);
-        if (subj !== "Umum") addSubjectToList(subj);
+        if (subj !== "Umum") ensureSubjectMaterialRegistered(subj, mat);
         appState.updatedAt = Date.now();
         pushStateToRemote();
         document.getElementById("mfc-front").value = "";
         document.getElementById("mfc-back").value = "";
         renderAll();
-        showInlineFeedback("manual-fc-feedback", t("mfc_added", { subject: subj }), "success");
+        showInlineFeedback("manual-fc-feedback", t("mfc_added", { subject: mat ? subj + " - " + mat : subj }), "success");
       });
 
       document.getElementById("btn-bulk-fc-import").addEventListener("click", () => {
         const subj = document.getElementById("bulk-fc-subject").value;
+        const mat = String(document.getElementById("bulk-fc-material").value || "").replace(/\s+/g, " ").trim().slice(0, 60);
         const raw = document.getElementById("bulk-fc-text").value;
-        const parsed = parseBulkFlashcards(raw, subj);
+        const parsed = parseBulkFlashcards(raw, subj, mat);
         if (parsed.length === 0) {
           showInlineFeedback("manual-fc-feedback", t("bulk_fc_bad_format"), "warn");
           return;
         }
         appState.flashcards.push(...parsed);
         const cleanSubj = normalizeSubject(subj);
-        if (cleanSubj) addSubjectToList(cleanSubj);
+        if (cleanSubj) ensureSubjectMaterialRegistered(cleanSubj, mat);
         appState.updatedAt = Date.now();
         pushStateToRemote();
         document.getElementById("bulk-fc-text").value = "";
@@ -8998,9 +9982,11 @@ match /data/syncCodes/{codeHash}/{document=**} {
       document.getElementById("manual-q-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const subj = normalizeSubject(document.getElementById("mq-subject").value) || "Umum";
+        const mat = String(document.getElementById("mq-material").value || "").replace(/\s+/g, " ").trim().slice(0, 60);
         const q = sanitizeQuestion({
           id: generateId("q"),
           subject: subj,
+          material: mat,
           stem: document.getElementById("mq-stem").value,
           options: [
             document.getElementById("mq-opt-0").value,
@@ -9017,7 +10003,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           return;
         }
         appState.questions.push(q);
-        if (subj !== "Umum") addSubjectToList(subj);
+        if (subj !== "Umum") ensureSubjectMaterialRegistered(subj, mat);
         appState.updatedAt = Date.now();
         pushStateToRemote();
         e.target.reset();
@@ -9028,82 +10014,11 @@ match /data/syncCodes/{codeHash}/{document=**} {
       document.getElementById("log-filter-input").addEventListener("input", renderLogView);
 
       /* Pemilihan Bahasa */
-      ["header-lang-select", "set-language", "guide-lang-select"].forEach((id) => {
+      ["header-lang-select", "guide-lang-select"].forEach((id) => {
         const sel = document.getElementById(id);
         if (sel) {
           sel.addEventListener("change", (e) => setAppLanguage(e.target.value));
         }
-      });
-
-      /* Pengaturan Timer */
-      document.getElementById("settings-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const nextSettings = sanitizeSettings({
-          focusMin: document.getElementById("set-focus-min").value,
-          shortMin: document.getElementById("set-short-min").value,
-          longMin: document.getElementById("set-long-min").value,
-          longBreakEvery: document.getElementById("set-long-every").value,
-          dailyTargetMin: document.getElementById("set-daily-target").value,
-          soundEnabled: document.getElementById("set-sound").checked,
-          vibrateEnabled: document.getElementById("set-vibrate").checked,
-          notifyEnabled: document.getElementById("set-notify").checked,
-          theme: appState.settings.theme,
-          lang: document.getElementById("set-language").value
-        });
-
-        appState.settings = nextSettings;
-        appState.settingsUpdatedAt = Date.now();
-        appState.updatedAt = Date.now();
-
-        if (nextSettings.notifyEnabled) requestNotificationPermissionIfNeeded();
-        syncTimerIfIdle();
-        pushStateToRemote();
-        applyLanguage();
-        renderAll();
-        showInlineFeedback("settings-feedback", t("settings_saved"), "success");
-      });
-
-      document.getElementById("btn-test-alert").addEventListener("click", async () => {
-        await requestNotificationPermissionIfNeeded();
-        playCompletionChime("focus");
-        triggerVibration();
-        triggerHypeCelebration();
-        sendBrowserNotification(t("test_notif_title"), t("test_notif_body"));
-        showInlineFeedback("settings-feedback", t("test_alert_ran"), "info");
-      });
-
-      /* Target Mingguan per Mapel */
-      document.getElementById("target-weekly-hours").addEventListener("input", updateTargetFormDailyPreview);
-
-      document.getElementById("subject-target-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = normalizeSubject(document.getElementById("target-subject-name").value);
-        const hours = Number(document.getElementById("target-weekly-hours").value);
-        if (!name || !Number.isFinite(hours) || hours < 0.5 || hours > 70) {
-          showInlineFeedback("subject-target-feedback", t("daily_calc_invalid"), "warn");
-          return;
-        }
-        const weeklyMin = Math.min(4200, Math.max(10, Math.round(hours * 60)));
-        const key = name.toLocaleLowerCase("id-ID");
-        const existing = appState.subjectTargets[key];
-        const matsRaw = document.getElementById("target-subject-materials").value || "";
-        const materials = matsRaw.trim() !== ""
-          ? sanitizeMaterialsList(matsRaw)
-          : sanitizeMaterialsList(existing && existing.materials);
-
-        appState.subjectTargets[key] = { name, weeklyMin, materials, updatedAt: Date.now() };
-        addSubjectToList(name);
-        appState.updatedAt = Date.now();
-        pushStateToRemote();
-        document.getElementById("target-subject-name").value = "";
-        document.getElementById("target-subject-materials").value = "";
-        renderAll();
-        const dailyMin = computeDailyTargetMinFromWeekly(weeklyMin);
-        showInlineFeedback("subject-target-feedback", t("target_saved", {
-          name,
-          hours: formatWeeklyHoursNum(weeklyMin),
-          daily: formatDuration(dailyMin * 60)
-        }), "success");
       });
 
       /* Panduan Lengkap & Tes Koneksi AI */
@@ -9261,111 +10176,6 @@ match /data/syncCodes/{codeHash}/{document=**} {
         document.getElementById("gemini-proxy-url").value = "";
         document.getElementById("guide-gemini-key").value = "";
         showInlineFeedback("ai-config-feedback", t("ai_cfg_cleared"), "info");
-      });
-
-      /* Impor mapel */
-      document.getElementById("btn-import-subjects").addEventListener("click", () => {
-        const textarea = document.getElementById("import-subjects-text");
-        const result = parseImportedSubjects(textarea.value, appState.subjects);
-        if (result.addedCount === 0 && result.skippedDuplicates === 0) {
-          showInlineFeedback("import-feedback", t("import_empty_warn"), "warn");
-          return;
-        }
-        appState.subjects = result.merged;
-        if (!appState.subjectAddedAt || typeof appState.subjectAddedAt !== "object") {
-          appState.subjectAddedAt = {};
-        }
-        if (!appState.deletedSubjectMap || typeof appState.deletedSubjectMap !== "object") {
-          appState.deletedSubjectMap = {};
-        }
-        const nowTs = Date.now();
-        for (const subj of result.merged) {
-          const key = subj.toLocaleLowerCase("id-ID");
-          appState.subjectAddedAt[key] = nowTs;
-          delete appState.deletedSubjectMap[key];
-        }
-        appState.updatedAt = nowTs;
-        pushStateToRemote();
-        renderAll();
-
-        const msg = result.skippedDuplicates > 0
-          ? t("import_success_dups", { added: result.addedCount, dups: result.skippedDuplicates })
-          : t("import_success", { added: result.addedCount });
-        showInlineFeedback("import-feedback", msg, "success");
-        textarea.value = "";
-      });
-
-      /* Ekspor CSV */
-      document.getElementById("btn-export-csv").addEventListener("click", () => {
-        if (appState.sessions.length === 0) {
-          showInlineFeedback("data-feedback", t("csv_empty_warn"), "warn");
-          return;
-        }
-        const rows = [t("csv_headers").split(",")];
-        for (const ses of appState.sessions) {
-          rows.push([
-            ses.id,
-            ses.subject,
-            toLocalDateKey(ses.endedAt),
-            formatTimeId(ses.startedAt),
-            formatTimeId(ses.endedAt),
-            ses.durationSec,
-            (ses.durationSec / 60).toFixed(2),
-            ses.tasksDone || ""
-          ]);
-        }
-        const csvContent = "\uFEFF" + rows.map((r) => r.map(csvEscape).join(",")).join("\n");
-        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "study-log-" + toLocalDateKey(Date.now()) + ".csv";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showInlineFeedback("data-feedback", t("csv_exported", { count: appState.sessions.length }), "success");
-      });
-
-      /* Ekspor & Impor Backup JSON */
-      document.getElementById("btn-export-json").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "timer-belajar-backup-" + toLocalDateKey(Date.now()) + ".json";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showInlineFeedback("data-feedback", t("json_exported"), "success");
-      });
-
-      document.getElementById("btn-trigger-import-json").addEventListener("click", () => {
-        document.getElementById("import-json-file").click();
-      });
-
-      document.getElementById("import-json-file").addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || "{}"));
-            appState = mergeAppState(appState, parsed);
-            appState.updatedAt = Date.now();
-            applyTheme();
-            applyLanguage();
-            syncTimerIfIdle();
-            pushStateToRemote();
-            renderAll();
-            showInlineFeedback("data-feedback", t("json_imported"), "success");
-          } catch (err) {
-            showInlineFeedback("data-feedback", t("json_invalid"), "error");
-          }
-          e.target.value = "";
-        };
-        reader.readAsText(file);
       });
 
       /* Kontrol Firebase di tab Atur */
