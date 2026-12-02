@@ -1539,31 +1539,58 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      margin-bottom: -4px;
+    }
+
+    #timer-card:not([data-mode="focus"]) .timer-card-top,
+    body.zen-mode .timer-card-top {
+      justify-content: flex-end;
+    }
+
+    #timer-card:not([data-mode="focus"]) .timer-presets,
+    body.zen-mode .timer-presets {
+      display: none !important;
     }
 
     .zen-toggle-btn {
-      min-height: 40px;
-      padding: 6px 12px;
+      min-width: 34px;
+      min-height: 34px;
+      width: auto;
+      padding: 6px;
+      border-radius: 999px;
+      color: var(--ink);
       font-size: 0.8125rem;
       gap: 6px;
+    }
+
+    .zen-btn-label {
+      display: none;
+    }
+
+    body.zen-mode .zen-btn-label {
+      display: inline;
+      font-weight: 700;
+    }
+
+    body.zen-mode .zen-toggle-btn {
+      padding: 6px 12px;
     }
 
     .timer-presets {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
+      align-items: center;
+      gap: 4px;
     }
 
     .preset-chip {
-      min-height: 36px;
-      padding: 5px 10px;
+      min-height: 30px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background-color: var(--surface-alt);
+      background-color: transparent;
       color: var(--ink-muted);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -1859,12 +1886,20 @@
 
             <section class="card timer-card" id="timer-card" data-mode="focus" data-i18n-aria="aria_timer_card" aria-label="Pengatur waktu belajar">
               <div class="timer-card-top">
-                <div class="timer-presets" role="group" data-i18n-aria="aria_timer_presets" aria-label="Preset durasi cepat">
+                <div class="timer-presets" id="timer-presets" role="group" data-i18n-aria="aria_timer_presets" aria-label="Preset durasi cepat">
                   <button type="button" class="preset-chip" data-preset-focus="15" data-preset-short="3" data-preset-long="10" aria-pressed="false">15/3</button>
                   <button type="button" class="preset-chip" data-preset-focus="25" data-preset-short="5" data-preset-long="15" aria-pressed="false">25/5</button>
                   <button type="button" class="preset-chip" data-preset-focus="50" data-preset-short="10" data-preset-long="20" aria-pressed="false">50/10</button>
                 </div>
-                <button type="button" class="btn zen-toggle-btn" id="btn-zen-mode" aria-pressed="false" data-i18n="btn_zen_enter">Layar Penuh</button>
+                <button type="button" class="icon-btn zen-toggle-btn" id="btn-zen-mode" aria-pressed="false" data-i18n-aria="btn_zen_enter" data-i18n-title="btn_zen_enter" aria-label="Layar Penuh" title="Layar Penuh">
+                  <svg id="zen-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                  <span class="zen-btn-label" id="zen-btn-label" data-i18n="btn_zen_enter">Layar Penuh</span>
+                </button>
               </div>
 
               <div class="zen-context-bar" id="zen-context-bar">
@@ -6212,6 +6247,9 @@ match /data/syncCodes/{codeHash}/{document=**} {
           btn.setAttribute("aria-selected", String(btn.dataset.mode === timerState.mode));
         });
 
+        const presetsEl = document.getElementById("timer-presets");
+        if (presetsEl) presetsEl.hidden = timerState.mode !== "focus";
+
         document.querySelectorAll(".preset-chip[data-preset-focus]").forEach((btn) => {
           const match = Number(btn.dataset.presetFocus) === appState.settings.focusMin &&
             Number(btn.dataset.presetShort) === appState.settings.shortMin;
@@ -8284,15 +8322,44 @@ match /data/syncCodes/{codeHash}/{document=**} {
         const pillEl = document.getElementById("zen-subject-pill");
         const goalsEl = document.getElementById("zen-goals-summary");
         const btnZen = document.getElementById("btn-zen-mode");
+        const labelEl = document.getElementById("zen-btn-label");
+        const iconEl = document.getElementById("zen-toggle-icon");
         if (pillEl) pillEl.textContent = subj;
         if (goalsEl) {
           const total = timerState.tasks.length;
           const done = timerState.tasks.filter((item) => item.done).length;
           goalsEl.textContent = total > 0 ? t("checklist_progress", { done, total }) : "";
         }
+        const zenLabel = zenModeActive ? t("btn_zen_exit") : t("btn_zen_enter");
+        if (labelEl) labelEl.textContent = zenLabel;
         if (btnZen) {
           btnZen.setAttribute("aria-pressed", String(zenModeActive));
-          btnZen.textContent = zenModeActive ? t("btn_zen_exit") : t("btn_zen_enter");
+          btnZen.setAttribute("aria-label", zenLabel);
+          btnZen.title = zenLabel;
+        }
+        if (iconEl) {
+          iconEl.replaceChildren();
+          if (zenModeActive) {
+            const p1 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            p1.setAttribute("x1", "18"); p1.setAttribute("y1", "6"); p1.setAttribute("x2", "6"); p1.setAttribute("y2", "18");
+            const p2 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            p2.setAttribute("x1", "6"); p2.setAttribute("y1", "6"); p2.setAttribute("x2", "18"); p2.setAttribute("y2", "18");
+            iconEl.appendChild(p1);
+            iconEl.appendChild(p2);
+          } else {
+            const pl1 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+            pl1.setAttribute("points", "15 3 21 3 21 9");
+            const pl2 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+            pl2.setAttribute("points", "9 21 3 21 3 15");
+            const l1 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            l1.setAttribute("x1", "21"); l1.setAttribute("y1", "3"); l1.setAttribute("x2", "14"); l1.setAttribute("y2", "10");
+            const l2 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            l2.setAttribute("x1", "3"); l2.setAttribute("y1", "21"); l2.setAttribute("x2", "10"); l2.setAttribute("y2", "14");
+            iconEl.appendChild(pl1);
+            iconEl.appendChild(pl2);
+            iconEl.appendChild(l1);
+            iconEl.appendChild(l2);
+          }
         }
       }
 
