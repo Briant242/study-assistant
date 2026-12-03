@@ -91,12 +91,13 @@
       font-size: 16px;
       line-height: 1.5;
       -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
-    button, input, textarea, select {
+    button, input, textarea, select, summary {
       font: inherit;
       color: inherit;
+      touch-action: manipulation;
     }
 
     button:focus-visible,
@@ -116,6 +117,7 @@
       max-width: 580px;
       margin: 0 auto;
       width: 100%;
+      overflow-x: clip;
     }
 
     /* Header */
@@ -228,12 +230,15 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
     }
 
     .tab-panel {
       display: none;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
+      overflow-x: clip;
     }
 
     .tab-panel.active {
@@ -246,6 +251,62 @@
       border-radius: var(--radius-md);
       padding: 16px;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    @media (max-width: 420px) {
+      .app-header {
+        padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+        gap: 6px;
+      }
+
+      .brand-group {
+        gap: 7px;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+      }
+
+      .app-title {
+        font-size: 0.94rem;
+      }
+
+      .header-actions {
+        gap: 5px;
+      }
+
+      .sync-status {
+        padding: 4px 7px;
+        min-height: 36px;
+        font-size: 0.72rem;
+        max-width: 84px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .icon-btn {
+        min-width: 38px;
+        min-height: 38px;
+        padding: 0 7px;
+      }
+
+      #header-lang-select {
+        min-height: 36px;
+        padding: 4px 6px;
+        font-size: 0.75rem;
+      }
+
+      .main-content {
+        padding: 12px 12px calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);
+        gap: 12px;
+      }
+
+      .card {
+        padding: 13px;
+      }
     }
 
     .section-heading {
@@ -470,6 +531,10 @@
       display: flex;
       gap: 8px;
       align-items: center;
+    }
+
+    .input-row > * {
+      min-width: 0;
     }
 
     .text-input,
@@ -1079,13 +1144,41 @@
 
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
 
-    @media (max-width: 390px) {
+    @media (max-width: 420px) {
       .stats-row {
-        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .stat-box {
+        padding: 8px 6px;
+      }
+
+      .stat-value {
+        font-size: 1rem;
+      }
+
+      .stat-label {
+        font-size: 0.72rem;
+      }
+
+      .mastery-sub-metrics {
+        gap: 4px;
+      }
+
+      .mastery-metric-chip {
+        padding: 6px 5px;
+      }
+
+      .mastery-metric-label {
+        font-size: 0.625rem;
+      }
+
+      .mastery-metric-val {
+        font-size: 0.78rem;
       }
     }
 
@@ -1337,7 +1430,7 @@
       width: 100%;
       max-width: 580px;
       min-height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-      padding-bottom: env(safe-area-inset-bottom);
+      padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
       background-color: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
@@ -1358,13 +1451,27 @@
       font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 6px 2px;
+      padding: 5px 2px;
       position: relative;
       min-width: 0;
     }
 
+    .nav-tab svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab span {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .nav-tab[aria-selected="true"] {
       color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft), transparent);
     }
 
     .nav-tab[aria-selected="true"]::before {
@@ -1376,6 +1483,19 @@
       height: 3px;
       background-color: var(--accent);
       border-radius: 0 0 3px 3px;
+    }
+
+    @media (max-width: 420px) {
+      .nav-tab {
+        font-size: 0.62rem;
+        padding: 4px 1px;
+        gap: 2px;
+      }
+
+      .nav-tab svg {
+        width: 18px;
+        height: 18px;
+      }
     }
 
     /* Toast */
@@ -1618,6 +1738,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      overscroll-behavior-y: contain;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
     }
 
@@ -1710,79 +1831,7 @@
       min-width: 0;
     }
 
-    /* Phone Landscape: hemat ruang vertikal & tata timer berdampingan */
-    @media (max-width: 899px) and (max-height: 540px) and (orientation: landscape) {
-      .app-shell {
-        max-width: 100%;
-      }
-
-      .app-header {
-        padding: 6px max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
-      }
-
-      .main-content {
-        padding: 12px max(16px, env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom) + 14px) max(16px, env(safe-area-inset-left));
-        gap: 12px;
-      }
-
-      .bottom-nav {
-        max-width: 100%;
-        min-height: calc(48px + env(safe-area-inset-bottom));
-      }
-
-      .nav-tab {
-        min-height: 44px;
-        flex-direction: row;
-        gap: 6px;
-        font-size: 0.78rem;
-        padding: 4px 6px;
-      }
-
-      .toast-region {
-        bottom: calc(56px + env(safe-area-inset-bottom));
-      }
-
-      .timer-card {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        align-items: center;
-        gap: 14px;
-        padding: 12px 14px;
-      }
-
-      .timer-ring-wrap {
-        width: clamp(132px, 35dvh, 168px);
-      }
-
-      .timer-digits {
-        font-size: clamp(1.65rem, 7dvh, 2.3rem);
-      }
-
-      .timer-cycle-info {
-        font-size: 0.75rem;
-        margin-top: 2px;
-      }
-
-      .timer-card .feedback-box {
-        grid-column: 1 / -1;
-      }
-
-      .guide-dialog {
-        height: 96dvh;
-        max-height: 96dvh;
-        border-radius: 12px;
-      }
-
-      .guide-header {
-        padding: 8px 14px;
-      }
-
-      .guide-nav {
-        padding: 6px 14px;
-      }
-    }
-
-    /* Tablet & Landscape Phone >= 640px */
+    /* Tablet >= 640px */
     @media (min-width: 640px) {
       .app-shell {
         max-width: 840px;
@@ -1816,8 +1865,133 @@
       }
     }
 
-    /* Laptop & Desktop >= 900px: Sidebar Kiri + Workspace Multi-Kolom */
-    @media (min-width: 900px) {
+    /* Phone Landscape: hemat ruang vertikal & tata timer berdampingan (juga HP modern >= 900px lebar) */
+    @media (max-width: 1024px) and (max-height: 540px) and (orientation: landscape), (max-height: 540px) and (orientation: landscape) and (hover: none) {
+      .app-shell {
+        max-width: 100%;
+      }
+
+      .app-header {
+        padding: 5px max(14px, env(safe-area-inset-right)) 5px max(14px, env(safe-area-inset-left));
+      }
+
+      .main-content {
+        padding: 10px max(14px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom) + 12px) max(14px, env(safe-area-inset-left));
+        gap: 10px;
+      }
+
+      .bottom-nav {
+        max-width: 100%;
+        min-height: calc(44px + env(safe-area-inset-bottom));
+        padding-left: max(8px, env(safe-area-inset-left));
+        padding-right: max(8px, env(safe-area-inset-right));
+      }
+
+      .nav-tab {
+        min-height: 40px;
+        flex-direction: row;
+        gap: 5px;
+        font-size: 0.72rem;
+        padding: 4px 5px;
+      }
+
+      .toast-region {
+        bottom: calc(50px + env(safe-area-inset-bottom));
+      }
+
+      .timer-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 16px;
+        row-gap: 10px;
+        padding: 12px 14px;
+      }
+
+      .timer-card-top {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin-bottom: 0;
+      }
+
+      .hype-banner {
+        grid-column: 1 / -1;
+      }
+
+      .timer-ring-wrap {
+        grid-column: 1;
+        grid-row: 2 / span 3;
+        align-self: center;
+        width: clamp(128px, 36dvh, 168px);
+      }
+
+      .mode-switch {
+        grid-column: 2;
+        grid-row: 2;
+        margin-bottom: 0;
+        padding: 3px;
+      }
+
+      .mode-btn {
+        padding: 6px 8px;
+        font-size: 0.78rem;
+      }
+
+      .timer-presets {
+        grid-column: 2;
+        grid-row: 3;
+        justify-content: flex-start;
+      }
+
+      .timer-controls {
+        grid-column: 2;
+        grid-row: 4;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .timer-controls #btn-start-pause {
+        grid-column: auto;
+        min-height: 42px;
+        font-size: 0.9rem;
+      }
+
+      .timer-controls .btn {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+      }
+
+      .timer-digits {
+        font-size: clamp(1.55rem, 6.8dvh, 2.15rem);
+      }
+
+      .timer-cycle-info {
+        font-size: 0.74rem;
+        margin-top: 2px;
+      }
+
+      .timer-card .feedback-box,
+      .timer-card .reflection-panel {
+        grid-column: 1 / -1;
+      }
+
+      .guide-dialog {
+        height: 96dvh;
+        max-height: 96dvh;
+        border-radius: 12px;
+      }
+
+      .guide-header {
+        padding: 8px 14px;
+      }
+
+      .guide-nav {
+        padding: 6px 14px;
+      }
+    }
+
+    /* Laptop & Desktop >= 900px (tinggi non-HP-landscape): Sidebar Kiri + Workspace Multi-Kolom */
+    @media (min-width: 900px) and (min-height: 541px) {
       .app-shell {
         max-width: 1200px;
         display: grid;
@@ -1933,9 +2107,21 @@
       cursor: pointer;
     }
 
-    @media (max-width: 479px) {
-      #header-lang-select {
-        display: none;
+    @media (max-width: 639px) {
+      .timer-controls {
+        grid-template-columns: 1.45fr 0.85fr 0.85fr;
+        gap: 8px;
+      }
+
+      .timer-controls #btn-start-pause {
+        grid-column: 1 / -1;
+        min-height: 50px;
+        font-size: 1rem;
+      }
+
+      .timer-controls .btn {
+        padding: 10px 8px;
+        font-size: 0.84rem;
       }
     }
 
@@ -1947,6 +2133,41 @@
       align-items: center;
       gap: 8px;
       margin-bottom: -4px;
+    }
+
+    .timer-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .zen-ambient-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .zen-ambient-btn:hover,
+    .zen-ambient-btn[aria-pressed="true"] {
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    body.zen-mode .zen-ambient-btn {
+      display: inline-flex;
     }
 
     #timer-card:not([data-mode="focus"]) .timer-card-top,
@@ -2035,6 +2256,7 @@
 
     body.zen-mode {
       overflow: hidden;
+      overscroll-behavior: none;
     }
 
     body.zen-mode .app-header,
@@ -2051,20 +2273,38 @@
       border-radius: 0;
       border: none;
       margin: 0;
-      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
-      justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      justify-content: flex-start;
+      gap: 14px;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      background-color: var(--bg);
+    }
+
+    body.zen-mode #timer-card::after {
+      content: "";
+      margin-bottom: auto;
+      flex: 0 0 0px;
+    }
+
+    body.zen-mode #timer-card .timer-card-top {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      max-width: 520px;
+      padding: 4px 0 6px;
+      margin-bottom: 0;
       background-color: var(--bg);
     }
 
     body.zen-mode #timer-card .timer-ring-wrap {
-      width: min(290px, 68vw, 48dvh);
+      width: min(280px, 68vw, 44dvh);
+      margin-top: auto;
     }
 
     body.zen-mode #timer-card .timer-controls,
     body.zen-mode #timer-card .feedback-box,
-    body.zen-mode #timer-card .reflection-panel,
-    body.zen-mode #timer-card .timer-card-top {
+    body.zen-mode #timer-card .reflection-panel {
       max-width: 480px;
     }
 
@@ -2072,26 +2312,68 @@
       display: flex;
     }
 
-    @media (max-width: 899px) and (max-height: 540px) and (orientation: landscape) {
+    @media (max-width: 1024px) and (max-height: 540px) and (orientation: landscape), (max-height: 540px) and (orientation: landscape) and (hover: none) {
       body.zen-mode #timer-card {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        align-content: center;
         align-items: center;
-        justify-content: flex-start;
-        gap: 12px;
+        justify-items: stretch;
+        column-gap: 20px;
+        row-gap: 10px;
+        padding: max(10px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      }
+
+      body.zen-mode #timer-card::after {
+        display: none;
+      }
+
+      body.zen-mode #timer-card .timer-card-top {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        max-width: none;
+        position: static;
+        padding: 0;
+      }
+
+      body.zen-mode #timer-card .hype-banner {
+        grid-column: 1 / -1;
       }
 
       body.zen-mode #timer-card .timer-ring-wrap {
-        width: clamp(140px, 38dvh, 184px);
+        grid-column: 1;
+        grid-row: 2 / span 2;
+        width: clamp(148px, 44dvh, 196px);
+        margin: 0;
+        align-self: center;
       }
 
-      .timer-card-top {
-        grid-column: 1 / -1;
+      body.zen-mode #timer-card .zen-context-bar {
+        grid-column: 2;
+        grid-row: 2;
+        max-width: none;
+        margin: 0;
       }
 
-      .reflection-panel,
-      .hype-banner {
+      body.zen-mode #timer-card .timer-controls {
+        grid-column: 2;
+        grid-row: 3;
+        max-width: none;
+        grid-template-columns: 1fr 1fr;
+        margin: 0;
+        align-self: start;
+      }
+
+      body.zen-mode #timer-card .timer-controls #btn-start-pause {
+        grid-column: auto;
+        min-height: 44px;
+      }
+
+      body.zen-mode #timer-card .feedback-box,
+      body.zen-mode #timer-card .reflection-panel {
         grid-column: 1 / -1;
+        max-width: none;
       }
     }
 
@@ -2297,15 +2579,24 @@
                   <button type="button" class="preset-chip" data-preset-focus="25" data-preset-short="5" data-preset-long="15" aria-pressed="false">25/5</button>
                   <button type="button" class="preset-chip" data-preset-focus="50" data-preset-short="10" data-preset-long="20" aria-pressed="false">50/10</button>
                 </div>
-                <button type="button" class="icon-btn zen-toggle-btn" id="btn-zen-mode" aria-pressed="false" data-i18n-aria="btn_zen_enter" data-i18n-title="btn_zen_enter" aria-label="Layar Penuh" title="Layar Penuh">
-                  <svg id="zen-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <polyline points="9 21 3 21 3 15"></polyline>
-                    <line x1="21" y1="3" x2="14" y2="10"></line>
-                    <line x1="3" y1="21" x2="10" y2="14"></line>
-                  </svg>
-                  <span class="zen-btn-label" id="zen-btn-label" data-i18n="btn_zen_enter">Layar Penuh</span>
-                </button>
+                <div class="timer-top-actions">
+                  <button type="button" class="icon-btn zen-ambient-btn" id="btn-zen-ambient" aria-pressed="false" aria-label="Suara Fokus" title="Suara Fokus">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <span id="zen-ambient-label">Hening</span>
+                  </button>
+                  <button type="button" class="icon-btn zen-toggle-btn" id="btn-zen-mode" aria-pressed="false" data-i18n-aria="btn_zen_enter" data-i18n-title="btn_zen_enter" aria-label="Layar Penuh" title="Layar Penuh">
+                    <svg id="zen-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <polyline points="9 21 3 21 3 15"></polyline>
+                      <line x1="21" y1="3" x2="14" y2="10"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                    <span class="zen-btn-label" id="zen-btn-label" data-i18n="btn_zen_enter">Layar Penuh</span>
+                  </button>
+                </div>
               </div>
 
               <div class="zen-context-bar" id="zen-context-bar">
@@ -6792,6 +7083,7 @@ match /data/syncCodes/{codeHash}/{document=**} {
           b.setAttribute("aria-pressed", String(b.dataset.ambient === mode));
         });
         stopAmbientSound();
+        if (typeof syncZenContext === "function") syncZenContext();
         if (mode === "off") return;
 
         try {
@@ -10295,6 +10587,22 @@ match /data/syncCodes/{codeHash}/{document=**} {
           if (total > 0) parts.push(t("checklist_progress", { done, total }));
           goalsEl.textContent = parts.join(" | ");
         }
+        const zenAmbBtn = document.getElementById("btn-zen-ambient");
+        const zenAmbLabel = document.getElementById("zen-ambient-label");
+        if (zenAmbBtn) {
+          const isAmbOn = ambientMode !== "off";
+          zenAmbBtn.setAttribute("aria-pressed", String(isAmbOn));
+          const ambKeyMap = {
+            off: "ambient_off",
+            ocean: "ambient_ocean",
+            soft_rain: "ambient_rain",
+            ambient_pad: "ambient_pad"
+          };
+          const ambName = t(ambKeyMap[ambientMode] || "ambient_off");
+          if (zenAmbLabel) zenAmbLabel.textContent = ambName;
+          zenAmbBtn.setAttribute("aria-label", t("heading_ambient") + ": " + ambName);
+          zenAmbBtn.title = t("heading_ambient") + ": " + ambName;
+        }
         const zenLabel = zenModeActive ? t("btn_zen_exit") : t("btn_zen_enter");
         if (labelEl) labelEl.textContent = zenLabel;
         if (btnZen) {
@@ -10351,6 +10659,11 @@ match /data/syncCodes/{codeHash}/{document=**} {
       });
 
       document.getElementById("btn-zen-mode").addEventListener("click", () => toggleZenMode());
+      document.getElementById("btn-zen-ambient").addEventListener("click", () => {
+        const order = ["off", "ocean", "soft_rain", "ambient_pad"];
+        const nextIdx = (order.indexOf(ambientMode) + 1) % order.length;
+        setAmbientSound(order[nextIdx]);
+      });
 
       function applyTimerPreset(focusMin, shortMin, longMin) {
         appState.settings = sanitizeSettings({
